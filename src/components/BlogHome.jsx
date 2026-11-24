@@ -5,6 +5,22 @@ import Link from 'next/link';
 export default function BlogHome() {
   const POSTS = [
     {
+      id: 15,
+      date: new Date("2026-11-24T10:00:00Z"),
+      href: "/blog/cash-flow-guide-2026-ar",
+      title: "مبيعات جيدة وحساب بنكي فارغ؟ دليل التدفق النقدي 2026 في الإمارات",
+      excerpt: "لماذا تنفد السيولة لدى كثير من الشركات الصغيرة في الإمارات رغم قوة مبيعاتها، والفرق بين الربح والسيولة، وأين تتسرب الأموال، والعادات المحاسبية التي تحل المشكلة.",
+      image: "/images/financial.webp",
+    },
+    {
+      id: 14,
+      date: new Date("2026-11-24"),
+      href: "/blog/cash-flow-guide-2026",
+      title: "GOOD SALES, EMPTY BANK ACCOUNT? UAE CASH FLOW GUIDE 2026",
+      excerpt: "Why so many small businesses in the UAE run out of cash even when sales look strong, and the simple accounting habits that fix it.",
+      image: "/images/financial.webp",
+    },
+    {
       id: 13,
       date: new Date("2026-11-18T10:00:00Z"),
       href: "/blog/transfer-pricing-guide-2026-ar",

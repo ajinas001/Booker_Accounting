@@ -26,6 +26,29 @@ export default function BlogPage() {
 
   const POSTS = [
     {
+      id: 15,
+      date: new Date("2026-11-24T10:00:00Z"),
+      href: "/cash-flow-guide-2026-ar",
+      title: "مبيعات جيدة وحساب بنكي فارغ؟ دليل التدفق النقدي 2026 في الإمارات",
+      description:
+        "لماذا تنفد السيولة لدى كثير من الشركات الصغيرة في الإمارات رغم قوة مبيعاتها، والفرق بين الربح والسيولة، وأين تتسرب الأموال، والعادات المحاسبية التي تحل المشكلة.",
+      author: "فريق بوكر للمحاسبة",
+      imageUrl: "/images/financial.webp",
+      readTime: "8 دقائق قراءة",
+      isArabic: true,
+    },
+    {
+      id: 14,
+      date: new Date("2026-11-24"),
+      href: "/cash-flow-guide-2026",
+      title: "Good Sales, Empty Bank Account? UAE Cash Flow Guide 2026",
+      description:
+        "Why so many small businesses in the UAE run out of cash even when sales look strong, and the simple accounting habits that fix it.",
+      author: "Booker Accounting Team",
+      imageUrl: "/images/financial.webp",
+      readTime: "8 Min Read",
+    },
+    {
       id: 13,
       date: new Date("2026-11-18T10:00:00Z"),
       href: "/transfer-pricing-guide-2026-ar",

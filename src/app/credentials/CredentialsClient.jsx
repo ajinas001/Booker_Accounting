@@ -444,7 +444,7 @@ export default function CredentialsClient() {
         </section>
       </main>
 
-      <FloatingMenuButton />
+      {/* <FloatingMenuButton /> */}
       <ScrollToTop />
       <Footer />
     </div>
