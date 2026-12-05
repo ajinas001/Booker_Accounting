@@ -5,6 +5,14 @@ import Link from 'next/link';
 export default function BlogHome() {
   const POSTS = [
     {
+      id: 16,
+      date: new Date("2026-11-30"),
+      href: "/blog/business-accounting-guide-2026",
+      title: "YOU RUN THE BUSINESS. WHO'S RUNNING THE NUMBERS? DUBAI GUIDE 2026",
+      excerpt: "Why more Dubai businesses are turning to professional accounting services, what a good accounting partner does, and when to stop doing it yourself.",
+      image: "/images/accountingpage.webp",
+    },
+    {
       id: 15,
       date: new Date("2026-11-24T10:00:00Z"),
       href: "/blog/cash-flow-guide-2026-ar",

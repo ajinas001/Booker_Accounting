@@ -26,6 +26,17 @@ export default function BlogPage() {
 
   const POSTS = [
     {
+      id: 16,
+      date: new Date("2026-11-30"),
+      href: "/business-accounting-guide-2026",
+      title: "You Run the Business. Who's Running the Numbers? Dubai Business Guide 2026",
+      description:
+        "Why more Dubai businesses are turning to professional accounting services, what a good accounting partner actually does, and how to tell when it's time to stop doing it yourself.",
+      author: "Booker Advisory Team",
+      imageUrl: "/images/accountingpage.webp",
+      readTime: "9 Min Read",
+    },
+    {
       id: 15,
       date: new Date("2026-11-24T10:00:00Z"),
       href: "/cash-flow-guide-2026-ar",
