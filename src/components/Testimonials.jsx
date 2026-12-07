@@ -181,7 +181,7 @@ function HeroBg() {
           transition={{ delay: 0.5, duration: 0.7 }}
           className="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl mx-auto"
         >
-          From Dubai to Sharjah — see how Booker Accounting helps businesses
+          From Dubai — see how Booker Accounting helps businesses
           save money, stay compliant, and grow with confidence.
         </motion.p>
       </div>
