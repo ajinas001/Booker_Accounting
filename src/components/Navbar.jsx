@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { FaTiktok } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 // --- Static Data ---
 const SERVICES_DATA_RAW = [
   {
@@ -179,12 +180,10 @@ export default function Navbar() {
             </div>
             <div>
               <Link
-                href="https://wa.me/971567678156?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
-                target="_blank"
-                rel="noopener noreferrer"
+                href={COMPANY_CREDENTIALS.bookingCtaHref}
                 className="bg-textsecondary text-white text-sm hidden rounded-md lg:block px-4 py-3 border-2 border-white hover:border-textsecondary font-small hover:bg-white transition hover:text-textsecondary"
               >
-                Book Free Assessment
+                {COMPANY_CREDENTIALS.bookingCtaLabel}
               </Link>
             </div>
 
@@ -282,12 +281,11 @@ export default function Navbar() {
             <div className="pb-8 border-t border-gray-100">
               <div className="px-6 pt-5">
                 <Link
-                  href="https://wa.me/971567678156?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={COMPANY_CREDENTIALS.bookingCtaHref}
+                  onClick={closeAllMenus}
                   className="block w-full text-center bg-secondary text-white font-medium py-3 rounded-md border border-secondary hover:bg-transparent hover:text-secondary transition duration-300"
                 >
-                  Book Free Assessment
+                  {COMPANY_CREDENTIALS.bookingCtaLabel}
                 </Link>
               </div>
 

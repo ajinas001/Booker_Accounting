@@ -408,8 +408,8 @@ function TaxHero({
             </h1>
 
             <p className="text-sm sm:text-base text-white/90 max-w-[520px] leading-relaxed">
-              Registration, filing and VAT deregistration handled by tax
-              specialists, so you stay compliant with the FTA and avoid
+              Registration, filing and VAT deregistration support handled by tax
+              consultants, so you stay compliant with UAE tax rules and avoid
               penalties.
             </p>
 

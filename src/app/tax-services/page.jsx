@@ -1,9 +1,10 @@
 import TaxServicesLandingClient from "./TaxServicesLandingClient";
+import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 
 export const metadata = {
   title: "Corporate Tax & VAT Services in the UAE | Booker Accounting",
   description:
-    "Expert Corporate Tax and VAT registration, filing, and deregistration services in Dubai & across the UAE. Avoid FTA penalties and ensure 100% compliance. Get a free consultation.",
+    "Corporate Tax and VAT registration, filing, and deregistration support in Dubai & across the UAE. Avoid penalties and ensure 100% compliance. Get a free consultation.",
   alternates: {
     canonical: "/tax-services",
   },
@@ -40,12 +41,12 @@ export default function TaxServicesPage() {
     serviceType: "Tax Consultation and Compliance",
     provider: {
       "@type": "AccountingService",
-      name: "Booker Accounting and Consulting LLC",
-      telephone: "+971567678156",
+      name: COMPANY_CREDENTIALS.legalName,
+      telephone: `+${COMPANY_CREDENTIALS.phoneDigits}`,
       email: "md@bookeraccounting.com",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Office 1801, 18th Floor, The Prism Tower, Business Bay",
+        streetAddress: COMPANY_CREDENTIALS.officeAddress.street,
         addressLocality: "Dubai",
         addressCountry: "AE",
       },

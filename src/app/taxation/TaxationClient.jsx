@@ -25,6 +25,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import FloatingService from "@/components/FloatingService";
+import { COMPANY_STATS } from "@/data/companyInfo";
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -68,17 +69,17 @@ const taxServices = [
     icon: Shield,
     title: "Tax Consultation & Compliance",
     tag: "Advisory & Compliance",
-    desc: "Your dedicated tax advisory team — managing all tax documentation, return preparation, and compliance filings on your behalf.",
+    desc: "Your dedicated tax advisory team — assisting with tax documentation, return preparation, and compliance readiness.",
     highlights: [
       "Expert corporate tax & VAT advisory",
       "Tax return preparation and documentation management",
-      "Support during tax audits and authority reviews",
-      "Assistance with authority queries and clarification requests",
-      "Reconsideration & penalty review support",
+      "Documentation preparation and support for tax reviews",
+      "Advisory support in preparing responses to authority clarification requests",
+      "Reconsideration & penalty review preparation support",
       "Full compliance monitoring and deadline tracking",
     ],
     forWhom:
-      "Businesses of any size wanting seasoned tax advisors managing their UAE tax obligations.",
+      "Businesses of any size wanting seasoned tax advisors supporting their UAE tax obligations.",
   },
 ];
 
@@ -104,8 +105,8 @@ const transferPricingItems = [
 const whyChoose = [
   {
     icon: CheckCircle,
-    title: "Licensed Advisory",
-    body: "Authorized professionals to represent and safeguard your business interests.",
+    title: "Licensed Tax Consultancy",
+    body: "Dubai DET-licensed tax consultants supporting your business with accurate compliance and tax planning.",
   },
   {
     icon: TrendingUp,
@@ -316,7 +317,7 @@ export default function TaxationPage() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-lg md:text-xl text-gray-300 max-w-xl mb-10"
             >
-              Corporate tax advisory, VAT compliance, and professional representation
+              Corporate tax advisory, VAT compliance support, and strategic tax planning
               for startups, SMEs, and multinationals across the UAE.
             </motion.p>
 
@@ -327,10 +328,10 @@ export default function TaxationPage() {
               className="flex flex-wrap gap-4"
             >
               <Link
-                href="/contact"
+                href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textprimary text-white px-7 py-3.5 rounded-md hover:text-textsecondary hover:bg-white font-semibold text-sm transition-colors duration-200"
               >
-                Get Free Tax Consultation
+                Book Free Assessment
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -370,11 +371,11 @@ export default function TaxationPage() {
               </p>
 
               {/* Stat row */}
-              <div className="flex gap-10 border-t border-gray-100 pt-8">
+              <div className="flex flex-wrap gap-10 border-t border-gray-100 pt-8">
                 {[
-                  { value: "100%", label: "Compliant Solutions" },
-                  { value: "3", label: "Core tax disciplines" },
-                  { value: "0", label: "Missed deadlines" },
+                  { value: COMPANY_STATS.complianceRate, label: COMPANY_STATS.complianceRateLabel },
+                  { value: COMPANY_STATS.clientsServed, label: "Businesses supported" },
+                  { value: COMPANY_STATS.yearsExperience, label: "Years of experience" },
                 ].map((s) => (
                   <div key={s.label}>
                     <p className="text-3xl font-extrabold text-textsecondary mb-1">
@@ -384,6 +385,9 @@ export default function TaxationPage() {
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-gray-400 mt-4">
+                {COMPANY_STATS.evidenceNote}
+              </p>
             </motion.div>
 
             {/* Image */}
@@ -405,20 +409,6 @@ export default function TaxationPage() {
                   priority
                 />
               </div>
-              {/* Floating badge */}
-              {/* <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5 flex items-center gap-4 max-w-[230px]">
-                <div className="w-10 h-10 rounded-full bg-textsecondary flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-gray-900 leading-snug">
-                    Dedicated Tax Advisory
-                  </p>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    Authorized UAE representation
-                  </p>
-                </div>
-              </div> */}
             </motion.div>
           </div>
         </section>
@@ -669,41 +659,6 @@ export default function TaxationPage() {
             </motion.div>
           </div>
         </section>
-
-        {/* ── CTA BAND ─────────────────────────────────────────────────────── */}
-        {/* <section className="bg-teal-700 py-16 px-6 md:px-16">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-2">
-                Take Control of Your Tax Position Today
-              </h2>
-              <p className="text-teal-200 text-lg">
-                Corporate tax registration, VAT compliance, or representation — BAC has you covered.
-              </p>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              custom={1}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="flex-shrink-0"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-white text-teal-700 hover:bg-teal-50 font-bold px-8 py-4 rounded-full text-sm transition-colors duration-200 shadow-lg"
-              >
-                Let's Talk
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
-          </div>
-        </section> */}
 
         <ContactSection />
         <ScrollToTop />

@@ -530,6 +530,9 @@ const AboutPageTimeline = () => {
             ]}
             delay={0.5}
           />
+          <p className="text-xs text-gray-500 text-center mt-4">
+            {COMPANY_STATS.evidenceNote}
+          </p>
         </div>
       ),
     },
@@ -622,7 +625,7 @@ const AboutPageTimeline = () => {
                   {
                     icon: "regulatory",
                     title: "Regulatory Compliance",
-                    desc: "Full adherence to local Economic Substance Regulations and AML requirements.",
+                    desc: "Full adherence to UAE Corporate Tax, VAT, and AML regulatory requirements.",
                   },
                   {
                     icon: "freezone",
@@ -819,15 +822,16 @@ const AboutPageTimeline = () => {
                   Get a tailored consultation and start building a stable,
                   growth-focused future with our UAE-centric expertise.
                 </p>
-                <button
+                <Link
+                  href="/contact#contact-form"
                   style={{
                     color: PRIMARY_BLACK,
                     backgroundColor: PRIMARY_LIGHT,
                   }}
-                  className={`${customButtonClass} font-extrabold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-[1.05]`}
+                  className={`${customButtonClass} inline-block font-extrabold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-[1.05]`}
                 >
-                  Schedule a Consultation
-                </button>
+                  Book Free Assessment
+                </Link>
               </div>
             </motion.div>
           </div>

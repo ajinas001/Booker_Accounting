@@ -8,6 +8,7 @@ import LoadingScreen from "@/components/LoadingSreen";
 import FloatingService from "@/components/FloatingService";
 import FloatingActions from "@/components/FloatingActions";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
+import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,8 +38,7 @@ export const metadata = {
     template: "%s | Booker Accounting & Consulting",
   },
 
-  description:
-    "Booker Accounting and Consulting provides expert bookkeeping, tax compliance, and strategic financial advisory services to help businesses build a balanced and brilliant financial future.",
+  description: COMPANY_CREDENTIALS.description,
 
   keywords: [
     "Bookkeeping Services",
@@ -100,18 +100,18 @@ export default function RootLayout({ children }) {
               __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "AccountingService",
-                name: "Booker Accounting & Consulting",
-                legalName: "Booker Accounting & Consulting L.L.C",
-                identifier: "1407736",
+                name: COMPANY_CREDENTIALS.tradeName,
+                legalName: COMPANY_CREDENTIALS.legalName,
+                description: COMPANY_CREDENTIALS.description,
+                identifier: COMPANY_CREDENTIALS.tradeLicenceNumber,
                 url: "https://www.bookeraccounting.com",
                 logo: "https://www.bookeraccounting.com/icon-512.png",
-                telephone: "+971567678156",
-                email: "info@bookeraccounting.com",
+                telephone: `+${COMPANY_CREDENTIALS.phoneDigits}`,
+                email: COMPANY_CREDENTIALS.email,
 
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress:
-                    "Office 1801, 18th Floor, The Prism Tower, Business Bay",
+                  streetAddress: COMPANY_CREDENTIALS.officeAddress.street,
                   addressLocality: "Dubai",
                   addressCountry: "AE",
                 },

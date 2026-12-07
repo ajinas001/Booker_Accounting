@@ -19,6 +19,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingMenuButton from "@/components/FloatingMenuButton";
 import ScrollToTop from "@/components/ScrollToTop";
+import ContactForm from "@/components/ContactForm";
 import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 
 const officeAddress = [
@@ -106,6 +107,13 @@ export default function ContactPage() {
           </motion.p>
         </div>
       </section>
+
+      {/* --- CONTACT FORM --- */}
+      {/* <section id="contact-form" className="scroll-mt-24 pt-16 pb-6 px-6 md:px-20 bg-gray-50/70">
+        <div className="max-w-5xl mx-auto">
+          <ContactForm />
+        </div>
+      </section> */}
 
       {/* --- CONTACT INFO --- */}
       <motion.section

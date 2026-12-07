@@ -182,6 +182,9 @@ export default function HeroAbout() {
             </motion.div>
           ))}
         </div>
+        <p className="mt-4 text-xs text-gray-500 text-center">
+          {COMPANY_STATS.evidenceNote}
+        </p>
       </motion.div>
     </motion.div>
   );

@@ -11,6 +11,7 @@ import FloatingMenuButton from "@/components/FloatingMenuButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingActions from "@/components/FloatingActions";
 import FloatingService from "@/components/FloatingService";
+import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 
 const faqs = [
   {
@@ -282,8 +283,9 @@ export default function FAQPage() {
           {/* CTA Section */}
           <div className="relative z-10">
             <Link
-              href="https://wa.me/YOUR_NUMBER?text=I%20would%20like%20a%20free%20consultation"
+              href={`https://wa.me/${COMPANY_CREDENTIALS.phoneDigits}?text=I%20would%20like%20a%20free%20consultation`}
               target="_blank"
+              rel="noopener noreferrer"
               className="group flex items-center gap-3 bg-textsecondary text-white px-8 py-5 rounded-2xl hover:text-textsecondary font-semibold text-lg hover:bg-white transition-all hover:shadow-xl active:scale-95"
             >
               Book Your Free Consultation

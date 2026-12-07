@@ -2,6 +2,7 @@
 "use client";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { COMPANY_CREDENTIALS } from '@/data/companyInfo';
 
 const categories = ["All", "Corporate Tax", "VAT", "Accounting", "AML Compliance", "Business Setup"];
 
@@ -72,7 +73,9 @@ export default function VideoResources() {
         <div className="mt-16 text-center bg-[#4B0082] p-8 rounded-2xl text-white">
           <h3 className="text-2xl font-bold mb-2">Need Professional Guidance?</h3>
           <p className="mb-6 opacity-90">Our specialists are ready to help your business stay compliant and achieve sustainable growth.</p>
-          <a href="https://wa.me/YOUR_NUMBER?text=Hello%20Booker%20Accounting,%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
+          <a href={COMPANY_CREDENTIALS.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-white text-[#4B0082] px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
             Book Your Free Consultation
           </a>

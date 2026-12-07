@@ -71,9 +71,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed">
-              Booker Accounting & Consulting L.L.C provides trusted accounting,
-              bookkeeping, tax consultation, and management advisory services
-              across Dubai and the UAE.
+              {COMPANY_CREDENTIALS.description}
             </p>
             <div className="text-xs text-gray-400 border-t border-gray-800 pt-3 space-y-1">
               <p>
@@ -148,15 +146,27 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center border-t border-gray-800 gap-6">
-          <div className="text-xs text-gray-500 text-center sm:text-left order-2 sm:order-1 flex flex-col sm:flex-row gap-1 sm:gap-3 items-center">
+        <div className="mt-12 pt-8 flex flex-col lg:flex-row justify-between items-center border-t border-gray-800 gap-6">
+          <div className="text-xs text-gray-500 text-center lg:text-left order-2 lg:order-1 flex flex-wrap justify-center lg:justify-start gap-x-3 gap-y-1.5 items-center">
             <span>&copy; {new Date().getFullYear()} {COMPANY_CREDENTIALS.legalName}. All rights reserved.</span>
             <span className="hidden sm:inline text-gray-700">•</span>
             <span>Trade Licence No: {COMPANY_CREDENTIALS.tradeLicenceNumber}</span>
+            <span className="hidden sm:inline text-gray-700">•</span>
+            <Link href="/privacy-policy" className="text-gray-400 hover:text-teal-400 transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-gray-700">•</span>
+            <Link href="/terms" className="text-gray-400 hover:text-teal-400 transition-colors">
+              Terms of Use
+            </Link>
+            <span className="text-gray-700">•</span>
+            <Link href="/cookie-policy" className="text-gray-400 hover:text-teal-400 transition-colors">
+              Cookie Notice
+            </Link>
           </div>
 
           {/* Clean Social Links */}
-          <div className="flex gap-3 order-1 sm:order-2">
+          <div className="flex gap-3 order-1 lg:order-2">
             {socialLinks.map((social, idx) => (
               <Link
                 key={idx}

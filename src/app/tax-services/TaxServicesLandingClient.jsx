@@ -25,19 +25,19 @@ const services = [
     title: "Tax Registration",
     icon: FileText,
     description:
-      "We register your business for Corporate Tax and VAT with the Federal Tax Authority, prepare the documents and handle the application from start to finish.",
+      "We prepare your Corporate Tax and VAT registration documentation and guide your EmaraTax application from start to finish.",
   },
   {
     title: "Tax Filing",
     icon: CalendarCheck,
     description:
-      "We prepare and submit your Corporate Tax and VAT returns accurately and on time, so you avoid late-filing penalties.",
+      "We prepare your Corporate Tax and VAT returns and support timely EmaraTax filing so you avoid late-filing penalties.",
   },
   {
     title: "VAT Deregistration",
     icon: Trash2,
     description:
-      "Closing your business or no longer need VAT registration? We manage the full deregistration process with the FTA, including the final return.",
+      "Closing your business or no longer need VAT registration? We prepare your deregistration documentation and final VAT return.",
   },
 ];
 
@@ -49,12 +49,12 @@ const heroPoints = [
 
 const benefits = [
   {
-    title: "Licensed tax professionals",
+    title: "DET-licensed tax consultants",
     text: "10+ years helping UAE businesses with Corporate Tax and VAT.",
   },
   {
     title: "Penalty protection",
-    text: "We track every FTA deadline so nothing is missed.",
+    text: "We track every UAE tax deadline so nothing is missed.",
   },
   {
     title: "Proactive tax planning",
@@ -78,7 +78,7 @@ const steps = [
   },
   {
     title: "We handle the rest",
-    text: "We prepare, submit and follow up with the FTA for you.",
+    text: "We prepare your tax calculations, returns, and supporting schedules for compliant EmaraTax filing.",
   },
 ];
 
@@ -120,12 +120,12 @@ const faqs = [
   {
     question: "What happens if I register or file late?",
     answer:
-      "The FTA can apply penalties for late registration and late filing. We help you meet every deadline.",
+      "Late registration or filing can trigger statutory administrative penalties. We help you prepare early and meet every deadline.",
   },
   {
     question: "How long does VAT deregistration take?",
     answer:
-      "Timelines depend on the FTA review. We prepare everything correctly so the process runs as quickly as possible.",
+      "Timelines depend on the tax authority review. We prepare everything correctly so your application runs as smoothly as possible.",
   },
 ];
 
@@ -168,8 +168,8 @@ export default function TaxServicesLandingClient() {
                   Our Tax Services
                 </h2>
                 <p className="text-[#4A5568] max-w-[620px]">
-                  Everything you need to stay compliant with the Federal Tax
-                  Authority, handled by one team.
+                  Everything you need to stay compliant with UAE Corporate Tax and
+                  VAT regulations, handled by one advisory team.
                 </p>
               </div>
 

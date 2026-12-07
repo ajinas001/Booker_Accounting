@@ -30,14 +30,15 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingService from "@/components/FloatingService";
+import { COMPANY_STATS } from "@/data/companyInfo";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
 const stats = [
-  { value: "500+", label: "Companies Formed" },
-  { value: "15+", label: "Free Zones Covered" },
-  { value: "98%", label: "Client Retention" },
-  { value: "24h", label: "Avg. Response Time" },
+  { value: COMPANY_STATS.clientsServed, label: "Businesses Supported" },
+  { value: COMPANY_STATS.yearsExperience, label: "Years Experience" },
+  { value: COMPANY_STATS.complianceRate, label: COMPANY_STATS.complianceRateLabel },
+  { value: "UAE-Wide", label: "Mainland & Free Zones" },
 ];
 
 const featureItems = [
@@ -467,11 +468,11 @@ export default function BusinessSupportPage() {
               {/* Feature checklist */}
 
               {/* Stat row */}
-              <div className="flex gap-10 border-t border-gray-100 pt-8">
+              <div className="flex flex-wrap gap-10 border-t border-gray-100 pt-8">
                 {[
-                  { value: "500+", label: "Companies formed" },
-                  { value: "15+", label: "Free zones covered" },
-                  { value: "98%", label: "Client retention" },
+                  { value: COMPANY_STATS.clientsServed, label: "Businesses supported" },
+                  { value: COMPANY_STATS.yearsExperience, label: "Years experience" },
+                  { value: COMPANY_STATS.complianceRate, label: "Compliance rate" },
                 ].map((s) => (
                   <div key={s.label}>
                     <p className="text-2xl md:text-3xl font-bold text-textsecondary mb-1">
@@ -483,6 +484,9 @@ export default function BusinessSupportPage() {
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-gray-400 mt-4">
+                {COMPANY_STATS.evidenceNote}
+              </p>
             </motion.div>
 
             {/* Image */}
@@ -511,7 +515,7 @@ export default function BusinessSupportPage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-gray-900 leading-snug">
-                    Trusted by 500+ businesses
+                    Trusted by {COMPANY_STATS.clientsServed} businesses
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
                     From solo entrepreneurs to multinational corporations across
@@ -621,10 +625,10 @@ export default function BusinessSupportPage() {
                   obligation.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact#contact-form"
                   className="inline-flex items-center gap-2 bg-textsecondary hover:bg-white text-white hover:text-textsecondary px-6 py-3 rounded-md font-semibold text-sm transition-colors duration-200"
                 >
-                  Book a Free Consultation
+                  Book Free Assessment
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>

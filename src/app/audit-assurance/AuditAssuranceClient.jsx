@@ -23,6 +23,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { COMPANY_CREDENTIALS, COMPANY_STATS } from "@/data/companyInfo";
 
 // ─── Static data ────────────────────────────────────────────────────────────
 
@@ -30,15 +31,15 @@ const services = [
   {
     id: 1,
     icon: FileText,
-    title: "External Audit",
-    tag: "Statutory",
+    title: "External Audit Support",
+    tag: "Partner-Coordinated",
     description:
-      "Independent verification of financial statements prepared in line with ISA and UAE regulatory requirements.",
+      "End-to-end audit readiness and coordination of independent statutory audits through approved, registered UAE audit partners.",
     highlights: [
-      "Independent review of financial statements",
-      "Compliance with UAE regulatory frameworks",
-      "Auditor's report for banks & investors",
-      "Identification of material misstatements",
+      "Audit readiness & financial statement preparation",
+      "Coordination with approved registered UAE audit partners",
+      "Compliance support for UAE regulatory frameworks",
+      "Schedule preparation for banks & stakeholders",
     ],
     forWhom:
       "Companies required by law, businesses seeking investor funding, and free zone entities.",
@@ -401,10 +402,10 @@ export default function AuditAssurancePage() {
               className="flex flex-wrap gap-4"
             >
               <Link
-                href="/contact"
+                href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textprimary hover:bg-white hover:text-textsecondary text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
               >
-                Get Free Consultation
+                Book Free Assessment
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -433,23 +434,26 @@ export default function AuditAssurancePage() {
                 <span className="text-textsecondary">Towards Excellence</span>
               </h2>
               <p className="text-gray-500 text-sm md:text-lg leading-relaxed mb-4">
-                At BAC, audits are more than a legal requirement — they are a
-                strategic opportunity. We don't just verify numbers; we uncover
-                what they mean for your business.
+                At BAC, audit readiness and assurance are more than a legal requirement — they are a
+                strategic opportunity. We help organize, review, and strengthen your financial records
+                so your numbers stand up to scrutiny.
+              </p>
+              <p className="text-gray-500 text-sm md:text-lg leading-relaxed mb-4">
+                Our approach is thorough, transparent, and tailored to your
+                industry. {COMPANY_CREDENTIALS.auditRegistrationNote}
               </p>
               <p className="text-gray-500 text-sm md:text-lg leading-relaxed mb-8">
-                Our approach is thorough, transparent, and tailored to your
-                industry. From identifying operational risks to validating
+                From identifying operational risks to validating
                 financial accuracy, BAC equips leadership with clarity to act
                 decisively.
               </p>
 
               {/* Stat row */}
-              <div className="flex gap-10 border-t border-gray-100 pt-8">
+              <div className="flex flex-wrap gap-10 border-t border-gray-100 pt-8">
                 {[
-                  { value: "200+", label: "Audits completed" },
-                  { value: "15+", label: "Industry sectors" },
-                  { value: "100%", label: "ISA compliant" },
+                  { value: COMPANY_STATS.yearsExperience, label: "Years of experience" },
+                  { value: COMPANY_STATS.clientsServed, label: "Businesses supported" },
+                  { value: "Partner-Led", label: "Statutory audit coordination" },
                 ].map((s) => (
                   <div key={s.label}>
                     <p className="text-xl md:text-3xl font-extrabold text-textsecondary  mb-1">
@@ -486,10 +490,10 @@ export default function AuditAssurancePage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-gray-900 leading-snug">
-                    ISA-Certified Audits
+                    Audit-Ready Standards
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
-                    Globally recognised standards
+                    IFRS &amp; internal control alignment
                   </p>
                 </div>
               </div>

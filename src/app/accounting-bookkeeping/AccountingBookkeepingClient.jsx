@@ -77,7 +77,7 @@ const services = [
       "Reconciliation of accounts and ledgers",
       "Preparation and organization of supporting documents",
       "Resolution of discrepancies and journal adjustments",
-      "Liaison with external auditors on your behalf",
+      "Supporting documentation and schedule coordination for external auditors",
       "Post-audit support and recommendations implementation",
     ],
     forWhom:

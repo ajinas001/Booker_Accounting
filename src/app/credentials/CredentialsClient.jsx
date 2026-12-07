@@ -286,6 +286,8 @@ export default function CredentialsClient() {
                   value={c.registeredAddress}
                   note={`Office: ${c.officeAddress.full}`}
                 />
+              
+               
               </dl>
 
               <div className="mt-6 flex flex-col gap-3 rounded-xl bg-teal-900/[0.06] px-5 py-4 text-sm text-teal-950 sm:flex-row sm:items-center sm:justify-between">

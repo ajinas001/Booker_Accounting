@@ -40,17 +40,17 @@ import FloatingService from "@/components/FloatingService";
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
 const stats = [
-  { value: "AED 5M", label: "Max Fine Per Violation" },
+  { value: "AED 50K–5M+", label: "Statutory Fine Range" },
   { value: "FATF", label: "Aligned Standards" },
-  { value: "goAML", label: "Portal Certified" },
-  { value: "100%", label: "Tailored Programs" },
+  { value: "goAML", label: "Registration & Reporting" },
+  { value: "Risk-Based", label: "Tailored Programs" },
 ];
 
 const regulatoryTable = [
   {
     label: "UAE Federal AML Law",
     detail:
-      "Federal Decree-Law No. 20 of 2018 on Anti-Money Laundering and Combating the Financing of Terrorism",
+      "Federal Decree-Law No. 20 of 2018 (as amended by Federal Decree-Law No. 7 of 2024) and updated UAE AML/CFT & Proliferation Financing regulations",
   },
   {
     label: "Supervisory Authorities",
@@ -561,11 +561,11 @@ export default function AntiMoneyLaunderingPage() {
             </div>
 
             {/* Stat row */}
-            <div className="flex gap-10 border-t border-gray-100 pt-8 mt-8">
+            <div className="flex flex-wrap gap-10 border-t border-gray-100 pt-8 mt-8">
               {[
-                { value: "AED 5M", label: "Max fine per violation" },
+                { value: "AED 50K–5M+", label: "Statutory fine range" },
                 { value: "FATF", label: "Aligned standards" },
-                { value: "100%", label: "Tailored programs" },
+                { value: "Risk-Based", label: "Tailored programs" },
               ].map((s) => (
                 <div key={s.label}>
                   <p className="text-xl md:text-3xl font-extrabold text-textsecondary mb-1">
@@ -604,8 +604,8 @@ export default function AntiMoneyLaunderingPage() {
                   Non-compliance risk
                 </p>
                 <p className="text-sm text-gray-600">
-                  Fines up to AED 5 million per violation, licence cancellation,
-                  and criminal prosecution.
+                  Administrative fines from AED 50,000 to AED 5M+ per violation,
+                  licence suspension or cancellation, and potential criminal liability.
                 </p>
               </div>
             </div>
@@ -672,9 +672,11 @@ export default function AntiMoneyLaunderingPage() {
             <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
             <p className="text-sm text-red-700 leading-relaxed">
               <span className="font-bold">Non-compliance warning: </span>
-              Failure to maintain active AML programs can result in fines of up
-              to AED 5 million per violation, licence cancellation, and criminal
-              prosecution. All DNFBPs and financial institutions must comply.
+              Failure to maintain active AML programs can result in administrative
+              fines ranging from AED 50,000 up to AED 5 million or more per violation
+              (with higher penalties for severe offences), licence suspension or
+              cancellation, and criminal prosecution. All DNFBPs and financial
+              institutions must comply.
             </p>
           </motion.div>
         </div>
@@ -824,10 +826,10 @@ export default function AntiMoneyLaunderingPage() {
                 accurate, and immediately actionable.
               </p>
               <Link
-                href="#contact-form"
+                href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textsecondary hover:bg-purpletint text-white hover:text-textsecondary px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200"
               >
-                Schedule a Compliance Review
+                Book Free Assessment
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>

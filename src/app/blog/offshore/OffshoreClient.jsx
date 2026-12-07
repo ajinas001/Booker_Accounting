@@ -637,7 +637,7 @@ const BlogPage = () => {
                         Substance Requirements
                       </td>
                       <td className="border border-gray-300 p-3">
-                        Must meet ESR, maintain physical presence, staff, and
+                        Must meet UAE Corporate Tax qualifying substance, maintain physical presence, staff, and
                         operations
                       </td>
                       <td className="border border-gray-300 p-3">
@@ -650,7 +650,7 @@ const BlogPage = () => {
                         Banking & Compliance
                       </td>
                       <td className="border border-gray-300 p-3">
-                        More stringent: audits, economic substance, annual
+                        More stringent: audits, qualifying substance rules, annual
                         filings
                       </td>
                       <td className="border border-gray-300 p-3">
@@ -898,12 +898,13 @@ const BlogPage = () => {
 
                 <div className="bg-red-50 rounded-lg p-5 ">
                   <h3 className="font-semibold text-gray-900 mb-2">
-                    3. Meeting Economic Substance Regulations
+                    3. Demonstrating Operational Substance
                   </h3>
                   <p className="text-gray-700 text-sm">
-                    Many offshore companies struggle with ESR compliance,
-                    particularly in demonstrating real decision-making and
-                    maintaining adequate operational presence.
+                    Under UAE Corporate Tax rules (which replaced standalone ESR filings
+                    for financial years starting from 2023), entities seeking qualifying
+                    treatment must demonstrate real decision-making and adequate operational
+                    presence in the UAE.
                   </p>
                 </div>
 
@@ -1111,7 +1112,7 @@ const BlogPage = () => {
                 <li className="flex items-start">
                   <span className="text-teal-600 mr-2">•</span>
                   <span>
-                    Demonstrating adequate economic substance within the UAE
+                    Demonstrating adequate qualifying substance within the UAE (under Corporate Tax Law)
                   </span>
                 </li>
                 <li className="flex items-start">

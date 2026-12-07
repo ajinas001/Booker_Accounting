@@ -127,7 +127,7 @@ export default function HeroSection() {
                             </p>
 
                             <Link
-                                href="/contact"
+                                href="/contact#contact-form"
                                 className="group inline-flex items-center justify-center gap-2 bg-textsecondary hover:bg-white hover:text-textsecondary text-white text-xs md:text-sm font-bold w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
                             >
                                 Book Free Assessment

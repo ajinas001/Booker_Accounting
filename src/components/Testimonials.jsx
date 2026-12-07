@@ -66,10 +66,10 @@ const StarRating = ({ rating }) => (
 // ---------------------------------------------------------------------------
 
 const results = [
-  { icon: Wallet, label: "Average Tax Savings", value: "AED 45K+", },
-  { icon: TrendingUp, label: "Financial Clarity", value: "100%", },
-  { icon: FileText, label: COMPANY_STATS.complianceRateLabel, value: COMPANY_STATS.complianceRate, },
-  { icon: BarChart3, label: "Time Saved", value: "20+ hrs/mo", },
+  { icon: Wallet, label: "Clients Served", value: COMPANY_STATS.clientsServed },
+  { icon: TrendingUp, label: "Years Experience", value: COMPANY_STATS.yearsExperience },
+  { icon: FileText, label: COMPANY_STATS.complianceRateLabel, value: COMPANY_STATS.complianceRate },
+  { icon: BarChart3, label: "Dedicated Support", value: COMPANY_STATS.support },
 ];
 
 const benefits = [
@@ -341,7 +341,7 @@ export default function Testimonials() {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10"
+            className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-3"
           >
             {results.map(({ icon: Icon, label, value }, idx) => (
               <motion.div
@@ -355,6 +355,9 @@ export default function Testimonials() {
               </motion.div>
             ))}
           </motion.div>
+          <p className="text-xs text-gray-500 text-center mb-10">
+            {COMPANY_STATS.evidenceNote}
+          </p>
 
           {/* ──────────────────────────────────────────
               SECTION 3 — Benefits checklist
