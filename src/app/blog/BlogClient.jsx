@@ -26,6 +26,17 @@ export default function BlogPage() {
 
   const POSTS = [
     {
+      id: 17,
+      date: new Date("2026-12-12"),
+      href: "/business-closure-guide-2026",
+      title: "Closing Your Business? Don't Just Let the Licence Expire (Dubai 2026)",
+      description:
+        "Trade licence cancellation in Dubai: what it costs, the steps, the documents, and the tax obligations that don't disappear when the shutters come down.",
+      author: "Booker Business Support Team",
+      imageUrl: "/images/business-supportpage.webp",
+      readTime: "10 Min Read",
+    },
+    {
       id: 16,
       date: new Date("2026-11-30"),
       href: "/business-accounting-guide-2026",

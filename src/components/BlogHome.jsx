@@ -5,6 +5,14 @@ import Link from 'next/link';
 export default function BlogHome() {
   const POSTS = [
     {
+      id: 17,
+      date: new Date("2026-12-12"),
+      href: "/blog/business-closure-guide-2026",
+      title: "CLOSING YOUR BUSINESS? DON'T JUST LET THE LICENCE EXPIRE (DUBAI 2026)",
+      excerpt: "Trade licence cancellation in Dubai: what it costs, the steps, the documents, and the tax obligations that don't disappear when you close.",
+      image: "/images/business-supportpage.webp",
+    },
+    {
       id: 16,
       date: new Date("2026-11-30"),
       href: "/blog/business-accounting-guide-2026",
