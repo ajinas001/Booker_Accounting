@@ -16,7 +16,7 @@ const contactItems = [
   {
     icon: FiPhone,
     label: "Call us now",
-    href: "tel:+971567678156",
+    href: "tel:+971507882775",
     isImage: false,
   },
   {
@@ -39,7 +39,7 @@ const socialItems = [
     href: "https://www.linkedin.com/company/bookeraccounting/",
     label: "LinkedIn",
   },
-  { icon: FaWhatsapp, href: "https://wa.me/971567678156 ", label: "WhatsApp" },
+  { icon: FaWhatsapp, href: "https://wa.me/971507882775", label: "WhatsApp" },
   {
     icon: FaInstagram,
     href: "https://www.instagram.com/booker_consulting",

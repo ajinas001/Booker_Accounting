@@ -825,7 +825,7 @@ export default function CashFlowGuideArClient() {
                   <ArrowLeft className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="https://wa.me/971567678156?text=مرحباً%20بوكر%20للمحاسبة%2C%20أود%20المساعدة%20في%20إدارة%20التدفق%20النقدي%20وحسابات%20شركتي."
+                  href="https://wa.me/971507882775?text=مرحباً%20بوكر%20للمحاسبة%2C%20أود%20المساعدة%20في%20إدارة%20التدفق%20النقدي%20وحسابات%20شركتي."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition-all inline-flex items-center justify-center gap-2"

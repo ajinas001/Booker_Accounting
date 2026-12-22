@@ -42,7 +42,7 @@ function Call() {
               viewport={{ once: true }}
             >
               <Link
-                href="tel:+971567678156"
+                href="tel:+971507882775"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-white/15 px-6 py-3 text-center text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/25 sm:px-8 sm:text-base md:px-10 md:py-4 md:text-lg"
               >
                 Book Your FREE Assessment Call

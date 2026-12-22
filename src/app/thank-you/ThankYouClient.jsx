@@ -108,18 +108,18 @@ export default function ThankYouClient() {
           </div>
 
           <p className="font-semibold">
-            Need help sooner? Call or WhatsApp us on +971 56 767 8156.
+            Need help sooner? Call or WhatsApp us on +971 50 788 2775.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="tel:+971567678156"
+              href="tel:+971507882775"
               className={`inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] bg-[#185561] text-white font-bold hover:bg-[#0E2F36] transition-colors ${FOCUS}`}
             >
               Call Us
             </a>
             <a
-              href="https://wa.me/971567678156"
+              href="https://wa.me/971507882775"
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] bg-[#1F8F4E] text-white font-bold hover:bg-[#197741] transition-colors ${FOCUS}`}

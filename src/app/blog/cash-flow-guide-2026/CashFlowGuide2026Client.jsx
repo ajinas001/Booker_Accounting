@@ -826,7 +826,7 @@ export default function CashFlowGuide2026Client() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="https://wa.me/971567678156?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20with%20our%20business%20cash%20flow%20and%20accounting."
+                  href="https://wa.me/971507882775?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20with%20our%20business%20cash%20flow%20and%20accounting."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition-all inline-flex items-center justify-center gap-2"

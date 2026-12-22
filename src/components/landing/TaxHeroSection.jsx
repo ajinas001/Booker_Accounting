@@ -166,7 +166,7 @@ function TaxLeadForm({
         submitting: false,
         error:
           err.message ||
-          "Could not submit form. Please check your connection or contact us via WhatsApp (+971 56 767 8156).",
+          "Could not submit form. Please check your connection or contact us via WhatsApp (+971 50 788 2775).",
       });
     }
   };
@@ -340,11 +340,11 @@ function TaxLeadForm({
   <div className="flex items-center justify-center gap-4 pt-2 text-[12px] font-semibold text-textsecondary">
     <a
       href={phoneHref}
-      aria-label="Call +971 56 767 8156"
+      aria-label="Call +971 50 788 2775"
       className="inline-flex items-center gap-1.5 hover:text-textprimary transition-colors"
     >
       <FaPhone className="w-3 h-3" aria-hidden="true" />
-      056 767 8156
+      050 788 2775
     </a>
 
     <span className="h-3 w-px bg-slate-300" aria-hidden="true" />
