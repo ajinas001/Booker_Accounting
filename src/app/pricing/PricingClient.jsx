@@ -871,7 +871,7 @@ export default function PricingClient() {
 
               <div className="mt-6 flex flex-col gap-2">
                 <a
-                  href={`https://wa.me/971507882775?text=${encodeURIComponent(
+                  href={`https://wa.me/97145853818?text=${encodeURIComponent(
                     summary?.fullText || "Hello Booker Accounting, I would like to inquire about your accounting plans."
                   )}`}
                   target="_blank"

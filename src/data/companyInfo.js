@@ -43,10 +43,10 @@ export const COMPANY_CREDENTIALS = {
   },
   googleMapsUrl: "https://www.google.com/maps?q=The+Prism+Tower,+Business+Bay,+Dubai",
   googleMapsEmbedUrl: "https://www.google.com/maps?q=The+Prism+Tower,+Business+Bay,+Dubai&output=embed",
-  phone: "+971 50 788 2775",
-  phoneDigits: "971507882775",
+  phone: "+971 4 585 3818",
+  phoneDigits: "97145853818",
   email: "info@bookeraccounting.com",
-  whatsappUrl: "https://wa.me/971507882775?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth.",
+  whatsappUrl: "https://wa.me/97145853818?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth.",
   // Status note as required by brief: audit registration on hold for now
 
   auditRegistrationNote: "Statutory audits are coordinated through approved, registered UAE audit partners.",

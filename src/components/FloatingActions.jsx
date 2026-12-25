@@ -29,7 +29,7 @@ export default function FloatingActions() {
         >
           {/* WhatsApp Button */}
           <Link
-            href="https://wa.me/971507882775?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
+            href="https://wa.me/97145853818?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 flex items-center justify-center bg-[#25D366] text-white hover:bg-[#20ba5a] transition-colors duration-300"
@@ -54,7 +54,7 @@ export default function FloatingActions() {
 
           {/* Call Button */}
           <Link
-            href="tel:+971507882775"
+            href="tel:+97145853818"
             className="w-12 h-12 flex items-center justify-center text-white hover:bg-white/10 transition-colors duration-300"
             aria-label="Call Us"
           >

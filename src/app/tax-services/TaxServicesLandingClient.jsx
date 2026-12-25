@@ -10,8 +10,8 @@ import { COMPANY_STATS } from "@/data/companyInfo";
    ink #0E2F36 · teal #185561 · aqua #5CB9CA · soft #F5F7FA · line #E2E8F0 · muted #4A5568 */
 
 const FORM_ID = "tax-consultation-form";
-const PHONE_HREF = "tel:+971507882775";
-const WA_LINK = "https://wa.me/971507882775";
+const PHONE_HREF = "tel:+97145853818";
+const WA_LINK = "https://wa.me/97145853818";
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5CB9CA]";

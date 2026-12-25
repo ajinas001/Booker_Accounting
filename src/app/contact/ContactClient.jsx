@@ -176,10 +176,10 @@ export default function ContactPage() {
             </p>
             <div className="flex flex-col gap-4 text-lg md:w-1/3">
               <Link
-                href="tel:+971507882775"
+                href="tel:+97145853818"
                 className="flex items-center gap-3 hover:text-gray-600"
               >
-                <Phone className="w-5 h-5" /> +971 50 788 2775
+                <Phone className="w-5 h-5" /> +971 4 585 3818
               </Link>
               <Link
                 href="mailto:info@bookeraccounting.com"
@@ -188,7 +188,7 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5" /> Info@bookeraccounting.com
               </Link>
               <Link
-                href="https://wa.me/971507882775"
+                href="https://wa.me/97145853818"
                 target="_blank"
                 className="flex items-center gap-3 hover:text-green-600"
               >
