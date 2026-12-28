@@ -28,8 +28,8 @@ const plans = [
     id: "essential",
     name: "Booker Essential",
     icon: BookOpen,
-    m: 499,
-    y: 5499,
+    m: 599,
+    y: 6589,
     desc: "For businesses that need reliable bookkeeping and essential financial records.",
     feat: [
       "Up to 50 transactions per month",
@@ -45,8 +45,8 @@ const plans = [
     id: "elevate",
     name: "Booker Elevate",
     icon: FileText,
-    m: 799,
-    y: 8789,
+    m: 899,
+    y: 9889,
     desc: "For growing businesses seeking accounting support, tax compliance and financial visibility.",
     feat: [
       "Up to 200 transactions per month",
