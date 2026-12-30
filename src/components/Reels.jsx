@@ -7,7 +7,7 @@ const reelsData = [
   {
     id: 1,
     title: "We will be number one",
-    subtitle: "Booker Accounting & Consultancy",
+    subtitle: "Booker Accounting & Consulting",
     thumbnail: "/images/reel1.png",
     videoSrc: "/videos/reel1.mp4",
     link: "https://www.instagram.com/reel/DZsLXPXsFRI/",
@@ -16,7 +16,7 @@ const reelsData = [
     id: 2,
     title:
       "Dubai Investment Funds Reality Want to invest in Dubai real estate but don't know how to legally transfer your funds from India?",
-    subtitle: "Booker Accounting & Consultancy",
+    subtitle: "Booker Accounting & Consulting",
     thumbnail: "/images/reel2.png",
     videoSrc: "/videos/reel2.mp4",
     link: "https://www.instagram.com/reel/DaDWra7MSlC/",
@@ -24,7 +24,7 @@ const reelsData = [
   {
     id: 3,
     title: "Handle your finance with experts.",
-    subtitle: "Booker Accounting & Consultancy",
+    subtitle: "Booker Accounting & Consulting",
     thumbnail: "/images/reel3.png",
     videoSrc: "/videos/reel3.mp4",
     link: "https://www.instagram.com/reel/DQZDrcSD-9S/",
@@ -32,7 +32,7 @@ const reelsData = [
   {
     id: 4,
     title: "So when are you contacting Booker",
-    subtitle: "Booker Accounting & Consultancy",
+    subtitle: "Booker Accounting & Consulting",
     thumbnail: "/images/reel4.png",
     videoSrc: "/videos/reel4.mp4",
     link: "https://www.instagram.com/reel/DZ41kyQsGcI/",

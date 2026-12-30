@@ -383,8 +383,19 @@ export default function AccountingBookkeepingClient() {
             <p className="max-w-3xl text-lg sm:text-2xl leading-relaxed">
               Our accounting specialists combine qualified team credentials across ACCA, CPA, and ICAI with Zoho Authorized Partner expertise—supporting Zoho Books, QuickBooks, and Xero from our Business Bay office.
             </p>
-            <ol className="mt-16 grid sm:grid-cols-3 gap-6 border-t border-white/40 pt-7 text-xl font-medium">
-              <li>Zoho Authorized Partner</li>
+            <ol className="mt-16 grid sm:grid-cols-3 gap-6 border-t border-white/40 pt-7 text-xl font-medium items-center">
+              <li className="flex items-center gap-4">
+                <span className="inline-flex items-center justify-center rounded-xl bg-white px-3 py-1.5 shrink-0">
+                  <Image
+                    src="/images/zoho.png"
+                    alt="Zoho Authorized Partner"
+                    width={64}
+                    height={28}
+                    className="h-7 w-auto object-contain"
+                  />
+                </span>
+                <span>Zoho Authorized Partner</span>
+              </li>
               <li>ACCA, CPA &amp; ICAI Qualified</li>
               <li>Written Scope &amp; Fee First</li>
             </ol>
@@ -476,7 +487,7 @@ export default function AccountingBookkeepingClient() {
         {/* ── FINAL CTA ── */}
         <section ref={office} className="relative bg-white">
           <motion.div style={reduce ? {} : { clipPath: clip }} className="relative h-[75vh] min-h-[540px] bg-black">
-            <Image src="/images/contactus.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
+            <Image src="/images/handshake.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
               <h2 className="max-w-5xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
                 Get your books in order

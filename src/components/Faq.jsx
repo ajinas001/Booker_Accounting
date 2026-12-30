@@ -43,8 +43,8 @@ export default function FaqSection() {
             </span>
           </h2>
           <p className="text-slate-600 text-lg leading-relaxed mb-8 max-w-md">
-            Everything you need to know about the new UAE E-Invoicing 
-            regulations and how our platform ensures your business remains compliant.
+            Everything you need to know about the new UAE E-Invoicing
+            regulations and how our team helps your business stay compliant.
           </p>
           <Link 
             href="/faq" 

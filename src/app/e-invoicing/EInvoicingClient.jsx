@@ -459,7 +459,7 @@ export default function EInvoicingClient() {
         {/* ── FINAL CTA ── */}
         <section ref={office} className="relative bg-white">
           <motion.div style={reduce ? {} : { clipPath: clip }} className="relative h-[75vh] min-h-[540px] bg-black">
-            <Image src="/images/contactus.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
+            <Image src="/images/handshake.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
               <h2 className="max-w-5xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
                 Find out what your business needs to do next
