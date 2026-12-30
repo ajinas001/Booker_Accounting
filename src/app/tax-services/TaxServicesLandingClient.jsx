@@ -4,14 +4,15 @@ import React, { useCallback } from "react";
 import { FileText, CalendarCheck, Trash2 } from "lucide-react";
 import TaxHeroSection from "@/components/landing/TaxHeroSection";
 import Footer from "@/components/Footer";
-import { COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 /* Design tokens (from the approved design)
    ink #0E2F36 · teal #185561 · aqua #5CB9CA · soft #F5F7FA · line #E2E8F0 · muted #4A5568 */
 
 const FORM_ID = "tax-consultation-form";
 const PHONE_HREF = "tel:+97145853818";
-const WA_LINK = "https://wa.me/97145853818";
+const WA_LINK = buildWhatsAppUrl("Corporate Tax & VAT");
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5CB9CA]";
@@ -85,14 +86,14 @@ const steps = [
 const stats = [
   { value: COMPANY_STATS.yearsExperience, label: "years of experience" },
   { value: COMPANY_STATS.clientsServed, label: "happy clients" },
-  { value: COMPANY_STATS.complianceRate, label: "compliance rate" },
+  { value: "Mon–Sat", label: "9 AM – 6 PM support" },
 ];
 
 const testimonials = [
   {
     name: "Mohammed Fazal",
     place: "Dubai",
-    text: "Had a great experience with the BAC team. Truly amazing with phenomenal expertise in Taxation, humble approach, attention to detail and always available for support 24/7. One of the best Tax Consultants in UAE.",
+    text: "Had a great experience with the BAC team. Truly amazing with phenomenal expertise in Taxation, humble approach, attention to detail and reliable support. One of the best Tax Consultants in UAE.",
   },
   {
     name: "Abhilash Mettammal",
@@ -198,7 +199,7 @@ export default function TaxServicesLandingClient() {
                 onClick={scrollToForm}
                 className={`${primaryBtn} self-center`}
               >
-                Get a Free Consultation
+                {COMPANY_CREDENTIALS.bookingCtaLabel}
               </button>
             </div>
           </section>
@@ -357,7 +358,7 @@ export default function TaxServicesLandingClient() {
                   onClick={scrollToForm}
                   className={`${primaryBtn} border border-transparent`}
                 >
-                  Get a Free Consultation
+                  {COMPANY_CREDENTIALS.bookingCtaLabel}
                 </button>
                 <a
                   href={PHONE_HREF}
@@ -369,9 +370,10 @@ export default function TaxServicesLandingClient() {
                   href={WA_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("Corporate Tax & VAT", "/tax-services")}
                   className={` text-white inline-flex items-center min-h-[52px] px-[26px] rounded-[10px] bg-textsecondary text-white font-semibold hover:bg-[#197741] transition-colors ${FOCUS}`}
                 >
-                  WhatsApp Us
+                  {COMPANY_CREDENTIALS.secondaryCtaLabel}
                 </a>
               </div>
             </div>

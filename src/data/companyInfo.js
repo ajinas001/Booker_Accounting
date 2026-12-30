@@ -8,20 +8,18 @@ export const COMPANY_STATS = {
   clientsServedCount: 500,
   yearsExperience: "10+",
   yearsExperienceCount: 10,
-  complianceRate: "99.8%",
-  complianceRateLabel: "Compliance Rate",
-  support: "24/7",
-  evidenceNote:
-    "Based on internal client engagement and on-time UAE filing records across 500+ businesses supported over 10+ years of practice.",
+  businessHoursShort: "Mon–Sat",
+  businessHoursFull: "Monday to Saturday, 9:00 AM – 6:00 PM GST",
 };
 
 export const COMPANY_CREDENTIALS = {
   legalName: "Booker Accounting & Consulting L.L.C",
   tradeName: "Booker Accounting & Consulting",
   description:
-    "Booker Accounting & Consulting L.L.C provides trusted accounting, bookkeeping, Corporate Tax & VAT consultation, AML compliance, and management advisory services across Dubai and the UAE.",
+    "Booker Accounting & Consulting provides trusted accounting, bookkeeping, e-invoicing readiness, Corporate Tax & VAT consultation, AML compliance, and management advisory services across Dubai and the UAE.",
   bookingCtaLabel: "Book Free Assessment",
   bookingCtaHref: "/contact#contact-form",
+  secondaryCtaLabel: "WhatsApp Us",
   tradeLicenceNumber: "1407736",
   issuingAuthority: "Dubai Department of Economy and Tourism (DET)",
   legalForm: "Limited Liability Company (LLC)",
@@ -46,10 +44,11 @@ export const COMPANY_CREDENTIALS = {
   phone: "+971 4 585 3818",
   phoneDigits: "97145853818",
   email: "info@bookeraccounting.com",
-  whatsappUrl: "https://wa.me/97145853818?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth.",
-  // Status note as required by brief: audit registration on hold for now
-
-  auditRegistrationNote: "Statutory audits are coordinated through approved, registered UAE audit partners.",
+  whatsappBaseUrl: "https://wa.me/97145853818",
+  whatsappUrl:
+    "https://wa.me/97145853818?text=Hello%20Booker%20Accounting%20%26%20Consulting%2C%20I%20would%20like%20to%20book%20a%20free%20assessment.",
+  auditRegistrationNote:
+    "Statutory audits are coordinated through approved, registered UAE audit partners.",
   professionalMemberships: [
     {
       code: "ACCA",
@@ -69,3 +68,9 @@ export const COMPANY_CREDENTIALS = {
   ],
 };
 
+export function buildWhatsAppUrl(service) {
+  const msg = service
+    ? `Hello Booker Accounting & Consulting, I would like a free assessment for ${service}.`
+    : "Hello Booker Accounting & Consulting, I would like to book a free assessment.";
+  return `https://wa.me/${COMPANY_CREDENTIALS.phoneDigits}?text=${encodeURIComponent(msg)}`;
+}

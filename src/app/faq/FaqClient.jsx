@@ -11,7 +11,8 @@ import FloatingMenuButton from "@/components/FloatingMenuButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingActions from "@/components/FloatingActions";
 import FloatingService from "@/components/FloatingService";
-import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 const faqs = [
   {
@@ -281,16 +282,24 @@ export default function FAQPage() {
           </div>
 
           {/* CTA Section */}
-          <div className="relative z-10">
+          <div className="relative z-10 flex flex-wrap gap-3">
             <Link
-              href={`https://wa.me/${COMPANY_CREDENTIALS.phoneDigits}?text=I%20would%20like%20a%20free%20consultation`}
+              href="/contact#contact-form"
+              className="group flex items-center gap-3 bg-textsecondary text-white px-7 py-4 rounded-2xl hover:text-textsecondary font-semibold text-base hover:bg-white transition-all hover:shadow-xl active:scale-95"
+            >
+              {COMPANY_CREDENTIALS.bookingCtaLabel}
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <a
+              href={buildWhatsAppUrl("Accounting & Tax Services")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 bg-textsecondary text-white px-8 py-5 rounded-2xl hover:text-textsecondary font-semibold text-lg hover:bg-white transition-all hover:shadow-xl active:scale-95"
+              onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/faq")}
+              className="flex items-center gap-2.5 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-4 rounded-2xl font-semibold text-base transition-all hover:shadow-xl active:scale-95"
             >
-              Book Your Free Consultation
-              <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-            </Link>
+              <MessageCircle className="w-5 h-5" />
+              {COMPANY_CREDENTIALS.secondaryCtaLabel}
+            </a>
           </div>
         </div>
       </section>

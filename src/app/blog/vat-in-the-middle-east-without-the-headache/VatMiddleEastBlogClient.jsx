@@ -1065,10 +1065,10 @@ const VatMiddleEastBlogClient = () => {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <Link
-                href="/contact"
+                href="/contact#contact-form"
                 className="inline-block bg-white text-teal-900 px-8 py-4 rounded-full font-bold hover:bg-teal-50 transition shadow-md"
               >
-                Book a free consultation →
+                Book Free Assessment →
               </Link>
               <a
                 href="/pdf/BookerAccounting_VAT_Guide_Middle_East_2026_1.pdf"

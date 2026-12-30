@@ -19,11 +19,13 @@ import {
   Microscope,
   ArrowRight,
   ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { COMPANY_CREDENTIALS, COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 // ─── Static data ────────────────────────────────────────────────────────────
 
@@ -405,9 +407,19 @@ export default function AuditAssurancePage() {
                 href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textprimary hover:bg-white hover:text-textsecondary text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
               >
-                Book Free Assessment
+                {COMPANY_CREDENTIALS.bookingCtaLabel}
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href={buildWhatsAppUrl("Audit & Assurance")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Audit & Assurance", "/audit-assurance")}
+                className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
+              >
+                <MessageCircle className="w-4 h-4" />
+                {COMPANY_CREDENTIALS.secondaryCtaLabel}
+              </a>
               <Link
                 href="#services"
                 className="inline-flex items-center gap-2 border border-white/30 text-white hover:border-white/70 px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"

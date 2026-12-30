@@ -91,10 +91,10 @@ export default function Dashboard() {
   ];
 
   const results = [
-    { icon: DollarSign, label: 'Average Tax Savings', value: 'AED 45K+', color: 'bg-teal-500' },
-    { icon: TrendingUp, label: 'Financial Clarity', value: '100%', color: 'bg-teal-400' },
-    { icon: FileText, label: COMPANY_STATS.complianceRateLabel, value: COMPANY_STATS.complianceRate, color: 'bg-teal-600' },
-    { icon: BarChart3, label: 'Time Saved', value: '20+ hrs/month', color: 'bg-teal-500' }
+    { icon: DollarSign, label: 'Clients Served', value: COMPANY_STATS.clientsServed, color: 'bg-teal-500' },
+    { icon: TrendingUp, label: 'Years Experience', value: COMPANY_STATS.yearsExperience, color: 'bg-teal-400' },
+    { icon: FileText, label: 'Trade Licence (DET)', value: '1407736', color: 'bg-teal-600' },
+    { icon: BarChart3, label: 'Business Hours', value: COMPANY_STATS.businessHoursShort, color: 'bg-teal-500' }
   ];
 
   return (
@@ -200,7 +200,7 @@ export default function Dashboard() {
             <div className="mt-12 bg-gradient-to-r from-teal-600 to-teal-700 p-8 rounded-lg text-white">
               <h3 className="text-2xl font-bold mb-4">Why Our Assessment-First Approach Works</h3>
               <p className="mb-6 text-teal-100">
-                After step 2, you'll receive a detailed proposal that outlines EXACTLY what you need and what it costs. No guessing. No surprise charges. Just transparency and a clear roadmap forward. Pricing depends entirely on your assessment results—from AED 200 for minimal needs to AED 200K+ for comprehensive enterprise solutions.
+                After step 2, you'll receive a detailed proposal that outlines EXACTLY what you need and what it costs. No guessing. No surprise charges. Our fees depend on your transaction volume, the services you need, and the condition of your records.
               </p>
               <div className="grid md:grid-cols-3 gap-4">
                 <div className="bg-white/10 p-4 rounded-lg backdrop-blur">
@@ -313,7 +313,7 @@ export default function Dashboard() {
                   <div className="w-3 h-3 bg-teal-600 rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <h4 className="font-bold text-gray-900">Custom Solutions, Not One-Size-Fits-All</h4>
-                    <p className="text-gray-700 text-sm">Your plan is built specifically for your business, industry, and complexity. From AED 200 to AED 200K+, we scale to YOUR needs.</p>
+                    <p className="text-gray-700 text-sm">Your plan is built specifically for your business, industry, and complexity, with scope and fees confirmed in writing before work starts.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">

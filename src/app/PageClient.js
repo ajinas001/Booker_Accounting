@@ -24,51 +24,30 @@ import Call from '@/components/Call';
 import Testimonials from '@/components/Testimonials';
 import ServicesPopup from '@/components/ServicesPopup';
 import Faq from '@/components/Faq';
-import FloatingActions from '@/components/FloatingActions';
 import LeadMagnet from '@/components/LeadMagnet';
-import FloatingService from '@/components/FloatingService';
-import VideoResources from '@/components/VideoResources';
-import IndustryDetailPage from '@/components/Industries';
-import Samplesection from '@/components/Sample';
 import BlogHome from '@/components/BlogHome';
 import ReelsSection from '@/components/Reels';
 
 const BookerAccountingWebsite = () => {
-
-
   return (
-
     <div className="min-h-screen text-foreground ">
       <Navbar />
       <LoadingScreen />
       <HeroSection />
-      {/* <MainAchievements /> */}
       <HomeAboutTimeline />
       <MainVisionSection />
-
       <Services />
       <MotoSwiper />
-      {/* <IndustryDetailPage/> */}
       <IndustriesSection />
       <LeadMagnet/>
-      {/* <Samplesection/> */}
-      {/* <ServicesPopup/> */}
-         <ReelsSection/>
+      <ReelsSection/>
       <OurProcess />
-   
       <Testimonials />
-      {/* <Call /> */}
-      {/* <VideoResources/> */}
-      {/* <Dashboard/> */}
-      {/* <Whychoose /> */}
       <BlogHome/>
       <OneFirm />
       <Faq />
       <ContactSection />
       <ScrollToTop />
-      <FloatingActions/>
-      <FloatingService/>
-      {/* <FloatingMenuButton /> */}
       <Footer />
     </div>
   );

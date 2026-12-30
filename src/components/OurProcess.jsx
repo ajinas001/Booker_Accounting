@@ -205,15 +205,11 @@ export default function OurProcess() {
             Why Our Assessment-First Approach Works
           </h3>
 
-          <p className="mb-10 text-teal-100 text-lg leading-relaxed max-w-3xl">
-            After step 2, you'll receive a detailed proposal outlining exactly
-            what you need and the exact cost—no guessing, no surprises. Just
-            complete transparency. Your pricing is fully dependent on your
-            assessment results — from
-            <span className="font-semibold text-white"> AED 200</span> for
-            minimal needs to
-            <span className="font-semibold text-white"> AED 200K+</span> for
-            enterprise-grade solutions.
+          <p className="mb-8 text-teal-100 text-base md:text-lg leading-relaxed max-w-3xl">
+            After step 2, you&apos;ll receive a detailed proposal outlining exactly
+            what you need and the exact cost—no guessing, no surprises. Our fees
+            depend on your transaction volume, the services you need, and the
+            condition of your records, confirmed in writing before work starts.
           </p>
 
           <div className="grid md:grid-cols-3 gap-6">

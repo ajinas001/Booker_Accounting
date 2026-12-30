@@ -328,9 +328,9 @@ const MainVisionSection = () => {
         </p>
 
         {/* Line 4: Core Value Heading */}
-        <h1 className="font-sans font-normal text-[#008f95] text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide leading-none uppercase break-words w-full">
+        <h2 className="font-sans font-normal text-[#008f95] text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide leading-none uppercase break-words w-full">
           Simplify Accounting
-        </h1>
+        </h2>
 
         {/* Line 5: Script/Handwritten Subtitle */}
         <p className="font-serif italic text-[#5a6b73] text-xs sm:text-sm md:text-base lg:text-lg tracking-wide my-2 lowercase">

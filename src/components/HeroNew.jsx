@@ -52,12 +52,12 @@ export default function HeroSection() {
           </p>
 
           <motion.a
-            href="#contact"
+            href="/contact#contact-form"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             className="inline-block text-white text-lg font-semibold px-8 py-3 rounded-full border-2 hover:shadow-xl transition-all"
           >
-            Get Started
+            Book Free Assessment
           </motion.a>
         </div>
       </motion.div>

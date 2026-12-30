@@ -2,11 +2,9 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
 import LenisWrapper from "@/components/LenisWrapper";
-import LoadingScreen from "@/components/LoadingSreen";
-import FloatingService from "@/components/FloatingService";
-import FloatingActions from "@/components/FloatingActions";
+import MobileContactBar from "@/components/MobileContactBar";
+import CookieConsent from "@/components/CookieConsent";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
 import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 
@@ -33,21 +31,19 @@ export const metadata = {
     canonical: "/",
   },
 
-  title: {
-    default: "Booker Accounting & Consulting",
-    template: "%s | Booker Accounting & Consulting",
-  },
+  title: "Booker Accounting & Consulting",
 
   description: COMPANY_CREDENTIALS.description,
 
   keywords: [
     "Bookkeeping Services",
+    "E-Invoicing Services UAE",
     "Financial Advisory",
     "Tax Compliance",
     "Business Accounting",
     "Dubai Accounting Firm",
     "UAE Accounting Services",
-    "Booker Accounting and Consulting",
+    "Booker Accounting & Consulting",
   ],
 
   icons: {
@@ -58,7 +54,7 @@ export const metadata = {
   openGraph: {
     title: "Booker Accounting & Consulting",
     description:
-      "Expert bookkeeping, tax compliance, and strategic financial advisory services in the UAE.",
+      "Bookkeeping, e-invoicing readiness, tax compliance, and strategic financial advisory services in the UAE.",
     url: "https://www.bookeraccounting.com",
     siteName: "Booker Accounting & Consulting",
     locale: "en_US",
@@ -77,7 +73,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Booker Accounting & Consulting",
     description:
-      "Expert bookkeeping, tax compliance, and strategic financial advisory services in the UAE.",
+      "Bookkeeping, e-invoicing readiness, tax compliance, and strategic financial advisory services in the UAE.",
     images: ["https://www.bookeraccounting.com/icon-512.png"],
   },
 };
@@ -90,7 +86,7 @@ export default function RootLayout({ children }) {
           ${poppins.variable}
           ${inter.variable}
           ${geistMono.variable}
-          antialiased
+          antialiased pb-20 lg:pb-0
         `}
       >
         <LenisWrapper>
@@ -124,8 +120,6 @@ export default function RootLayout({ children }) {
 
                 areaServed: "United Arab Emirates",
 
-                priceRange: "AED 200 - AED 200,000",
-
                 sameAs: [
                   "https://www.linkedin.com/company/bookeraccounting/",
                   "https://www.instagram.com/booker_consulting",
@@ -136,7 +130,6 @@ export default function RootLayout({ children }) {
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
                   name: "Services",
-
                   itemListElement: [
                     {
                       "@type": "Offer",
@@ -145,7 +138,13 @@ export default function RootLayout({ children }) {
                         name: "Bookkeeping & Accounting",
                       },
                     },
-
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "E-Invoicing Services",
+                      },
+                    },
                     {
                       "@type": "Offer",
                       itemOffered: {
@@ -153,7 +152,6 @@ export default function RootLayout({ children }) {
                         name: "Corporate Tax Advisory",
                       },
                     },
-
                     {
                       "@type": "Offer",
                       itemOffered: {
@@ -161,7 +159,6 @@ export default function RootLayout({ children }) {
                         name: "VAT Advisory & Compliance",
                       },
                     },
-
                     {
                       "@type": "Offer",
                       itemOffered: {
@@ -169,12 +166,11 @@ export default function RootLayout({ children }) {
                         name: "AML Compliance Consultancy",
                       },
                     },
-
                     {
                       "@type": "Offer",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Audit & Assurance",
+                        name: "Audit Readiness & Assurance",
                       },
                     },
                   ],
@@ -185,11 +181,10 @@ export default function RootLayout({ children }) {
 
           {children}
 
-          <FloatingActions />
-          <FloatingService />
+          <MobileContactBar />
+          <CookieConsent />
         </LenisWrapper>
 
-        <GoogleAnalytics gaId="G-QFX59S5C1E" />
         <GoogleAdsTag />
       </body>
     </html>

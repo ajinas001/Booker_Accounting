@@ -20,8 +20,8 @@ export default function HeroAbout() {
       ),
     },
     {
-      number: COMPANY_STATS.complianceRate,
-      label: COMPANY_STATS.complianceRateLabel,
+      number: "DET 1407736",
+      label: "Licensed in Dubai",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -48,8 +48,8 @@ export default function HeroAbout() {
       ),
     },
     {
-      number: "24/7",
-      label: "Support",
+      number: COMPANY_STATS.businessHoursShort,
+      label: "9 AM – 6 PM GST",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -183,7 +183,7 @@ export default function HeroAbout() {
           ))}
         </div>
         <p className="mt-4 text-xs text-gray-500 text-center">
-          {COMPANY_STATS.evidenceNote}
+          Business hours: {COMPANY_STATS.businessHoursFull}.
         </p>
       </motion.div>
     </motion.div>

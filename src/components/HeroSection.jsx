@@ -4,7 +4,9 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
+import { FaWhatsapp } from "react-icons/fa6";
 import { 
     HiOutlineClipboardDocumentCheck, 
     HiOutlineDocumentText, 
@@ -16,34 +18,39 @@ import {
 
 const services = [
     {
+        title: "Accounting and Bookkeeping",
+        href: "/accounting-bookkeeping",
+        icon: <HiOutlineCalculator className="w-12 h-12 text-black" />,
+    },
+    {
+        title: "E-Invoicing",
+        href: "/e-invoicing",
+        icon: <HiOutlineDocumentText className="w-12 h-12 text-black" />,
+    },
+    {
         title: "Audit & Assurance",
         href: "/audit-assurance",
-        icon: <HiOutlineClipboardDocumentCheck className="w-14 h-14 text-black" />,
+        icon: <HiOutlineClipboardDocumentCheck className="w-12 h-12 text-black" />,
     },
     {
         title: "Taxation",
         href: "/taxation",
-        icon: <HiOutlineDocumentText className="w-14 h-14 text-black" />,
-    },
-    {
-        title: "Accounting and Bookkeeping",
-        href: "/accounting-bookkeeping",
-        icon: <HiOutlineCalculator className="w-14 h-14 text-black" />,
+        icon: <HiOutlineDocumentText className="w-12 h-12 text-black" />,
     },
     {
         title: "Business Advisory Service",
         href: "/business-advisory",
-        icon: <HiOutlineBriefcase className="w-14 h-14 text-black" />,
+        icon: <HiOutlineBriefcase className="w-12 h-12 text-black" />,
     },
     {
         title: "Business Support Service",
         href: "/business-support",
-        icon: <HiOutlineBuildingOffice className="w-14 h-14 text-black" />,
+        icon: <HiOutlineBuildingOffice className="w-12 h-12 text-black" />,
     },
     {
         title: "Anti Money Laundering",
         href: "/aml",
-        icon: <HiOutlineShieldCheck className="w-14 h-14 text-black" />,
+        icon: <HiOutlineShieldCheck className="w-12 h-12 text-black" />,
     },
 ];
 export default function HeroSection() {
@@ -126,22 +133,35 @@ export default function HeroSection() {
                                 From Compliance to Growth – We Simplify Your Finance, So You Can Focus on Your Business.
                             </p>
 
-                            <Link
-                                href="/contact#contact-form"
-                                className="group inline-flex items-center justify-center gap-2 bg-textsecondary hover:bg-white hover:text-textsecondary text-white text-xs md:text-sm font-bold w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
-                            >
-                                Book Free Assessment
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    strokeWidth={2.5}
-                                    stroke="currentColor"
-                                    className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform"
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Link
+                                    href="/contact#contact-form"
+                                    className="group inline-flex items-center justify-center gap-2 bg-textsecondary hover:bg-white hover:text-textsecondary text-white text-xs md:text-sm font-bold w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
                                 >
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                                </svg>
-                            </Link>
+                                    {COMPANY_CREDENTIALS.bookingCtaLabel}
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        strokeWidth={2.5}
+                                        stroke="currentColor"
+                                        className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                    </svg>
+                                </Link>
+
+                                <a
+                                    href={buildWhatsAppUrl("Accounting & Tax Services")}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/")}
+                                    className="inline-flex items-center justify-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white text-xs md:text-sm font-bold w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
+                                >
+                                    <FaWhatsapp className="w-4 h-4 shrink-0" />
+                                    {COMPANY_CREDENTIALS.secondaryCtaLabel}
+                                </a>
+                            </div>
                         </div>
 
                         {/* Badges Column Stack */}
@@ -217,7 +237,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* Compact Row Matrix Grid Grid Container */}
-               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3 justify-center justify-items-center w-full max-w-7xl mx-auto">
+               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 justify-center justify-items-center w-full max-w-7xl mx-auto">
     {services.map((service, index) => (
         <Link key={index} href={service.href} className="w-full max-w-[200px]">
             <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100 flex flex-col items-center justify-between text-center hover:shadow-md transition-all duration-300 group cursor-pointer min-h-[145px] h-full">

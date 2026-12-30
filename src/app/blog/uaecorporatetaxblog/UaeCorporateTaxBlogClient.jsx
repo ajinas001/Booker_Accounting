@@ -622,10 +622,10 @@ const UAECorporateTaxBlog = () => {
               stress-free — for businesses of all sizes across the UAE.
             </p>
             <Link
-              href="/contact"
+              href="/contact#contact-form"
               className="inline-block bg-white text-teal-900 px-8 py-4 rounded-full font-bold hover:bg-teal-50 transition"
             >
-              Book a free consultation →
+              Book Free Assessment →
             </Link>
           </Section>
         </main>

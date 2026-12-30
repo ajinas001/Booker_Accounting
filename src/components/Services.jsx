@@ -22,6 +22,21 @@ const services = [
   },
 
   {
+    id: 10,
+    title: "E-Invoicing",
+    description:
+      "Readiness Check • ASP Selection & Appointment • Data & System Preparation • Testing • Go-Live Support",
+    buttonText: "Explore",
+    link: "/e-invoicing",
+    bgColor: "bg-black",
+    textColor: "text-white",
+    span: "lg:col-span-1 lg:row-span-1",
+    borderRadius: "rounded-tl-[60px]",
+    height: "min-h-[380px]",
+    type: "content",
+  },
+
+  {
     id: 2,
     type: "icon",
     iconType: "arrow",
@@ -131,13 +146,13 @@ export default function AccountingServices() {
   return (
     <div className="min-h-screen bg-white p-4 md:p-8">
       <section className="py-12 px-6 md:px-16">
-        <h1 className="text-4xl md:text-6xl font-light text-gray-900 leading-tight">
+        <h2 className="text-4xl md:text-6xl font-light text-gray-900 leading-tight">
           Business Consultants <br />
           for a{" "}
           <span className="font-semibold text-textsecondary">
             Growth Mindset
           </span>
-        </h1>
+        </h2>
       </section>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 grid-flow-dense">

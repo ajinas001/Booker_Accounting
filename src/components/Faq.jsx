@@ -18,6 +18,10 @@ const faqs = [
     answer: "An ASP is a government-approved platform that enables businesses to generate, validate, and archive e-invoices in compliance with UAE regulations.",
   },
   {
+    question: "How much do your services cost?",
+    answer: "Our fees depend on your transaction volume, the services you need and the condition of your records. We confirm the scope and price in writing before any work starts.",
+  },
+  {
     question: "Are there penalties for non-compliance?",
     answer: "Yes. Failure to comply may result in monetary penalties, rejection of invoices, and VAT compliance issues once the mandate is enforced for your business category.",
   },

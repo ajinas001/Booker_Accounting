@@ -68,8 +68,8 @@ const StarRating = ({ rating }) => (
 const results = [
   { icon: Wallet, label: "Clients Served", value: COMPANY_STATS.clientsServed },
   { icon: TrendingUp, label: "Years Experience", value: COMPANY_STATS.yearsExperience },
-  { icon: FileText, label: COMPANY_STATS.complianceRateLabel, value: COMPANY_STATS.complianceRate },
-  { icon: BarChart3, label: "Dedicated Support", value: COMPANY_STATS.support },
+  { icon: FileText, label: "Trade Licence (DET)", value: "1407736" },
+  { icon: BarChart3, label: "Business Hours", value: COMPANY_STATS.businessHoursShort },
 ];
 
 const benefits = [
@@ -90,7 +90,7 @@ const whyItems = [
   },
   {
     title: "Custom solutions, not one-size-fits-all",
-    desc: "Your plan is built specifically for your business, industry, and complexity. From AED 200 to AED 200K+, we scale to your needs.",
+    desc: "Your plan is built specifically for your business, transaction volume, and complexity—with scope and fees confirmed in writing before work starts.",
   },
   {
     title: "Complete transparency",
@@ -104,7 +104,7 @@ const whyItems = [
 
 const testimonials = [
   {
-    text: "Had a great experience with the BAC team. Truly amazing with phenomenal expertise in Taxation, humble approach, attention to detail and always available for support 24/7. One of the best Tax Consultants in UAE.",
+    text: "Had a great experience with the BAC team. Truly amazing with phenomenal expertise in Taxation, humble approach, attention to detail and reliable support. One of the best Tax Consultants in UAE.",
     name: "Mohammed Fazal",
     place: "Dubai",
     rating: 5,
@@ -164,7 +164,7 @@ function HeroBg() {
           Trusted Across the UAE
         </motion.p>
 
-        <motion.h1
+        <motion.h2
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
@@ -173,7 +173,7 @@ function HeroBg() {
           Real Results for
           <br />
           <span className="text-[#008f95]">Real Businesses</span>
-        </motion.h1>
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 14 }}
@@ -356,7 +356,7 @@ export default function Testimonials() {
             ))}
           </motion.div>
           <p className="text-xs text-gray-500 text-center mb-10">
-            {COMPANY_STATS.evidenceNote}
+            Business hours: {COMPANY_STATS.businessHoursFull}. Trade Licence No. 1407736 (Dubai DET).
           </p>
 
           {/* ──────────────────────────────────────────

@@ -108,7 +108,7 @@ export default function HeroSection() {
 
                         {/* CTA Button */}
                         <motion.a
-                            href="#contact"
+                            href="/contact#contact-form"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1.5, duration: 0.8 }}
@@ -116,7 +116,7 @@ export default function HeroSection() {
                             whileTap={{ scale: 0.97 }}
                             className="inline-block text-white text-lg font-semibold w-fit px-8 py-3 rounded-tl-full rounded-tr-full rounded-br-full border-2 hover:shadow-xl transition-all duration-300"
                         >
-                            Get Started
+                            Book Free Assessment
                         </motion.a>
                     </motion.div>
                 </div>

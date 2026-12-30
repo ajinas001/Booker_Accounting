@@ -4,7 +4,7 @@ import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
 export const metadata = {
   title: "Corporate Tax & VAT Services in the UAE | Booker Accounting",
   description:
-    "Corporate Tax and VAT registration, filing, and deregistration support in Dubai & across the UAE. Avoid penalties and ensure 100% compliance. Get a free consultation.",
+    "Corporate Tax and VAT registration, filing, and deregistration support in Dubai & across the UAE. Book a free assessment with our tax team.",
   alternates: {
     canonical: "/tax-services",
   },

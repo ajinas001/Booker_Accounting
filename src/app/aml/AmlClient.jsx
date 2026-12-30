@@ -29,7 +29,10 @@ import {
   Shield,
   CheckCircle,
   ChevronRight,
+  MessageCircle,
 } from "lucide-react";
+import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -474,12 +477,22 @@ export default function AntiMoneyLaunderingPage() {
             className="flex flex-wrap gap-4"
           >
             <Link
-              href="#contact-form"
+              href="/contact#contact-form"
               className="inline-flex items-center gap-2 bg-textprimary hover:bg-white hover:text-textsecondary text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
             >
-              Schedule a Compliance Review
+              {COMPANY_CREDENTIALS.bookingCtaLabel}
               <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href={buildWhatsAppUrl("AML Compliance")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("AML Compliance", "/aml")}
+              className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
+            >
+              <MessageCircle className="w-4 h-4" />
+              {COMPANY_CREDENTIALS.secondaryCtaLabel}
+            </a>
             <Link
               href="#services"
               className="inline-flex items-center gap-2 border border-white/30 text-white hover:border-white/70 px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
@@ -825,13 +838,25 @@ export default function AntiMoneyLaunderingPage() {
                 requirements — so you get expert guidance that's practical,
                 accurate, and immediately actionable.
               </p>
-              <Link
-                href="/contact#contact-form"
-                className="inline-flex items-center gap-2 bg-textsecondary hover:bg-purpletint text-white hover:text-textsecondary px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200"
-              >
-                Book Free Assessment
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/contact#contact-form"
+                  className="inline-flex items-center gap-2 bg-textsecondary hover:bg-purpletint text-white hover:text-textsecondary px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200"
+                >
+                  {COMPANY_CREDENTIALS.bookingCtaLabel}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={buildWhatsAppUrl("AML Compliance")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("AML Compliance", "/aml")}
+                  className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-colors duration-200"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {COMPANY_CREDENTIALS.secondaryCtaLabel}
+                </a>
+              </div>
             </motion.div>
 
             {/* Right — why BAC checklist */}

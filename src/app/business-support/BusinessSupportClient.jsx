@@ -24,20 +24,22 @@ import {
   Minus,
   Users,
   ShieldCheck,
+  MessageCircle,
 } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingService from "@/components/FloatingService";
-import { COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
 const stats = [
   { value: COMPANY_STATS.clientsServed, label: "Businesses Supported" },
   { value: COMPANY_STATS.yearsExperience, label: "Years Experience" },
-  { value: COMPANY_STATS.complianceRate, label: COMPANY_STATS.complianceRateLabel },
+  { value: "DET 1407736", label: "Licensed in Dubai" },
   { value: "UAE-Wide", label: "Mainland & Free Zones" },
 ];
 
@@ -383,12 +385,22 @@ export default function BusinessSupportPage() {
               className="flex flex-wrap gap-4"
             >
               <Link
-                href="/contact"
+                href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textprimary hover:bg-white text-white hover:text-textsecondary px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
               >
-                Get Started
+                {COMPANY_CREDENTIALS.bookingCtaLabel}
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href={buildWhatsAppUrl("Business Support")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Business Support", "/business-support")}
+                className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
+              >
+                <MessageCircle className="w-4 h-4" />
+                {COMPANY_CREDENTIALS.secondaryCtaLabel}
+              </a>
               <Link
                 href="#services"
                 className="inline-flex items-center gap-2 border border-white/30 text-white hover:border-white/70 px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
@@ -472,7 +484,7 @@ export default function BusinessSupportPage() {
                 {[
                   { value: COMPANY_STATS.clientsServed, label: "Businesses supported" },
                   { value: COMPANY_STATS.yearsExperience, label: "Years experience" },
-                  { value: COMPANY_STATS.complianceRate, label: "Compliance rate" },
+                  { value: "DET 1407736", label: "Licensed in Dubai" },
                 ].map((s) => (
                   <div key={s.label}>
                     <p className="text-2xl md:text-3xl font-bold text-textsecondary mb-1">
@@ -485,7 +497,7 @@ export default function BusinessSupportPage() {
                 ))}
               </div>
               <p className="text-xs text-gray-400 mt-4">
-                {COMPANY_STATS.evidenceNote}
+                Business hours: {COMPANY_STATS.businessHoursFull}.
               </p>
             </motion.div>
 
@@ -624,13 +636,25 @@ export default function BusinessSupportPage() {
                   jurisdiction, and timeline for your specific goals — at no
                   obligation.
                 </p>
-                <Link
-                  href="/contact#contact-form"
-                  className="inline-flex items-center gap-2 bg-textsecondary hover:bg-white text-white hover:text-textsecondary px-6 py-3 rounded-md font-semibold text-sm transition-colors duration-200"
-                >
-                  Book Free Assessment
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/contact#contact-form"
+                    className="inline-flex items-center gap-2 bg-textsecondary hover:bg-white text-white hover:text-textsecondary px-6 py-3 rounded-md font-semibold text-sm transition-colors duration-200"
+                  >
+                    {COMPANY_CREDENTIALS.bookingCtaLabel}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl("Business Support")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("Business Support", "/business-support")}
+                    className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-6 py-3 rounded-md font-semibold text-sm transition-colors duration-200"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    {COMPANY_CREDENTIALS.secondaryCtaLabel}
+                  </a>
+                </div>
               </motion.div>
             </div>
           </div>

@@ -17,10 +17,10 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FloatingMenuButton from "@/components/FloatingMenuButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import ContactForm from "@/components/ContactForm";
-import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 
 const officeAddress = [
   COMPANY_CREDENTIALS.tradeName,
@@ -49,26 +49,19 @@ export default function ContactPage() {
       <Navbar />
 
       {/* --- HERO --- */}
-        <section className="relative overflow-hidden text-white bg-black">
-        {/* Background Image */}
+      <section className="relative overflow-hidden text-white bg-black">
         <div className="absolute inset-0">
           <Image
             src="/images/contactus.webp"
-            alt="Contact Background"
+            alt="Contact Booker Accounting & Consulting"
             fill
             priority
             className="object-cover object-center transform-gpu"
-            style={{
-              WebkitTransform: "translateZ(0)",
-              backfaceVisibility: "hidden",
-              transformStyle: "preserve-3d",
-            }}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/50 to-black/80" />
         </div>
 
-        {/* Text Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center md:text-left">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-28 md:py-32 text-center md:text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +81,7 @@ export default function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="text-5xl md:text-7xl font-bold mb-6"
+            className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6"
           >
             <span className="text-transparent bg-clip-text bg-textprimary">
               Contact Us
@@ -102,22 +95,22 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-lg md:text-2xl text-gray-300 max-w-3xl"
           >
-            Connect with our experts to ensure financial precision, compliance,
+            Connect with our Dubai team to ensure financial precision, compliance,
             and complete peace of mind.
           </motion.p>
         </div>
       </section>
 
-      {/* --- CONTACT FORM --- */}
-      {/* <section id="contact-form" className="scroll-mt-24 pt-16 pb-6 px-6 md:px-20 bg-gray-50/70">
-        <div className="max-w-5xl mx-auto">
-          <ContactForm />
+      {/* --- CONTACT FORM DIRECTLY BELOW BANNER --- */}
+      <section id="contact-form" className="scroll-mt-24 pt-12 pb-8 px-4 sm:px-6 md:px-20 bg-gray-50/70">
+        <div className="max-w-4xl mx-auto">
+          <ContactForm defaultService="Bookkeeping" pageSource="/contact" />
         </div>
-      </section> */}
+      </section>
 
       {/* --- CONTACT INFO --- */}
       <motion.section
-        className="py-20 px-6 md:px-20"
+        className="py-16 px-6 md:px-20"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
@@ -129,7 +122,7 @@ export default function ContactPage() {
             variants={itemVariants}
             className="flex flex-col md:flex-row justify-between pt-8 pb-8 border-b border-gray-200"
           >
-            <div className="flex items-center gap-3 text-3xl font-normal text-gray-800 md:w-1/3">
+            <div className="flex items-center gap-3 text-3xl font-normal text-gray-800 md:w-1/3 mb-4 md:mb-0">
               <MapPin className="w-8 h-8 text-gray-500" />
               <p>Office</p>
             </div>
@@ -143,7 +136,7 @@ export default function ContactPage() {
                 href={COMPANY_CREDENTIALS.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-gray-900 font-semibold mt-6 group w-fit hover:text-blue-600 transition-colors"
+                className="inline-flex items-center text-gray-900 font-semibold mt-6 group w-fit hover:text-textsecondary transition-colors"
               >
                 <span>View on Google Maps</span>
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
@@ -156,7 +149,7 @@ export default function ContactPage() {
             variants={itemVariants}
             className="flex flex-col md:flex-row justify-between pt-8 pb-8 border-b border-gray-200"
           >
-            <div className="flex items-center gap-3 text-3xl font-normal text-gray-800 md:w-1/3">
+            <div className="flex items-center gap-3 text-3xl font-normal text-gray-800 md:w-1/3 mb-4 md:mb-0">
               <Clock className="w-8 h-8 text-gray-500" />
               <p>Business Hours</p>
             </div>
@@ -171,29 +164,32 @@ export default function ContactPage() {
             variants={itemVariants}
             className="flex flex-col md:flex-row justify-between pt-8 pb-8 border-b border-gray-200"
           >
-            <p className="text-3xl font-normal text-gray-800 md:w-1/3">
+            <p className="text-3xl font-normal text-gray-800 md:w-1/3 mb-4 md:mb-0">
               Get in Touch
             </p>
             <div className="flex flex-col gap-4 text-lg md:w-1/3">
-              <Link
-                href="tel:+97145853818"
-                className="flex items-center gap-3 hover:text-gray-600"
+              <a
+                href={`tel:+${COMPANY_CREDENTIALS.phoneDigits}`}
+                onClick={() => trackPhoneClick("Contact Page", "/contact")}
+                className="flex items-center gap-3 hover:text-textsecondary transition-colors"
               >
-                <Phone className="w-5 h-5" /> +971 4 585 3818
-              </Link>
-              <Link
-                href="mailto:info@bookeraccounting.com"
-                className="flex items-center gap-3 hover:text-gray-600"
+                <Phone className="w-5 h-5" /> {COMPANY_CREDENTIALS.phone}
+              </a>
+              <a
+                href={`mailto:${COMPANY_CREDENTIALS.email}`}
+                className="flex items-center gap-3 hover:text-textsecondary transition-colors"
               >
-                <Mail className="w-5 h-5" /> Info@bookeraccounting.com
-              </Link>
-              <Link
-                href="https://wa.me/97145853818"
+                <Mail className="w-5 h-5" /> {COMPANY_CREDENTIALS.email}
+              </a>
+              <a
+                href={buildWhatsAppUrl("Accounting & Tax Services")}
                 target="_blank"
-                className="flex items-center gap-3 hover:text-green-600"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Contact Page", "/contact")}
+                className="inline-flex items-center gap-2 w-fit rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-semibold text-sm px-5 py-2.5 transition-colors"
               >
-                <MessageCircle className="w-5 h-5" /> Message on WhatsApp
-              </Link>
+                <MessageCircle className="w-4 h-4" /> {COMPANY_CREDENTIALS.secondaryCtaLabel}
+              </a>
             </div>
           </motion.div>
 
@@ -202,19 +198,33 @@ export default function ContactPage() {
             variants={itemVariants}
             className="flex flex-col md:flex-row justify-between pt-8 pb-4"
           >
-            <p className="text-3xl font-normal text-gray-800 md:w-1/3">
+            <p className="text-3xl font-normal text-gray-800 md:w-1/3 mb-4 md:mb-0">
               Social Media
             </p>
             <div className="flex gap-6 md:w-1/3 items-center">
-              <Link href="#" className="hover:text-blue-600 transition-colors">
+              <Link
+                href="https://www.facebook.com/share/1bsoQ3j3Km/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="hover:text-blue-600 transition-colors"
+              >
                 <Facebook className="w-8 h-8" />
               </Link>
-              <Link href="https://www.instagram.com/booker_consulting" className="hover:text-pink-600 transition-colors">
+              <Link
+                href="https://www.instagram.com/booker_consulting"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:text-pink-600 transition-colors"
+              >
                 <Instagram className="w-8 h-8" />
               </Link>
               <Link
                 href="https://www.linkedin.com/company/bookeraccounting/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="hover:text-blue-700 transition-colors"
               >
                 <Linkedin className="w-8 h-8" />
@@ -224,7 +234,6 @@ export default function ContactPage() {
         </div>
       </motion.section>
 
-      
       <ScrollToTop />
       <Footer />
     </div>

@@ -178,12 +178,12 @@ function Whychoose() {
 
                             {/* CTA Button */}
                             <div className="pt-6">
-                                <button className="group inline-flex items-center gap-3 w-fit px-8 py-3 rounded-tl-full rounded-tr-full rounded-br-full bg-secondary text-white font-semibold rounded-lg  transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/20">
-                                    <span>Get Started Today</span>
+                                <a href="/contact#contact-form" className="group inline-flex items-center gap-3 w-fit px-8 py-3 rounded-tl-full rounded-tr-full rounded-br-full bg-secondary text-white font-semibold rounded-lg  transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/20">
+                                    <span>Book Free Assessment</span>
                                     <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                     </svg>
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </motion.div>

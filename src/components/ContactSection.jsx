@@ -3,6 +3,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 export default function ContactSection() {
   const sectionRef = useRef(null);
@@ -42,12 +44,23 @@ export default function ContactSection() {
             Want to discuss how we can create value for your business?
           </p>
 
-          <Link
-            href="/contact#contact-form"
-            className=" w-fit  rounded-tl-full rounded-tr-full rounded-br-full border-2 inline-block px-10 py-4 hover:text-white  bordeer-secondary bg- text-secondary rounded-md hover:bg-neutral-700 transition"
-          >
-            Book Free Assessment
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/contact#contact-form"
+              className=" w-fit  rounded-tl-full rounded-tr-full rounded-br-full border-2 inline-block px-8 py-3.5 hover:text-white  bordeer-secondary bg- text-secondary rounded-md hover:bg-neutral-700 transition"
+            >
+              {COMPANY_CREDENTIALS.bookingCtaLabel}
+            </Link>
+            <a
+              href={buildWhatsAppUrl("Accounting & Tax Services")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/")}
+              className="w-fit inline-flex items-center justify-center rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-semibold px-7 py-3.5 transition"
+            >
+              {COMPANY_CREDENTIALS.secondaryCtaLabel}
+            </a>
+          </div>
         </motion.div>
       </section>
 
@@ -84,13 +97,23 @@ export default function ContactSection() {
                   Want to discuss how we can create value for your business?
                 </p>
 
-                <Link
-                  href="/contact#contact-form"
-                  className=" w-fit  rounded-xl border-2 inline-block px-8 py-3 hover:text-white  bordeer-secondary bg- text-secondary rounded-md hover:bg-neutral-700 transition"
-                  // className=" w-fit  rounded-tl-full rounded-tr-full rounded-br-full border-2 inline-block px-10 py-4 hover:text-white  bordeer-secondary bg- text-secondary rounded-md hover:bg-neutral-700 transition"
-                >
-                  Book Free Assessment
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/contact#contact-form"
+                    className=" w-fit  rounded-xl border-2 inline-block px-8 py-3 hover:text-white  bordeer-secondary bg- text-secondary rounded-md hover:bg-neutral-700 transition"
+                  >
+                    {COMPANY_CREDENTIALS.bookingCtaLabel}
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl("Accounting & Tax Services")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/")}
+                    className="w-fit inline-flex items-center justify-center rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-semibold px-7 py-3 transition"
+                  >
+                    {COMPANY_CREDENTIALS.secondaryCtaLabel}
+                  </a>
+                </div>
               </motion.div>
             </motion.div>
           </div>

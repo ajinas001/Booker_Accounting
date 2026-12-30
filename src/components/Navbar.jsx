@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
@@ -27,6 +27,12 @@ const SERVICES_DATA_RAW = [
       "• Accounts Regulation\n• Cloud Accounting Services\n• Audit Preparation & Support\n• Accounting & Financial Reporting\n• Inventory & Asset Verification",
   },
   {
+    title: "E-Invoicing",
+    link: "/e-invoicing",
+    description:
+      "• E-Invoicing Readiness Check\n• ASP Selection & Appointment\n• Data & System Preparation\n• Testing & Go-Live Support",
+  },
+  {
     title: "Business Advisory Services",
     link: "/business-advisory",
     description:
@@ -46,11 +52,51 @@ const SERVICES_DATA_RAW = [
   },
 ];
 
-const NAV_LINKS = ["Home", "About", "Services", "Credentials", "Faq", "Blog", "Contact"];
+const NAV_LINKS = ["Home", "About", "Services", "Credentials", "FAQ", "Blog", "Contact"];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimeoutRef = useRef(null);
+  const navRef = useRef(null);
+
+  const openDesktopServices = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const closeDesktopServices = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setServicesOpen(false);
+    }, 160);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        setIsOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
+  }, []);
 
   const processedServices = useMemo(() => {
     return SERVICES_DATA_RAW.map((service) => ({
@@ -69,7 +115,7 @@ export default function Navbar() {
   };
 
   return (
-    <>
+    <div ref={navRef}>
       <nav className="font-heading fixed top-0 left-0 w-full z-50  bg-white text-black ">
         <div className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-18">
@@ -94,14 +140,15 @@ export default function Navbar() {
                     <div
                       key={link}
                       className="relative group"
-                      onMouseEnter={() => {
-                        if (window.innerWidth >= 1024) setServicesOpen(true);
-                      }}
-                      onMouseLeave={() => {
-                        if (window.innerWidth >= 1024) setServicesOpen(false);
-                      }}
+                      onMouseEnter={openDesktopServices}
+                      onMouseLeave={closeDesktopServices}
                     >
-                      <button className="px-2 xl:px-4 py-2 flex items-center gap-1 text-md  font-semibold text-textsecondary hover:text-textprimary transition">
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((prev) => !prev)}
+                        aria-expanded={servicesOpen}
+                        className="px-2 xl:px-4 py-2 flex items-center gap-1 text-md font-semibold text-textsecondary hover:text-textprimary transition cursor-pointer"
+                      >
                         {link}
                         <svg
                           className={`w-4 h-4 transition-transform duration-300 ${
@@ -247,7 +294,7 @@ export default function Navbar() {
                         </svg>
                       </button>
                       <div
-                        className={`transition-[max-height,opacity] duration-300 overflow-hidden ${servicesOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"} w-full text-start px-6 ms-4`}
+                        className={`transition-[max-height,opacity] duration-300 overflow-hidden ${servicesOpen ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0"} w-full text-start px-6 ms-4`}
                       >
                         {processedServices.map((s) => (
                           <Link
@@ -337,53 +384,56 @@ export default function Navbar() {
       </nav>
 
       {/* --- Desktop Mega Menu --- */}
-      {typeof window !== "undefined" && window.innerWidth >= 1024 && (
-        <div
-          onMouseEnter={() => setServicesOpen(true)}
-          onMouseLeave={() => setServicesOpen(false)}
-          className={` font-heading fixed top-0 left-0 right-0 z-40 transition-all duration-300 shadow-md ${
-            servicesOpen
-              ? "opacity-100 visible translate-y-0"
-              : "opacity-0 invisible -translate-y-4"
-          }`}
-        >
-          <div className=" mt-12 p-4 bg-white text-black ">
-            <div className="max-w-7xl mx-auto px-6 py-6">
-              <div className="grid grid-cols-1 lg:grid-cols-5">
-                <div className="lg:col-span-1 pr-6  py-48">
-                  <h3 className="text-3xl font-bold mb-4">Our Services</h3>
-                  <p className="text-base text-gray-500 leading-relaxed">
-                    No matter your role or goal{" "}
-                    <span className="text-textprimary font-bold">BAC</span>{" "}
-                    adapts to your needs
-                  </p>
-                </div>
-                <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 pt-12 text-start">
-                  {processedServices.map((service) => (
-                    <div key={service.title} className="space-y-2">
-                      <Link
-                        href={service.link}
-                        onClick={closeAllMenus}
-                        className="block text-lg font-semibold text-textprimary  hover:text-textsecondary transition"
-                      >
+      <div
+        onMouseEnter={openDesktopServices}
+        onMouseLeave={closeDesktopServices}
+        className={`hidden lg:block font-heading fixed top-[72px] left-0 right-0 z-40 bg-white text-black border-t border-gray-100 transition-all duration-200 shadow-lg ${
+          servicesOpen
+            ? "opacity-100 visible translate-y-0 pointer-events-auto"
+            : "opacity-0 invisible -translate-y-3 pointer-events-none"
+        }`}
+      >
+        <div className="max-h-[calc(100vh-80px)] overflow-y-auto px-4 py-6">
+          <div className="max-w-7xl mx-auto px-4 xl:px-6 py-2">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+              <div className="lg:col-span-1 pr-4 py-6 xl:py-16 flex flex-col justify-center">
+                <h3 className="text-2xl xl:text-3xl font-bold mb-3">Our Services</h3>
+                <p className="text-sm xl:text-base text-gray-500 leading-relaxed">
+                  No matter your role or goal{" "}
+                  <span className="text-textprimary font-bold">BAC</span>{" "}
+                  adapts to your needs
+                </p>
+              </div>
+              <div className="lg:col-span-4 grid grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-6 py-2 text-start">
+                {processedServices.map((service) => (
+                  <div key={service.title}>
+                    <Link
+                      href={service.link}
+                      onClick={closeAllMenus}
+                      className="block group/item p-2 -m-2 rounded-xl hover:bg-gray-50 transition"
+                    >
+                      <span className="block text-base xl:text-lg font-semibold text-textprimary group-hover/item:text-textsecondary transition mb-1.5">
                         {service.title}
+                      </span>
 
-                        <ul className="list-disc pl-5 space-y-1  ">
-                          {service.descriptionPoints.map((point, i) => (
-                            <li key={i} className="text-sm leading-relaxed text-gray-500 hover:text-textprimary">
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                      </Link>
-                    </div>
-                  ))}
-                </div>
+                      <ul className="list-disc pl-5 space-y-1">
+                        {service.descriptionPoints.map((point, i) => (
+                          <li
+                            key={i}
+                            className="text-xs xl:text-sm leading-relaxed text-gray-500 group-hover/item:text-textprimary"
+                          >
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </Link>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 }

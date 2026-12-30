@@ -179,9 +179,9 @@ function TaxLeadForm({
     >
       <div className="rounded-2xl bg-white px-6 pt-6 pb-5 sm:px-7">
         <h3 className="font-heading text-center text-[17px] sm:text-lg font-extrabold leading-snug text-textsecondary">
-          Get Your Free Tax
+          Book Your Free Tax
           <br />
-          Consultation Today !
+          Assessment Today
         </h3>
 
         {status.error && (
@@ -325,7 +325,7 @@ function TaxLeadForm({
           <span>Submitting...</span>
         </>
       ) : (
-        <span>Get Our Free Consultation</span>
+        <span>Book Free Assessment</span>
       )}
     </button>
   </div>
@@ -437,13 +437,22 @@ function TaxHero({
             )}
 
             {/* CTA + reviews row */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-4 mt-1">
               <a
                 href={`#${formId}`}
                 className={`inline-flex items-center gap-4 rounded-full bg-white pl-6 pr-1.5 py-1.5 text-[13px] font-bold text-textsecondary shadow-lg shadow-black/20 hover:bg-slate-50 transition-colors ${FOCUS}`}
               >
-                Contact Us
+                Book Free Assessment
                 <ArrowCircle className="w-9 h-9" />
+              </a>
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-full bg-[#1F8F4E] hover:bg-[#197741] px-6 py-3 text-[13px] font-bold text-white shadow-lg shadow-black/20 transition-colors ${FOCUS}`}
+              >
+                <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
+                WhatsApp Us
               </a>
 
               <div className="flex items-center gap-3">

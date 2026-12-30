@@ -14,6 +14,7 @@ module.exports = {
     } else if (
       [
         '/accounting-bookkeeping',
+        '/e-invoicing',
         '/taxation',
         '/audit-assurance',
         '/aml',

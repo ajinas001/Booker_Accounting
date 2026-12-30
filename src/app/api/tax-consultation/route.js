@@ -1,7 +1,4 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request) {
   try {
@@ -20,7 +17,7 @@ export async function POST(request) {
     const cleanPhone = phone.replace(/[^0-9]/g, "");
 
     const receiverEmail =
-      process.env.CONTACT_RECEIVER_EMAIL || "md@bookeraccounting.com";
+      process.env.CONTACT_RECEIVER_EMAIL || "info@bookeraccounting.com";
       
     // Use your fully verified Resend subdomain address here
     const senderEmail =
@@ -96,18 +93,35 @@ export async function POST(request) {
       </html>
     `;
 
-    const { data, error } = await resend.emails.send({
-      from: senderEmail,
-      to: [receiverEmail],
-      replyTo: email,
-      subject: `🚨 [New Tax Lead] ${fullName} - ${companyName} (${service})`,
-      html: htmlContent,
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "Email service is not configured." },
+        { status: 500 }
+      );
+    }
+
+    const resendRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: senderEmail,
+        to: [receiverEmail],
+        reply_to: email,
+        subject: `[New Tax Lead] ${fullName} - ${companyName} (${service})`,
+        html: htmlContent,
+      }),
     });
 
-    if (error) {
-      console.error("Resend error:", error);
+    const data = await resendRes.json().catch(() => ({}));
+
+    if (!resendRes.ok) {
+      console.error("Resend error:", data);
       return NextResponse.json(
-        { error: error.message || "Failed to send email." },
+        { error: data?.message || "Failed to send email." },
         { status: 500 }
       );
     }

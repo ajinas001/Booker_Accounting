@@ -17,7 +17,8 @@ const serviceLinks = [
   { name: "Audit & Assurance", href: "/audit-assurance" },
   { name: "Taxation", href: "/taxation" },
   { name: "Accounting & Bookkeeping", href: "/accounting-bookkeeping" },
-  { name: "Business-Support", href: "/business-support" },
+  { name: "E-Invoicing", href: "/e-invoicing" },
+  { name: "Business Support", href: "/business-support" },
   { name: "Business Advisory", href: "/business-advisory" },
   { name: "Anti-Money Laundering", href: "/aml" },
 ];
@@ -27,7 +28,7 @@ const pageLinks = [
   { name: "About Us", href: "/about" },
   { name: "Credentials", href: "/credentials" },
   { name: "Blog", href: "/blog" },
-  { name: "Faq", href: "/faq" },
+  { name: "FAQ", href: "/faq" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -148,7 +149,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="mt-12 pt-8 flex flex-col lg:flex-row justify-between items-center border-t border-gray-800 gap-6">
           <div className="text-xs text-gray-500 text-center lg:text-left order-2 lg:order-1 flex flex-wrap justify-center lg:justify-start gap-x-3 gap-y-1.5 items-center">
-            <span>&copy; {new Date().getFullYear()} {COMPANY_CREDENTIALS.legalName}. All rights reserved 2026.</span>
+            <span>&copy; {new Date().getFullYear()} {COMPANY_CREDENTIALS.tradeName}. All rights reserved.</span>
             <span className="hidden sm:inline text-gray-700">•</span>
             <span>Trade Licence No: {COMPANY_CREDENTIALS.tradeLicenceNumber}</span>
             <span className="hidden sm:inline text-gray-700">•</span>

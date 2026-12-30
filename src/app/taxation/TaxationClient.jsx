@@ -20,12 +20,14 @@ import {
   Globe,
   Building2,
   AlertCircle,
+  MessageCircle,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import FloatingService from "@/components/FloatingService";
-import { COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -331,9 +333,19 @@ export default function TaxationPage() {
                 href="/contact#contact-form"
                 className="inline-flex items-center gap-2 bg-textprimary text-white px-7 py-3.5 rounded-md hover:text-textsecondary hover:bg-white font-semibold text-sm transition-colors duration-200"
               >
-                Book Free Assessment
+                {COMPANY_CREDENTIALS.bookingCtaLabel}
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href={buildWhatsAppUrl("Corporate Tax & VAT")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Corporate Tax & VAT", "/taxation")}
+                className="inline-flex items-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
+              >
+                <MessageCircle className="w-4 h-4" />
+                {COMPANY_CREDENTIALS.secondaryCtaLabel}
+              </a>
               <Link
                 href="#services"
                 className="inline-flex items-center gap-2 border border-white/30 text-white hover:border-white/70 px-7 py-3.5 rounded-md font-semibold text-sm transition-colors duration-200"
@@ -373,7 +385,7 @@ export default function TaxationPage() {
               {/* Stat row */}
               <div className="flex flex-wrap gap-10 border-t border-gray-100 pt-8">
                 {[
-                  { value: COMPANY_STATS.complianceRate, label: COMPANY_STATS.complianceRateLabel },
+                  { value: "DET 1407736", label: "Licensed Tax Consultancy" },
                   { value: COMPANY_STATS.clientsServed, label: "Businesses supported" },
                   { value: COMPANY_STATS.yearsExperience, label: "Years of experience" },
                 ].map((s) => (
@@ -386,7 +398,7 @@ export default function TaxationPage() {
                 ))}
               </div>
               <p className="text-xs text-gray-400 mt-4">
-                {COMPANY_STATS.evidenceNote}
+                Business hours: {COMPANY_STATS.businessHoursFull}.
               </p>
             </motion.div>
 

@@ -182,12 +182,12 @@ export default function StickyOverlapCards() {
                 OUR APPROACH
               </p>
 
-              <h1 className="text-3xl font-semibold leading-tight text-black md:text-3xl xl:text-6xl">
+              <h2 className="text-3xl font-semibold leading-tight text-black md:text-3xl xl:text-6xl">
                 One Firm. Every Step. <br className="hidden sm:block" />{" "}
                 <span className="text-textsecondary ">
                   With a Strategic Edge.
                 </span>
-              </h1>
+              </h2>
 
               <p className="text-base leading-relaxed text-gray-700 pt-8 max-w-md">
                 We support your journey at every stage from launch to expansion,

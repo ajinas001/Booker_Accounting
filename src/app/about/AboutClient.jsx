@@ -8,7 +8,8 @@ import ContactSection from "@/components/ContactSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import FloatingMenuButton from "@/components/FloatingMenuButton";
 import Image from "next/image";
-import { COMPANY_STATS } from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
+import { trackWhatsAppClick } from "@/lib/tracking";
 
 // --- Custom Tailwind-like Colors based on CSS Theme ---
 const PRIMARY_BLACK = "#0d1a20";
@@ -523,15 +524,15 @@ const AboutPageTimeline = () => {
 
           <StatsGrid
             stats={[
-              { icon: "accuracy", value: COMPANY_STATS.complianceRate, label: COMPANY_STATS.complianceRateLabel },
+              { icon: "accuracy", value: "DET 1407736", label: "Licensed in Dubai" },
               { icon: "clients", value: COMPANY_STATS.clientsServed, label: "Clients Served" },
               { icon: "experience", value: COMPANY_STATS.yearsExperience, label: "Years Experience" },
-              { icon: "support", value: COMPANY_STATS.support, label: "Support" },
+              { icon: "support", value: COMPANY_STATS.businessHoursShort, label: "9 AM – 6 PM Support" },
             ]}
             delay={0.5}
           />
           <p className="text-xs text-gray-500 text-center mt-4">
-            {COMPANY_STATS.evidenceNote}
+            Business hours: {COMPANY_STATS.businessHoursFull}.
           </p>
         </div>
       ),
@@ -822,16 +823,27 @@ const AboutPageTimeline = () => {
                   Get a tailored consultation and start building a stable,
                   growth-focused future with our UAE-centric expertise.
                 </p>
-                <Link
-                  href="/contact#contact-form"
-                  style={{
-                    color: PRIMARY_BLACK,
-                    backgroundColor: PRIMARY_LIGHT,
-                  }}
-                  className={`${customButtonClass} inline-block font-extrabold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-[1.05]`}
-                >
-                  Book Free Assessment
-                </Link>
+                <div className="flex flex-wrap justify-center gap-4">
+                  <Link
+                    href="/contact#contact-form"
+                    style={{
+                      color: PRIMARY_BLACK,
+                      backgroundColor: PRIMARY_LIGHT,
+                    }}
+                    className={`${customButtonClass} inline-block font-extrabold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-[1.05]`}
+                  >
+                    {COMPANY_CREDENTIALS.bookingCtaLabel}
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl("Accounting & Tax Services")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/about")}
+                    className={`${customButtonClass} inline-block font-extrabold text-lg bg-[#1F8F4E] text-white hover:bg-[#197741] transition-all duration-300 transform hover:scale-[1.05]`}
+                  >
+                    {COMPANY_CREDENTIALS.secondaryCtaLabel}
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>

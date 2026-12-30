@@ -160,7 +160,7 @@ const SellingPoints = () => (
           <strong className="text-3xl md:text-3xl lg:text-4xl font-semibold">Proven Local Expertise:</strong>
           <p className="sm:text-md md:text-lg text-gray-700">
             Offering deep local knowledge and a comprehensive understanding of
-            business regulations and compliance throughout Uae.
+            business regulations and compliance throughout UAE.
           </p>
         </div>
       </motion.li>
@@ -288,13 +288,12 @@ const AboutUsFlow = () => {
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5 }}
       >
-        <Link href="https://wa.me/97145853818?text=Hello%20Booker%20Accounting%2C%20I%20would%20like%20assistance%20in%20making%20my%20business%20compliant%20and%20supporting%20its%20growth."
+        <Link href="/contact#contact-form"
         >
           <button
-
             className={`w-fit px-12 py-3 rounded-md border-2 border-white ${DARK_BG} text-white text-lg font-light hover:border-textsecondary font-small hover:bg-white  hover:text-textsecondary`}
           >
-            Schedule Your Strategic Consultation
+            Book Free Assessment
           </button>
         </Link>
       </motion.div>
