@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
 import ScrollToTop from "@/components/ScrollToTop";
-import FloatingMenuButton from "@/components/FloatingMenuButton";
 import Image from "next/image";
 import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
 import { trackWhatsAppClick } from "@/lib/tracking";
@@ -851,7 +850,6 @@ const AboutPageTimeline = () => {
       </div>
       <ContactSection />
       <ScrollToTop />
-      <FloatingMenuButton />
       <Footer />
     </>
   );

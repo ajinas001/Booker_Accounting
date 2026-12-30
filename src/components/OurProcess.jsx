@@ -108,9 +108,9 @@ export default function OurProcess() {
 
   return (
     <>
-      <section className="max-w-7xl mx-auto pb-24 px-6 py-8 md:py-20">
+      <section className="max-w-7xl mx-auto pb-10 md:pb-20 px-4 sm:px-6 py-8 md:py-16">
         <motion.div
-          className="mb-16 max-w-4xl"
+          className="mb-8 md:mb-14 max-w-4xl"
           variants={textRevealVariant}
           initial="hidden"
           whileInView="visible"
@@ -126,11 +126,11 @@ export default function OurProcess() {
         </p>
         </motion.div>
 
-        <div className="space-y-8">
+        <div className="space-y-4 md:space-y-6">
           {processSteps.map((item, index) => (
             <div
               key={index}
-              className={`border-b border-gray-400 pb-5  p-2 md:p-5 ${
+              className={`border-b border-gray-400 pb-4 p-2 md:p-4 ${
                 item.highlight ? " rounded-2xl border" : ""
               }`}
             >
@@ -199,8 +199,8 @@ export default function OurProcess() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto pb-24 px-6 py-12">
-        <div className="mt-12 bg-secondary p-10 rounded-3xl text-white ">
+      <section className="max-w-7xl mx-auto pb-12 md:pb-20 px-4 sm:px-6 py-6 md:py-10">
+        <div className="mt-4 md:mt-8 bg-secondary p-6 sm:p-10 rounded-3xl text-white ">
           <h3 className="text-3xl md:text-4xl font-extrabold mb-5 leading-snug">
             Why Our Assessment-First Approach Works
           </h3>

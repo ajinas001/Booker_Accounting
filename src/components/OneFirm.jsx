@@ -142,17 +142,17 @@ const Card = ({ step, index, range, targetScale, progress }) => {
         scale,
         top: `calc(5vh + ${index * 25}px)`,
       }}
-      className="sticky h-[500px] w-full rounded-3xl bg-textsecondary text-white p-12 mb-6"
+      className="sticky min-h-[240px] sm:min-h-[300px] lg:h-[440px] w-full rounded-3xl bg-textsecondary text-white p-6 sm:p-10 lg:p-12 mb-4 lg:mb-6"
     >
-      <div className="flex h-full flex-col justify-between">
+      <div className="flex h-full flex-col justify-between gap-4">
         <div className="flex items-start justify-between">
-          <span className="text-8xl font-light text-white opacity-90">
+          <span className="text-5xl sm:text-7xl lg:text-8xl font-light text-white opacity-90">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
 
         <div>
-          <h3 className="mb-6 text-3xl md:text-5xl font-normal text-white">
+          <h3 className="mb-3 lg:mb-6 text-2xl sm:text-3xl lg:text-5xl font-normal text-white">
             {step.title}
           </h3>
           <p className="leading-relaxed text-white text-sm md:text-lg max-w-lg">
@@ -172,9 +172,9 @@ export default function StickyOverlapCards() {
   });
 
   return (
-    <div className="min-h-screen py-8 md:py-20 bg-white text-black">
-      <div className="mx-auto max-w-7xl px-6 md:px-12 py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+    <div className="py-6 md:py-16 bg-white text-black">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12 py-8 md:py-16">
+        <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-2">
           {/* Left Sticky Section */}
           <div className="lg:sticky lg:top-32 lg:h-fit">
             <div className="space-y-4">
@@ -215,7 +215,7 @@ export default function StickyOverlapCards() {
                 />
               );
             })}
-            <div className="h-[500px]" />
+            <div className="hidden lg:block lg:h-[320px]" />
           </div>
         </div>
       </div>

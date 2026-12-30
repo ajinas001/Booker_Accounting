@@ -5,7 +5,7 @@ import { FileText, CalendarCheck, Trash2 } from "lucide-react";
 import TaxHeroSection from "@/components/landing/TaxHeroSection";
 import Footer from "@/components/Footer";
 import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
-import { trackWhatsAppClick } from "@/lib/tracking";
+import { trackWhatsAppClick, trackPhoneClick } from "@/lib/tracking";
 
 /* Design tokens (from the approved design)
    ink #0E2F36 · teal #185561 · aqua #5CB9CA · soft #F5F7FA · line #E2E8F0 · muted #4A5568 */
@@ -362,6 +362,7 @@ export default function TaxServicesLandingClient() {
                 </button>
                 <a
                   href={PHONE_HREF}
+                  onClick={() => trackPhoneClick("Corporate Tax & VAT", "/tax-services")}
                   className={`inline-flex items-center min-h-[52px] px-[26px] rounded-[10px] border border-[#3D6870] text-black font-semibold hover:bg-white/10 transition-colors ${FOCUS}`}
                 >
                   Call Us

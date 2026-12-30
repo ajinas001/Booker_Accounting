@@ -389,6 +389,15 @@ export default function AccountingBookkeepingClient() {
               <li>Written Scope &amp; Fee First</li>
             </ol>
             <div className="mt-12 flex flex-wrap items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2 shadow-sm">
+                <Image
+                  src="/images/zoho.png"
+                  alt="Zoho Authorized Partner"
+                  width={96}
+                  height={32}
+                  className="h-6 w-auto object-contain"
+                />
+              </span>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5">
                 <ShieldCheck className="w-4 h-4" />
                 Trade Licence No. {COMPANY_CREDENTIALS.tradeLicenceNumber} ({COMPANY_CREDENTIALS.issuingAuthority})
@@ -419,7 +428,7 @@ export default function AccountingBookkeepingClient() {
                     <blockquote className="text-xl leading-relaxed">&ldquo;{review.text}&rdquo;</blockquote>
                   </div>
                   <figcaption className="mt-6 text-sm text-gray-500">
-                    <strong className="text-[#07191e]">{review.name}</strong> · Verified Client · {review.place}
+                    <strong className="text-[#07191e]">{review.name}</strong> · {review.place}, UAE
                   </figcaption>
                 </motion.figure>
               ))}

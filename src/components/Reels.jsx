@@ -50,10 +50,10 @@ const PremiumReelsLight = () => {
   };
 
   return (
-    <section className="bg-white text-neutral-900 py-20 px-6 sm:px-8 lg:px-12 selection:bg-[#1f626d]/20 selection:text-[#1f626d]">
+    <section className="bg-white text-neutral-900 py-12 md:py-16 px-4 sm:px-8 lg:px-12 selection:bg-[#1f626d]/20 selection:text-[#1f626d]">
       <div className="max-w-7xl mx-auto">
         {/* ================= EDITORIAL INSTAGRAM HEADER ================= */}
-        <div className="flex flex-col md:flex-row items-center justify-between border-b border-neutral-100 pb-10 mb-14 gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between border-b border-neutral-100 pb-6 md:pb-8 mb-8 md:mb-10 gap-4 md:gap-6">
           <div className="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
             <div className="w-14 h-14 rounded-2xl bg-teritory flex items-center justify-center text-white shadow-lg shadow-rose-500/10">
               <FaInstagram size={26} />
@@ -90,7 +90,7 @@ const PremiumReelsLight = () => {
         </div>
 
         {/* ================= CINEMATIC VIDEO GRID ================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
           {reelsData.map((reel) => (
             <Link
               key={reel.id}
@@ -98,7 +98,7 @@ const PremiumReelsLight = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => handlePlayInline(e, reel)}
-              className="group relative block aspect-[9/16] w-full bg-neutral-100 rounded-[1.5rem] overflow-hidden border border-neutral-200/80 transition-all duration-300 hover:border-[#1f626d]/40 shadow-sm hover:shadow-xl focus:outline-none"
+              className="group relative block aspect-[9/16] w-[68vw] max-w-[250px] sm:max-w-none sm:w-full shrink-0 snap-center bg-neutral-100 rounded-[1.5rem] overflow-hidden border border-neutral-200/80 transition-all duration-300 hover:border-[#1f626d]/40 shadow-sm hover:shadow-xl focus:outline-none"
             >
               {/* Media Layer */}
               <div className="absolute inset-0 w-full h-full z-0">

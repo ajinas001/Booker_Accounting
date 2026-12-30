@@ -84,14 +84,15 @@ const SOURCES = [
 ];
 
 const officeAddress = [
-  "Booker Accounting & Consultancy",
-  "Dubai, United Arab Emirates",
+  COMPANY_CREDENTIALS.legalName,
+  `${COMPANY_CREDENTIALS.officeAddress.line1}, ${COMPANY_CREDENTIALS.officeAddress.building}`,
+  `${COMPANY_CREDENTIALS.officeAddress.area}, UAE`,
 ];
 
 const socials = [
-  ["LinkedIn", "https://www.linkedin.com/company/booker-accounting/"],
-  ["Instagram", "https://www.instagram.com/bookeraccounting/"],
-  ["Facebook", "https://www.facebook.com/bookeraccounting/"],
+  ["LinkedIn", "https://www.linkedin.com/company/104352897/"],
+  ["Instagram", "https://www.instagram.com/booker_consulting"],
+  ["Facebook", "https://www.facebook.com/share/1bsoQ3j3Km/"],
 ];
 
 /* ───────────────────────── HOOKS ───────────────────────── */
@@ -422,7 +423,7 @@ export default function EInvoicingClient() {
                     <blockquote className="text-xl leading-relaxed">&ldquo;{review.text}&rdquo;</blockquote>
                   </div>
                   <figcaption className="mt-6 text-sm text-gray-500">
-                    <strong className="text-[#07191e]">{review.name}</strong> · Verified Client · {review.place}
+                    <strong className="text-[#07191e]">{review.name}</strong> · {review.place}, UAE
                   </figcaption>
                 </motion.figure>
               ))}
@@ -470,7 +471,13 @@ export default function EInvoicingClient() {
                 <a href="#contact-form" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-gray-900 transition-transform hover:scale-105">
                   Book Free Assessment <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-gray-900">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("E-invoicing", "/e-invoicing")}
+                  className="inline-flex items-center gap-2 rounded-full border border-white px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-gray-900"
+                >
                   WhatsApp Us
                 </a>
               </div>

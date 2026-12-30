@@ -275,7 +275,7 @@ export default function Testimonials() {
                           {t.name}
                         </h4>
                         <p className="text-[#1f626d] text-[9px] font-bold tracking-[0.16em] uppercase mt-1">
-                          Verified Client · {t.place}
+                          {t.place}, UAE
                         </p>
                       </div>
                       <span className="text-5xl font-serif font-black text-[#1f626d]/10 leading-none -mt-2 select-none">

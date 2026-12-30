@@ -16,6 +16,7 @@ import { FcGoogle } from "react-icons/fc";
 
 // ⚠️ Adjust this path to wherever your Navbar file lives.
 import Navbar from "@/components/Navbar";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 
 /* ============================================================
    TaxHeroSection — your existing Navbar (unchanged design) +
@@ -340,6 +341,7 @@ function TaxLeadForm({
   <div className="flex items-center justify-center gap-4 pt-2 text-[12px] font-semibold text-textsecondary">
     <a
       href={phoneHref}
+      onClick={() => trackPhoneClick("Corporate Tax & VAT", "/tax-services")}
       aria-label="Call +971 4 585 3818"
       className="inline-flex items-center gap-1.5 hover:text-textprimary transition-colors"
     >
@@ -353,6 +355,7 @@ function TaxLeadForm({
       href={waLink}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsAppClick("Corporate Tax & VAT", "/tax-services")}
       aria-label="Chat on WhatsApp"
       className="inline-flex items-center gap-1.5 text-[#1F8F4E] hover:opacity-80 transition-opacity"
     >
@@ -449,6 +452,7 @@ function TaxHero({
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("Corporate Tax & VAT", "/tax-services")}
                 className={`inline-flex items-center gap-2 rounded-full bg-[#1F8F4E] hover:bg-[#197741] px-6 py-3 text-[13px] font-bold text-white shadow-lg shadow-black/20 transition-colors ${FOCUS}`}
               >
                 <FaWhatsapp className="w-4 h-4" aria-hidden="true" />

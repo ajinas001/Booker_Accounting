@@ -1,7 +1,10 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { trackPhoneClick } from "@/lib/tracking";
 
 function Call() {
   return (
@@ -43,6 +46,7 @@ function Call() {
             >
               <Link
                 href="tel:+97145853818"
+                onClick={() => trackPhoneClick("Assessment Call", "/")}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-white/15 px-6 py-3 text-center text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/25 sm:px-8 sm:text-base md:px-10 md:py-4 md:text-lg"
               >
                 Book Your FREE Assessment Call
