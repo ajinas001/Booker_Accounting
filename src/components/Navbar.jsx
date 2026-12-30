@@ -6,6 +6,7 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { FaTiktok } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { COMPANY_CREDENTIALS } from "@/data/companyInfo";
+
 // --- Static Data ---
 const SERVICES_DATA_RAW = [
   {
@@ -57,6 +58,7 @@ const NAV_LINKS = ["Home", "About", "Services", "Credentials", "FAQ", "Blog", "C
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const closeTimeoutRef = useRef(null);
   const navRef = useRef(null);
 
@@ -108,6 +110,8 @@ export default function Navbar() {
     }));
   }, []);
 
+  const activeService = processedServices[activeServiceIdx] || processedServices[0];
+
   const toggleMobileServices = () => setServicesOpen((prev) => !prev);
   const closeAllMenus = () => {
     setIsOpen(false);
@@ -116,7 +120,7 @@ export default function Navbar() {
 
   return (
     <div ref={navRef}>
-      <nav className="font-heading fixed top-0 left-0 w-full z-50  bg-white text-black ">
+      <nav className="font-heading fixed top-0 left-0 w-full z-50 bg-white text-black border-b border-gray-100/80">
         <div className="mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-18">
             {/* Logo */}
@@ -131,7 +135,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center ps-0 xl:ps-20  space-x-1">
+            <div className="hidden lg:flex items-center ps-0 xl:ps-20 space-x-1">
               {NAV_LINKS.map((link) => {
                 const href = link === "Home" ? "/" : `/${link.toLowerCase()}`;
 
@@ -147,7 +151,11 @@ export default function Navbar() {
                         type="button"
                         onClick={() => setServicesOpen((prev) => !prev)}
                         aria-expanded={servicesOpen}
-                        className="px-2 xl:px-4 py-2 flex items-center gap-1 text-md font-semibold text-textsecondary hover:text-textprimary transition cursor-pointer"
+                        className={`px-2 xl:px-4 py-2 flex items-center gap-1 text-md font-semibold transition cursor-pointer ${
+                          servicesOpen
+                            ? "text-textprimary"
+                            : "text-textsecondary hover:text-textprimary"
+                        }`}
                       >
                         {link}
                         <svg
@@ -164,7 +172,13 @@ export default function Navbar() {
                           <path d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
-                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-textprimary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                      <div
+                        className={`absolute bottom-0 left-0 w-full h-0.5 bg-textprimary origin-left transition-transform duration-300 ${
+                          servicesOpen
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
                     </div>
                   );
                 }
@@ -173,7 +187,7 @@ export default function Navbar() {
                   <Link
                     key={link}
                     href={href}
-                    className="px-2 xl:px-4 py-2 text-md  font-semibold text-textsecondary hover:text-textprimary transition relative group"
+                    className="px-2 xl:px-4 py-2 text-md font-semibold text-textsecondary hover:text-textprimary transition relative group"
                   >
                     {link}
                     <div className="absolute bottom-0 left-0 w-full h-0.5 bg-textprimary origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
@@ -181,7 +195,9 @@ export default function Navbar() {
                 );
               })}
             </div>
-            <div className="hidden lg:flex justify-center items-center gap-2 ">
+
+            {/* Desktop Socials */}
+            <div className="hidden lg:flex justify-center items-center gap-2">
               <Link
                 href="https://www.facebook.com/share/1bsoQ3j3Km/"
                 target="_blank"
@@ -190,7 +206,6 @@ export default function Navbar() {
               >
                 <FaFacebookF />
               </Link>
-
               <Link
                 href="https://www.instagram.com/booker_consulting"
                 target="_blank"
@@ -199,7 +214,6 @@ export default function Navbar() {
               >
                 <FaInstagram />
               </Link>
-
               <Link
                 href="https://www.tiktok.com/@booker_accounting_consu1?_r=1&_t=ZS-97o2YdHt30H"
                 target="_blank"
@@ -208,7 +222,6 @@ export default function Navbar() {
               >
                 <FaTiktok />
               </Link>
-
               <Link
                 href="https://www.linkedin.com/company/bookeraccounting/"
                 target="_blank"
@@ -217,7 +230,6 @@ export default function Navbar() {
               >
                 <FaLinkedinIn />
               </Link>
-
               <Link
                 href="mailto:info@bookeraccounting.com"
                 className="w-8 h-8 p-2 flex items-center justify-center rounded-full border border-textsecondary text-textsecondary text-lg hover:bg-gray-800 hover:text-white transition"
@@ -225,6 +237,7 @@ export default function Navbar() {
                 <MdEmail />
               </Link>
             </div>
+
             <div>
               <Link
                 href={COMPANY_CREDENTIALS.bookingCtaHref}
@@ -239,7 +252,7 @@ export default function Navbar() {
               className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition"
               onClick={() => {
                 setIsOpen(!isOpen);
-                setServicesOpen(false); // close when toggling
+                setServicesOpen(false);
               }}
             >
               <svg
@@ -268,7 +281,6 @@ export default function Navbar() {
                 : "opacity-0 pointer-events-none"
             }`}
           >
-            {/* Top Section: Nav Links (Takes up remaining space) */}
             <div className="flex-grow overflow-y-auto py-4">
               {NAV_LINKS.map((link) => {
                 const href = link === "Home" ? "/" : `/${link.toLowerCase()}`;
@@ -278,11 +290,13 @@ export default function Navbar() {
                     <div key={link} className="flex flex-col items-start">
                       <button
                         onClick={toggleMobileServices}
-                        className="w-full px-4 py-3 flex items-center  ms-4 justify-start gap-1 hover:text-textprimary font-medium transition"
+                        className="w-full px-4 py-3 flex items-center ms-4 justify-start gap-1 hover:text-textprimary font-medium transition"
                       >
                         Services
                         <svg
-                          className={`w-4 h-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
+                          className={`w-4 h-4 transition-transform duration-300 ${
+                            servicesOpen ? "rotate-180" : ""
+                          }`}
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
@@ -294,7 +308,11 @@ export default function Navbar() {
                         </svg>
                       </button>
                       <div
-                        className={`transition-[max-height,opacity] duration-300 overflow-hidden ${servicesOpen ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0"} w-full text-start px-6 ms-4`}
+                        className={`transition-[max-height,opacity] duration-300 overflow-hidden ${
+                          servicesOpen
+                            ? "max-h-[520px] opacity-100"
+                            : "max-h-0 opacity-0"
+                        } w-full text-start px-6 ms-4`}
                       >
                         {processedServices.map((s) => (
                           <Link
@@ -316,7 +334,7 @@ export default function Navbar() {
                     key={link}
                     href={href}
                     onClick={closeAllMenus}
-                    className="block px-4 py-3  ms-4 text-start hover:text-textprimary font-medium transition"
+                    className="block px-4 py-3 ms-4 text-start hover:text-textprimary font-medium transition"
                   >
                     {link}
                   </Link>
@@ -324,7 +342,6 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Bottom Section: CTA and Socials (Pinned to bottom) */}
             <div className="pb-8 border-t border-gray-100">
               <div className="px-6 pt-5">
                 <Link
@@ -353,7 +370,6 @@ export default function Navbar() {
                 >
                   <FaInstagram />
                 </Link>
-
                 <Link
                   href="https://www.linkedin.com/company/bookeraccounting/"
                   target="_blank"
@@ -370,7 +386,6 @@ export default function Navbar() {
                 >
                   <FaTiktok />
                 </Link>
-
                 <Link
                   href="mailto:info@bookeraccounting.com"
                   className="w-8 h-8 flex items-center justify-center rounded-full border border-textsecondary text-textsecondary hover:bg-blue-600 hover:text-white transition"
@@ -383,52 +398,122 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* --- Desktop Mega Menu --- */}
+      {/* --- Desktop Split-Panel Mega Menu --- */}
       <div
         onMouseEnter={openDesktopServices}
         onMouseLeave={closeDesktopServices}
-        className={`hidden lg:block font-heading fixed top-[72px] left-0 right-0 z-40 bg-white text-black border-t border-gray-100 transition-all duration-200 shadow-lg ${
+        className={`hidden lg:block font-heading fixed top-[72px] left-0 right-0 z-40 transition-all duration-200 ${
           servicesOpen
             ? "opacity-100 visible translate-y-0 pointer-events-auto"
-            : "opacity-0 invisible -translate-y-3 pointer-events-none"
+            : "opacity-0 invisible -translate-y-2 pointer-events-none"
         }`}
       >
-        <div className="max-h-[calc(100vh-80px)] overflow-y-auto px-4 py-6">
-          <div className="max-w-7xl mx-auto px-4 xl:px-6 py-2">
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
-              <div className="lg:col-span-1 pr-4 py-6 xl:py-16 flex flex-col justify-center">
-                <h3 className="text-2xl xl:text-3xl font-bold mb-3">Our Services</h3>
-                <p className="text-sm xl:text-base text-gray-500 leading-relaxed">
-                  No matter your role or goal{" "}
-                  <span className="text-textprimary font-bold">BAC</span>{" "}
-                  adapts to your needs
+        <div className="max-w-5xl mx-auto px-4 pt-2">
+          <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden grid grid-cols-12 min-h-[380px]">
+            {/* Left Sidebar: Service Categories */}
+            <div className="col-span-5 bg-gray-50/80 border-r border-gray-100 p-4 flex flex-col justify-between">
+              <div className="space-y-1">
+                <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                  Our Services
+                </p>
+                {processedServices.map((service, idx) => {
+                  const isActive = idx === activeServiceIdx;
+                  return (
+                    <Link
+                      key={service.title}
+                      href={service.link}
+                      onMouseEnter={() => setActiveServiceIdx(idx)}
+                      onFocus={() => setActiveServiceIdx(idx)}
+                      onClick={closeAllMenus}
+                      className={`group/cat flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                        isActive
+                          ? "bg-white text-textprimary shadow-sm ring-1 ring-gray-200/70"
+                          : "text-gray-600 hover:text-textprimary hover:bg-white/60"
+                      }`}
+                    >
+                      <span className="truncate pr-2">{service.title}</span>
+                      <svg
+                        className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                          isActive
+                            ? "text-textsecondary translate-x-0.5 opacity-100"
+                            : "opacity-0 -translate-x-1 group-hover/cat:opacity-60 group-hover/cat:translate-x-0"
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        viewBox="0 0 24 24"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="px-3 pt-4 mt-4 border-t border-gray-200/70">
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  No matter your role or goal,{" "}
+                  <span className="text-textprimary font-bold">BAC</span> adapts
+                  to your needs.
                 </p>
               </div>
-              <div className="lg:col-span-4 grid grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-6 py-2 text-start">
-                {processedServices.map((service) => (
-                  <div key={service.title}>
-                    <Link
-                      href={service.link}
-                      onClick={closeAllMenus}
-                      className="block group/item p-2 -m-2 rounded-xl hover:bg-gray-50 transition"
-                    >
-                      <span className="block text-base xl:text-lg font-semibold text-textprimary group-hover/item:text-textsecondary transition mb-1.5">
-                        {service.title}
-                      </span>
+            </div>
 
-                      <ul className="list-disc pl-5 space-y-1">
-                        {service.descriptionPoints.map((point, i) => (
-                          <li
-                            key={i}
-                            className="text-xs xl:text-sm leading-relaxed text-gray-500 group-hover/item:text-textprimary"
-                          >
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    </Link>
+            {/* Right Panel: Active Service Details */}
+            <div className="col-span-7 p-8 flex flex-col justify-between bg-white">
+              <div>
+                <div className="flex items-start justify-between gap-4 pb-5 border-b border-gray-100">
+                  <div>
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-textsecondary mb-1">
+                      0{activeServiceIdx + 1} / 0{processedServices.length}
+                    </span>
+                    <h3 className="text-2xl font-bold text-textprimary">
+                      {activeService.title}
+                    </h3>
                   </div>
-                ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 mt-6">
+                  {activeService.descriptionPoints.map((point, i) => (
+                    <Link
+                      key={i}
+                      href={activeService.link}
+                      onClick={closeAllMenus}
+                      className="group/pt flex items-center gap-2.5 p-3 rounded-xl border border-gray-100 bg-gray-50/40 hover:bg-gray-50 hover:border-gray-200 transition"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-textsecondary shrink-0 group-hover/pt:scale-125 transition-transform" />
+                      <span className="text-sm font-medium text-gray-700 group-hover/pt:text-textprimary leading-snug">
+                        {point}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between">
+                <span className="text-xs text-gray-400">
+                  Tailored compliance &amp; advisory in the UAE
+                </span>
+                <Link
+                  href={activeService.link}
+                  onClick={closeAllMenus}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-textsecondary hover:text-textprimary transition group/cta"
+                >
+                  Explore {activeService.title}
+                  <svg
+                    className="w-4 h-4 transition-transform duration-150 group-hover/cta:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
               </div>
             </div>
           </div>

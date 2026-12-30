@@ -33,13 +33,12 @@ const COUNTRY_CODES = [
   { code: "other", label: "Other code" },
 ];
 
+const COMPACT_INPUT_CLASS =
+  "w-full border-b border-gray-200 bg-transparent px-1 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1c5e6a] focus:outline-none transition";
+
 const INPUT_CLASS =
   "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-textsecondary focus:bg-white focus:outline-none focus:ring-2 focus:ring-textsecondary/20 transition";
 
-/**
- * Reusable Free Assessment & Enquiry Form wired to /api/contact.
- * Redirects to /thank-you on success and preserves inputs + offers WhatsApp on failure.
- */
 export default function ContactForm({
   defaultService = "Bookkeeping",
   pageSource = "/contact",
@@ -172,7 +171,6 @@ export default function ContactForm({
 
       router.push("/thank-you");
     } catch (err) {
-      // Preserve everything the visitor typed and offer WhatsApp fallback
       setStatus({
         submitting: false,
         error:
@@ -183,32 +181,31 @@ export default function ContactForm({
   };
 
   const whatsappFallbackHref = buildWhatsAppUrl(formData.service);
+  const fieldClass = compact ? COMPACT_INPUT_CLASS : INPUT_CLASS;
 
   return (
     <div
-      className={`rounded-3xl border border-gray-200 bg-white shadow-sm ${
-        compact ? "p-6 sm:p-8" : "p-7 sm:p-10"
+      className={`rounded-3xl border border-gray-200 bg-white shadow-xl ${
+        compact ? "p-6 sm:p-7" : "p-7 sm:p-10"
       }`}
     >
-      <div className={compact ? "mb-5" : "mb-7"}>
-        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-textsecondary mb-1.5">
-          Free Assessment
-        </span>
-        <h2 className={`${compact ? "text-2xl sm:text-3xl" : "text-3xl"} font-bold text-gray-900`}>
+      <div className={compact ? "mb-4 text-center" : "mb-7"}>
+        <h2
+          className={`${
+            compact ? "text-xl sm:text-2xl text-[#1c5e6a]" : "text-3xl text-gray-900"
+          } font-bold leading-tight`}
+        >
           {heading}
         </h2>
-        <p className="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">
-          {subtext}
-        </p>
       </div>
 
       {status.error && (
         <div
           role="alert"
-          className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 space-y-3"
+          className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs sm:text-sm text-red-800 space-y-2"
         >
-          <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <span>{status.error}</span>
           </div>
           <div>
@@ -217,17 +214,17 @@ export default function ContactForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick(formData.service, pageSource)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1F8F4E] hover:bg-[#197741] text-white font-semibold text-xs px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F8F4E] hover:bg-[#197741] text-white font-semibold text-xs px-3 py-1.5 transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-3.5 h-3.5" />
               <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
             </a>
           </div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        {/* Honeypot anti-spam field (hidden from human visitors) */}
+      <form onSubmit={handleSubmit} className={compact ? "space-y-2.5" : "space-y-4"} noValidate>
+        {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`hp-${pageSource}`}>Website</label>
           <input
@@ -241,68 +238,84 @@ export default function ContactForm({
           />
         </div>
 
-        <div className={`grid grid-cols-1 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"} gap-4`}>
+        <div className={compact ? "space-y-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
           <div>
-            <label
-              htmlFor={`fullName-${pageSource}`}
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
-            >
-              Full name *
-            </label>
+            {!compact && (
+              <label
+                htmlFor={`fullName-${pageSource}`}
+                className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+              >
+                Full name *
+              </label>
+            )}
             <input
               id={`fullName-${pageSource}`}
               name="fullName"
               type="text"
               required
               autoComplete="name"
-              placeholder="Your full name"
+              placeholder={compact ? "Full Name" : "Your full name"}
               value={formData.fullName}
               onChange={handleChange}
               disabled={status.submitting}
-              className={INPUT_CLASS}
+              className={fieldClass}
             />
           </div>
 
-          <div>
-            <label
-              htmlFor={`email-${pageSource}`}
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
-            >
-              Work email *
-            </label>
-            <input
-              id={`email-${pageSource}`}
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@company.ae"
-              value={formData.email}
-              onChange={handleChange}
-              disabled={status.submitting}
-              className={INPUT_CLASS}
-            />
-          </div>
+          {!compact && (
+            <div>
+              <label
+                htmlFor={`email-${pageSource}`}
+                className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+              >
+                Work email *
+              </label>
+              <input
+                id={`email-${pageSource}`}
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@company.ae"
+                value={formData.email}
+                onChange={handleChange}
+                disabled={status.submitting}
+                className={fieldClass}
+              />
+            </div>
+          )}
         </div>
 
         <div>
-          <label
-            htmlFor={`phone-${pageSource}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+          {!compact && (
+            <label
+              htmlFor={`phone-${pageSource}`}
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+            >
+              Mobile number *
+            </label>
+          )}
+          <div
+            className={`flex ${
+              compact
+                ? "items-center gap-2 border-b border-gray-200 focus-within:border-[#1c5e6a]"
+                : "flex-col sm:flex-row gap-2"
+            }`}
           >
-            Mobile number *
-          </label>
-          <div className="flex flex-col sm:flex-row gap-2">
             <select
               aria-label="Country code"
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value)}
               disabled={status.submitting}
-              className="sm:w-40 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-900 focus:border-textsecondary focus:bg-white focus:outline-none focus:ring-2 focus:ring-textsecondary/20 transition"
+              className={
+                compact
+                  ? "w-24 bg-transparent py-2 text-sm text-gray-700 focus:outline-none"
+                  : "sm:w-40 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-900 focus:border-textsecondary focus:bg-white focus:outline-none focus:ring-2 focus:ring-textsecondary/20 transition"
+              }
             >
               {COUNTRY_CODES.map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c.label}
+                  {compact ? c.code : c.label}
                 </option>
               ))}
             </select>
@@ -315,7 +328,11 @@ export default function ContactForm({
                 value={customCountryCode}
                 onChange={(e) => setCustomCountryCode(e.target.value)}
                 disabled={status.submitting}
-                className="sm:w-24 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-900 focus:border-textsecondary focus:bg-white focus:outline-none focus:ring-2 focus:ring-textsecondary/20 transition"
+                className={
+                  compact
+                    ? "w-14 bg-transparent py-2 text-sm text-gray-900 focus:outline-none"
+                    : "sm:w-24 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-900 focus:border-textsecondary focus:bg-white focus:outline-none focus:ring-2 focus:ring-textsecondary/20 transition"
+                }
               />
             )}
 
@@ -325,44 +342,69 @@ export default function ContactForm({
               type="tel"
               required
               autoComplete="tel-national"
-              placeholder="50 123 4567"
+              placeholder={compact ? "Phone Number" : "50 123 4567"}
               value={formData.phone}
               onChange={handleChange}
               disabled={status.submitting}
-              className={`${INPUT_CLASS} flex-1`}
+              className={
+                compact
+                  ? "flex-1 bg-transparent py-2 px-1 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none"
+                  : `${INPUT_CLASS} flex-1`
+              }
             />
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"} gap-4`}>
+        {compact && (
           <div>
-            <label
-              htmlFor={`companyName-${pageSource}`}
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
-            >
-              Company name *
-            </label>
+            <input
+              id={`email-${pageSource}`}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="Email"
+              value={formData.email}
+              onChange={handleChange}
+              disabled={status.submitting}
+              className={fieldClass}
+            />
+          </div>
+        )}
+
+        <div className={compact ? "space-y-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
+          <div>
+            {!compact && (
+              <label
+                htmlFor={`companyName-${pageSource}`}
+                className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+              >
+                Company name *
+              </label>
+            )}
             <input
               id={`companyName-${pageSource}`}
               name="companyName"
               type="text"
               required
               autoComplete="organization"
-              placeholder="Your company name"
+              placeholder={compact ? "Company Name" : "Your company name"}
               value={formData.companyName}
               onChange={handleChange}
               disabled={status.submitting}
-              className={INPUT_CLASS}
+              className={fieldClass}
             />
           </div>
 
           <div>
-            <label
-              htmlFor={`service-${pageSource}`}
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
-            >
-              Service needed *
-            </label>
+            {!compact && (
+              <label
+                htmlFor={`service-${pageSource}`}
+                className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+              >
+                Service needed *
+              </label>
+            )}
             <select
               id={`service-${pageSource}`}
               name="service"
@@ -370,7 +412,7 @@ export default function ContactForm({
               value={formData.service}
               onChange={handleChange}
               disabled={status.submitting}
-              className={INPUT_CLASS}
+              className={fieldClass}
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -382,29 +424,39 @@ export default function ContactForm({
         </div>
 
         <div>
-          <label
-            htmlFor={`message-${pageSource}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
-          >
-            Message
-          </label>
+          {!compact && (
+            <label
+              htmlFor={`message-${pageSource}`}
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+            >
+              Message
+            </label>
+          )}
           <textarea
             id={`message-${pageSource}`}
             name="message"
-            rows={compact ? 3 : 4}
-            placeholder="Briefly share your business needs or timeline (optional)..."
+            rows={compact ? 1 : 4}
+            placeholder={
+              compact
+                ? "Message (optional)"
+                : "Briefly share your business needs or timeline (optional)..."
+            }
             value={formData.message}
             onChange={handleChange}
             disabled={status.submitting}
-            className={`${INPUT_CLASS} resize-y`}
+            className={`${fieldClass} ${compact ? "resize-none" : "resize-y"}`}
           />
         </div>
 
-        <div className="pt-1">
+        <div className={compact ? "pt-3" : "pt-1"}>
           <button
             type="submit"
             disabled={status.submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-textsecondary px-8 py-4 text-sm sm:text-base font-bold text-white hover:bg-teal-900 transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
+            className={`w-full inline-flex items-center justify-center gap-2 font-bold text-white transition-colors cursor-pointer disabled:opacity-60 shadow-sm ${
+              compact
+                ? "rounded-full bg-[#1c5e6a] hover:bg-[#154852] px-6 py-3 text-sm"
+                : "rounded-xl bg-textsecondary hover:bg-teal-900 px-8 py-4 text-sm sm:text-base"
+            }`}
           >
             {status.submitting ? (
               <>
@@ -414,16 +466,23 @@ export default function ContactForm({
             ) : (
               <>
                 <span>{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
+                {!compact && <ArrowRight className="w-4 h-4" />}
               </>
             )}
           </button>
 
-          <p className="mt-3 text-xs text-gray-500 flex items-start gap-1.5 leading-relaxed">
-            <ShieldCheck className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
+          <p
+            className={`mt-3 text-[11px] text-gray-500 flex items-center gap-1.5 leading-snug ${
+              compact ? "justify-center text-center" : ""
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-teal-700 shrink-0" />
             <span>
-              By submitting, you agree that we may contact you about your enquiry. See our{" "}
-              <Link href="/privacy-policy" className="text-textsecondary font-semibold underline hover:text-teal-900">
+              By submitting, you agree to our{" "}
+              <Link
+                href="/privacy-policy"
+                className="text-[#1c5e6a] font-semibold underline hover:text-teal-900"
+              >
                 Privacy Policy
               </Link>
               .

@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { motion, MotionConfig, useScroll } from "framer-motion";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
 import { trackPhoneClick, trackWhatsAppClick } from "@/lib/tracking";
 
@@ -18,12 +19,16 @@ function getServiceFromPath(pathname = "/") {
   return "Accounting & Tax Services";
 }
 
+const iconButton =
+  "flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border border-white/20 bg-white/10 text-[9px] font-medium text-white transition active:scale-95";
+
 /**
- * Fixed mobile bottom bar shown immediately on page load with:
- * Book Free Assessment, WhatsApp, and Call.
+ * Slim mobile bar with Book Free Assessment, WhatsApp, and Call.
+ * The top hairline shows scroll progress.
  */
 export default function MobileContactBar() {
   const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
 
   if (pathname === "/thank-you") {
     return null;
@@ -43,40 +48,53 @@ export default function MobileContactBar() {
   const whatsappHref = buildWhatsAppUrl(serviceName);
 
   return (
-    <div
-      role="region"
-      aria-label="Quick contact bar"
-      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-2.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
-    >
-      <div className="grid grid-cols-12 gap-1.5 max-w-lg mx-auto">
-        <Link
-          href={assessmentHref}
-          className="col-span-6 inline-flex items-center justify-center gap-1.5 rounded-xl bg-textsecondary text-white font-bold text-xs px-2.5 py-2.5 hover:bg-teal-900 transition-colors text-center"
-        >
-          <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-        </Link>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        role="region"
+        aria-label="Quick contact bar"
+        initial={{ y: 100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+        className="fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm overflow-hidden rounded-[1.25rem] border border-white/30 bg-gray-900/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_40px_rgba(0,0,0,0.3)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
+      >
+        {/* <motion.span
+          aria-hidden="true"
+          style={{ scaleX: scrollYProgress }}
+          className="absolute inset-x-6 top-0 h-0.5 origin-left rounded-full bg-white/80"
+        /> */}
 
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick(serviceName, pathname)}
-          className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl bg-[#1F8F4E] text-white font-bold text-xs px-2 py-2.5 hover:bg-[#197741] transition-colors"
-        >
-          <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-          <span>WhatsApp</span>
-        </a>
+        <div className="mx-auto flex items-stretch gap-1.5 p-1.5">
+          <Link
+            href={assessmentHref}
+            className="group flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-white/90 px-3 text-gray-900 shadow-sm transition active:scale-95"
+          >
+            <span className="text-center text-xs font-semibold leading-tight">
+              {COMPANY_CREDENTIALS.bookingCtaLabel}
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-active:translate-x-1" />
+          </Link>
 
-        <a
-          href={`tel:+${COMPANY_CREDENTIALS.phoneDigits}`}
-          onClick={() => trackPhoneClick(serviceName, pathname)}
-          className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl border border-gray-300 bg-white text-gray-900 font-bold text-xs px-2 py-2.5 hover:bg-gray-50 transition-colors"
-        >
-          <Phone className="w-3.5 h-3.5 shrink-0 text-textsecondary" />
-          <span>Call</span>
-        </a>
-      </div>
-    </div>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick(serviceName, pathname)}
+            className={iconButton}
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+            <span>WhatsApp</span>
+          </a>
+
+          <a
+            href={`tel:+${COMPANY_CREDENTIALS.phoneDigits}`}
+            onClick={() => trackPhoneClick(serviceName, pathname)}
+            className={iconButton}
+          >
+            <Phone className="h-4 w-4" strokeWidth={1.75} />
+            <span>Call us</span>
+          </a>
+        </div>
+      </motion.div>
+    </MotionConfig>
   );
 }

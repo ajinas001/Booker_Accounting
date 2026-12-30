@@ -1,89 +1,89 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  MessageCircle,
-  Star,
-  AlertCircle,
-  ShieldCheck,
+  ArrowUpRight,
+  Check,
   ExternalLink,
-  Award,
+  MessageCircle,
+  Plus,
+  ShieldCheck,
+  Star,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import ContactForm from "@/components/ContactForm";
-import {
-  COMPANY_CREDENTIALS,
-  COMPANY_STATS,
-  buildWhatsAppUrl,
-} from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
 import { trackWhatsAppClick } from "@/lib/tracking";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
-  }),
+/* ───────────────────────── DATA ───────────────────────── */
+
+const EASE = [0.22, 1, 0.36, 1];
+
+// Keep this in line with your Google Business Profile
+const GOOGLE_RATING = "5.0";
+
+const reveal = {
+  variants: {
+    hidden: { opacity: 0, y: 24 },
+    visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.55, delay: i * 0.08, ease: EASE } }),
+  },
+  initial: "hidden",
+  whileInView: "visible",
+  viewport: { once: true, margin: "-60px" },
 };
 
-function SectionLabel({ children }) {
-  return (
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-textsecondary mb-3">
-      {children}
-    </p>
-  );
-}
-
-const problems = [
-  "Your records are months behind",
-  "You are unsure whether your VAT figures are correct",
-  "You cannot see your profit or cash position clearly",
-  "You need reliable books without hiring a full-time accountant",
+const HERO_POINTS = [
+  "Regular bookkeeping",
+  "Clear financial reports",
+  "Zoho, QuickBooks and Xero",
 ];
 
-const coverageItems = [
-  "Recording sales, purchases and expenses",
-  "Bank and credit card reconciliation",
-  "Tracking customer and supplier balances",
-  "Catching up on overdue records",
-  "Profit and loss, balance sheet and cash flow reports",
-  "Preparing records for VAT and Corporate Tax",
-  "Cloud accounting setup",
-];
-
-const processSteps = [
+const PROBLEMS = [
   {
-    num: "1",
-    title: "Free assessment.",
-    desc: "We learn about your business and records.",
+    label: "Backlog",
+    title: "Your records are months behind",
+    detail: "Unreconciled bank accounts and missing receipts hide your real financial position until tax deadlines arrive.",
   },
   {
-    num: "2",
-    title: "Clear proposal.",
-    desc: "You receive the scope and price in writing.",
+    label: "VAT Accuracy",
+    title: "You are unsure whether your VAT figures are correct",
+    detail: "Misclassified invoices and unclaimed input VAT lead to errors, stress, and preventable FTA exposure.",
   },
   {
-    num: "3",
-    title: "Setup.",
-    desc: "We organise your accounts and accounting software.",
+    label: "Visibility",
+    title: "You cannot see your profit or cash position clearly",
+    detail: "Strong sales mean little if receivables, supplier bills, and margins are not tracked month by month.",
   },
   {
-    num: "4",
-    title: "Ongoing bookkeeping.",
-    desc: "We keep your records current and send agreed reports.",
+    label: "Cost & Capacity",
+    title: "You need reliable books without hiring a full-time accountant",
+    detail: "Get structured monthly accounting from a dedicated team without recruitment delays or full-time payroll overhead.",
   },
 ];
 
-const reviews = [
+const COVERAGE_ITEMS = [
+  ["Daily Transactions", "Recording sales, purchases and expenses accurately against supporting invoices and receipts."],
+  ["Bank & Cards", "Bank and credit card reconciliation every month so your ledger matches your statements."],
+  ["Payables & Receivables", "Tracking customer and supplier balances so overdue payments and bills are spotted early."],
+  ["Catch-Up Work", "Catching up on overdue records cleanly across prior quarters or financial years."],
+  ["Management Reports", "Profit and loss, balance sheet and cash flow reports prepared on an agreed schedule."],
+  ["Tax Readiness", "Preparing clean, consistent records for VAT and Corporate Tax filings."],
+  ["Cloud Systems", "Cloud accounting setup and organisation across Zoho Books, QuickBooks and Xero."],
+];
+
+const STEPS = [
+  ["Free assessment", "We learn about your business, transaction volume, software, and the current state of your records."],
+  ["Clear proposal", "You receive the exact scope and monthly or catch-up price in writing before any work starts."],
+  ["Setup", "We organise your chart of accounts, clean up opening balances, and configure your cloud accounting software."],
+  ["Ongoing bookkeeping", "We keep your records current, reconcile accounts, and send agreed financial reports on schedule."],
+];
+
+const REVIEWS = [
   {
     name: "Abhilash Mettammal",
     place: "Abu Dhabi",
@@ -96,526 +96,440 @@ const reviews = [
   },
 ];
 
-const faqs = [
-  {
-    q: "How much does bookkeeping cost?",
-    a: "The price depends on your transaction volume, the services you need and the condition of your records. We confirm it in writing before work starts.",
-  },
-  {
-    q: "Can you fix books that are behind?",
-    a: "Yes. We review the missing periods first, then agree a catch-up plan.",
-  },
-  {
-    q: "Which software do you use?",
-    a: "We work with Zoho Books, QuickBooks and Xero.",
-  },
-  {
-    q: "Do you serve businesses outside Dubai?",
-    a: "Yes. Our office is in Business Bay, Dubai, and we support businesses across the UAE.",
-  },
-  {
-    q: "Can you also help with e-invoicing?",
-    a: "Yes. We help you prepare, choose an accredited service provider and go live.",
-    linkHref: "/e-invoicing",
-    linkText: "Explore our E-Invoicing Services",
-  },
+const FAQS = [
+  [
+    "How much does bookkeeping cost?",
+    "The price depends on your transaction volume, the services you need and the condition of your records. We confirm it in writing before work starts.",
+  ],
+  [
+    "Can you fix books that are behind?",
+    "Yes. We review the missing periods first, then agree a catch-up plan.",
+  ],
+  [
+    "Which software do you use?",
+    "We work with Zoho Books, QuickBooks and Xero.",
+  ],
+  [
+    "Do you serve businesses outside Dubai?",
+    "Yes. Our office is in Business Bay, Dubai, and we support businesses across the UAE.",
+  ],
+  [
+    "Can you also help with e-invoicing?",
+    "Yes. We help you prepare, choose an accredited service provider and go live.",
+    "/e-invoicing",
+    "Explore our E-Invoicing Services",
+  ],
 ];
 
+const officeAddress = [
+  COMPANY_CREDENTIALS.legalName,
+  "Office 1801, 18th Floor, The Prism Tower",
+  "Business Bay, Dubai, UAE",
+];
+
+const socials = [
+  ["LinkedIn", "https://www.linkedin.com/company/bookeraccounting/"],
+  ["Instagram", "https://www.instagram.com/booker_consulting"],
+  ["Facebook", "https://www.facebook.com/share/1bsoQ3j3Km/"],
+];
+
+/* ───────────────────────── HOOKS ───────────────────────── */
+
+function useScrollMotion(root) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const clamp = (n) => Math.min(1, Math.max(0, n));
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      el.querySelectorAll("[data-sheet]").forEach((s) => {
+        s.style.setProperty("--p", clamp((vh - s.getBoundingClientRect().top) / (vh * 0.55)).toFixed(3));
+      });
+      const list = el.querySelector("[data-steps]");
+      if (list) {
+        const r = list.getBoundingClientRect();
+        const f = clamp((vh * 0.65 - r.top) / r.height);
+        list.style.setProperty("--f", f.toFixed(3));
+        list.querySelectorAll("li").forEach((li) => li.classList.toggle("off", li.offsetTop > f * r.height));
+      }
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [root]);
+}
+
+/* ───────────────────────── PIECES ───────────────────────── */
+
+function Reveal({ children, delay = 0 }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Title({ children, className = "" }) {
+  return (
+    <motion.h2 {...reveal} className={`text-balance text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.05] ${className}`}>
+      {children}
+    </motion.h2>
+  );
+}
+
+function CtaButtons({ whatsappHref }) {
+  return (
+    <>
+      <a
+        href="#contact-form"
+        className="group inline-flex items-center gap-4 rounded-full bg-white text-[#1c5e6a] font-bold text-sm pl-7 pr-2 py-2 shadow-lg ring-1 ring-[#1c5e6a]/30 transition-transform hover:-translate-y-0.5"
+      >
+        {COMPANY_CREDENTIALS.bookingCtaLabel}
+        <span className="w-11 h-11 rounded-full bg-[#1c5e6a] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+          <ArrowUpRight className="w-4 h-4" />
+        </span>
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick("Bookkeeping", "/accounting-bookkeeping")}
+        className="inline-flex items-center gap-2.5 rounded-full bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-8 py-[1.15rem] shadow-lg transition-transform hover:-translate-y-0.5"
+      >
+        <MessageCircle className="w-4 h-4" />
+        {COMPANY_CREDENTIALS.secondaryCtaLabel}
+      </a>
+    </>
+  );
+}
+
+/* ───────────────────────── PAGE ───────────────────────── */
+
 export default function AccountingBookkeepingClient() {
-  const [openFaq, setOpenFaq] = useState(0);
+  const root = useRef(null);
+  useScrollMotion(root);
   const whatsappHref = buildWhatsAppUrl("Bookkeeping");
 
+  const office = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: office, offset: ["start end", "start 0.25"] });
+  const clip = useTransform(scrollYProgress, [0, 1], ["inset(8% 8% 8% 8% round 40px)", "inset(0% 0% 0% 0% round 0px)"]);
+
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans overflow-x-hidden">
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div ref={root} className="min-h-screen overflow-x-clip bg-white text-[#07191e] font-sans">
+        <style>{CSS}</style>
+        <Navbar />
 
-      {/* ── SECTION 1: FIRST SCREEN (Clean light/scrimmed hero, Form Right) ─ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0d1a20] via-[#13323b] to-[#1c5e6a] text-white pt-28 pb-16 lg:pt-32 lg:pb-20">
-        {/* Clean subtle architectural background image with dark scrim so no face/foreground interferes with copy */}
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Image
-            src="/images/accounting.webp"
-            alt="Bookkeeping Services in the UAE"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#0d1a20]/60" />
-        </div>
+        {/* ── HERO ── */}
+        <section className="px-3 sm:px-6 lg:px-16 pt-14 lg:pt-20 pb-7">
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#07191e] via-[#13323b] to-[#0d4f4a] text-white">
+            <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-11 py-7 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-9 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE }}
+                className="lg:col-span-7"
+              >
+                <nav
+                  aria-label="Breadcrumb"
+                  className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px] text-gray-300 mb-5 pr-4 max-w-full"
+                >
+                  <Link href="/" className="hover:text-white shrink-0">
+                    Home
+                  </Link>
+                  <span aria-hidden="true" className="shrink-0">›</span>
+                  <span className="text-teal-300 font-medium break-words">
+                    Accounting &amp; Bookkeeping
+                  </span>
+                </nav>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Mobile-safe Breadcrumb (wraps cleanly inside viewport padding) */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-gray-300 mb-6 w-full max-w-full pr-4"
-          >
-            <Link href="/" className="hover:text-white transition-colors shrink-0">
-              Home
-            </Link>
-            <span className="shrink-0">›</span>
-            <span className="text-teal-300 font-medium break-words">
-              Accounting &amp; Bookkeeping
-            </span>
-          </nav>
+                <h1 className="text-balance text-4xl sm:text-[3.35rem] font-medium leading-[1.03] tracking-[-0.035em] pb-6 mb-6 border-b border-white/25">
+                  Bookkeeping Services in the UAE
+                </h1>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-6 pt-2"
-            >
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-teal-300 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
-                VAT &amp; Corporate Tax Ready
-              </span>
+                <p className="text-[17px] sm:text-[19px] text-gray-200 leading-relaxed max-w-2xl mb-3.5">
+                  Keep your books accurate and up to date, with clear reports and records ready for VAT and Corporate Tax.
+                </p>
+                <p className="text-[13px] sm:text-sm text-teal-200 mb-6">
+                  Monthly bookkeeping, bank reconciliations, and audit-ready financial statements across Dubai &amp; the UAE.
+                </p>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
-                Bookkeeping Services in the UAE
-              </h1>
+                <ul className="space-y-3 mb-7">
+                  {HERO_POINTS.map((point) => (
+                    <li key={point} className="flex items-center gap-3 font-semibold text-sm sm:text-[15px]">
+                      <span className="w-6.5 h-6.5 rounded-full bg-[#1c5e6a] flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="text-base sm:text-xl text-gray-200 leading-relaxed max-w-xl">
-                Keep your books accurate and up to date, with clear reports and records ready for VAT and Corporate Tax.
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <CtaButtons whatsappHref={whatsappHref} />
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] sm:text-sm text-gray-300">
+                  <span className="flex items-center gap-1.5">
+                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                    <strong className="text-white">{GOOGLE_RATING}</strong> Google rating
+                  </span>
+                  <span>{COMPANY_STATS.clientsServed} clients</span>
+                  <span>{COMPANY_STATS.yearsExperience} years of experience</span>
+                  <span>Zoho Authorized Partner</span>
+                </div>
+              </motion.div>
+
+              <div id="contact-form" className="lg:col-span-5 w-full max-w-[480px] mx-auto lg:mr-0 scroll-mt-26 text-gray-900">
+                <ContactForm defaultService="Bookkeeping" pageSource="/accounting-bookkeeping" compact />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── PROBLEMS WE SOLVE ── */}
+        <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="max-w-2xl mb-14">Is your bookkeeping holding you back?</Title>
+
+            <div className="grid md:grid-cols-2 gap-x-14 gap-y-12">
+              {PROBLEMS.map((item, i) => (
+                <motion.div key={item.title} {...reveal} custom={i} className="border-t border-[#07191e] pt-7">
+                  <p className="text-sm text-gray-500">{item.label}</p>
+                  <h3 className="mt-1 mb-3 text-2xl sm:text-3xl font-medium tracking-tight text-[#1c5e6a]">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">{item.detail}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-12 grid md:grid-cols-2 gap-10">
+              <p className="text-xl leading-relaxed">
+                Need to bring overdue books up to date?{" "}
+                <a href="#contact-form" className="font-semibold text-[#1c5e6a] underline underline-offset-4">
+                  Book your free assessment
+                </a>{" "}
+                and get a written catch-up and monthly plan.
               </p>
+              <p className="border-l-4 border-[#1c5e6a] pl-6 text-gray-700 leading-relaxed">
+                <strong className="block mb-1 text-[#07191e]">Transparent pricing before work starts</strong>
+                Every engagement starts with a review of your transaction volume and records, followed by a clear written scope and fee.
+              </p>
+            </div>
+          </div>
+        </section>
 
-              {/* Points */}
-              <ul className="space-y-2.5 text-sm sm:text-base text-teal-100">
-                {[
-                  "Regular bookkeeping",
-                  "Clear financial reports",
-                  "Zoho, QuickBooks and Xero",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-teal-300 shrink-0" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+        {/* ── WHAT IS INCLUDED ── */}
+        <section data-sheet className="ei-sheet bg-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="max-w-3xl mb-14">What our bookkeeping service covers</Title>
 
-              {/* Buttons */}
-              <div className="flex flex-wrap gap-3 pt-2">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+              {COVERAGE_ITEMS.map(([title, desc], i) => (
+                <motion.div key={title} {...reveal} custom={i} className="border-t border-[#07191e] pt-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1c5e6a]">
+                    {String(i + 1).padStart(2, "0")} · {title}
+                  </span>
+                  <p className="mt-3 text-lg font-medium tracking-tight text-[#07191e] leading-snug">
+                    {desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── HOW IT WORKS ── */}
+        <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <Title>Start in four steps</Title>
+            </div>
+            <ol data-steps className="ei-steps relative lg:col-span-7">
+              {STEPS.map(([title, text], i) => (
+                <li key={title} className="grid grid-cols-[3.5rem_1fr] gap-x-6 py-8 border-t border-[#c4d6d4] first:border-0 first:pt-0">
+                  <b aria-hidden="true" className="row-span-2 w-14 h-14 rounded-full border flex items-center justify-center font-medium transition-colors duration-300">
+                    {i + 1}
+                  </b>
+                  <h3 className="text-xl sm:text-2xl font-medium tracking-tight">{title}</h3>
+                  <p className="mt-2 text-gray-600 leading-relaxed max-w-md">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── CREDENTIALS & SOFTWARE ── */}
+        <section data-sheet className="ei-sheet bg-[#1c5e6a] text-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="max-w-2xl mb-8">Why businesses choose Booker Accounting</Title>
+            <p className="max-w-3xl text-lg sm:text-2xl leading-relaxed">
+              Our accounting specialists combine qualified team credentials across ACCA, CPA, and ICAI with Zoho Authorized Partner expertise—supporting Zoho Books, QuickBooks, and Xero from our Business Bay office.
+            </p>
+            <ol className="mt-16 grid sm:grid-cols-3 gap-6 border-t border-white/40 pt-7 text-xl font-medium">
+              <li>Zoho Authorized Partner</li>
+              <li>ACCA, CPA &amp; ICAI Qualified</li>
+              <li>Written Scope &amp; Fee First</li>
+            </ol>
+            <div className="mt-12 flex flex-wrap items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5">
+                <ShieldCheck className="w-4 h-4" />
+                Trade Licence No. {COMPANY_CREDENTIALS.tradeLicenceNumber} ({COMPANY_CREDENTIALS.issuingAuthority})
+              </span>
+              <Link href="/credentials" className="rounded-full border border-white px-5 py-2.5 font-semibold hover:bg-white hover:text-[#1c5e6a] transition-colors">
+                View Credentials
+              </Link>
+              <Link href="/e-invoicing" className="rounded-full border border-white px-5 py-2.5 font-semibold hover:bg-white hover:text-[#1c5e6a] transition-colors">
+                Explore E-Invoicing Services
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── REVIEWS ── */}
+        <section data-sheet className="ei-sheet bg-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="mb-14">What businesses say about working with us</Title>
+            <div className="grid md:grid-cols-2 gap-12 mb-12">
+              {REVIEWS.map((review, i) => (
+                <motion.figure key={review.name} {...reveal} custom={i} className="border-t border-[#07191e] pt-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex gap-1 mb-5" role="img" aria-label="Rated 5 out of 5">
+                      {[0, 1, 2, 3, 4].map((n) => (
+                        <Star key={n} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <blockquote className="text-xl leading-relaxed">&ldquo;{review.text}&rdquo;</blockquote>
+                  </div>
+                  <figcaption className="mt-6 text-sm text-gray-500">
+                    <strong className="text-[#07191e]">{review.name}</strong> · Verified Client · {review.place}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </div>
+            <a
+              href="https://www.trustpilot.com/review/bookeraccounting.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-[#1c5e6a] text-sm font-semibold hover:bg-[#f3f7f6] transition-colors"
+            >
+              <Image src="/images/trustpilot.png" alt="" width={22} height={22} className="object-contain" />
+              Read our reviews on Trustpilot
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <Title>Questions businesses ask</Title>
+            </div>
+            <div className="lg:col-span-7 border-t border-[#07191e]">
+              {FAQS.map(([question, answer, linkHref, linkText], i) => (
+                <details key={question} name="bk-faq" open={i === 0 || undefined} className="group border-b border-[#c4d6d4]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-7 text-lg sm:text-xl font-medium [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <Plus className="w-5 h-5 shrink-0 text-[#1c5e6a] transition-transform duration-300 group-open:rotate-45" />
+                  </summary>
+                  <p className="pb-7 max-w-xl text-gray-600 leading-relaxed">
+                    {answer}{" "}
+                    {linkHref && (
+                      <Link href={linkHref} className="font-semibold text-[#1c5e6a] underline underline-offset-4">
+                        {linkText} →
+                      </Link>
+                    )}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── FINAL CTA ── */}
+        <section ref={office} className="relative bg-white">
+          <motion.div style={reduce ? {} : { clipPath: clip }} className="relative h-[75vh] min-h-[540px] bg-black">
+            <Image src="/images/contactus.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+              <h2 className="max-w-5xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
+                Get your books in order
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-200">
+                Book a free assessment with our Dubai accounting team during business hours (Monday to Saturday, 9 AM to 6 PM).
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <a
                   href="#contact-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0d1a20] hover:bg-teal-50 font-bold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-gray-900 transition-transform hover:scale-105"
                 >
-                  <span>{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {COMPANY_CREDENTIALS.bookingCtaLabel} <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackWhatsAppClick("Bookkeeping", "/accounting-bookkeeping")
-                  }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-md"
+                  onClick={() => trackWhatsAppClick("Bookkeeping", "/accounting-bookkeeping")}
+                  className="inline-flex items-center gap-2 rounded-full border border-white px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-gray-900"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
+                  {COMPANY_CREDENTIALS.secondaryCtaLabel}
                 </a>
               </div>
-
-              {/* Trust Line */}
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-200 font-medium">
-                <span>{COMPANY_STATS.clientsServed} clients</span>
-                <span className="text-teal-400">·</span>
-                <span>{COMPANY_STATS.yearsExperience} years of experience</span>
-                <span className="text-teal-400">·</span>
-                <span>Zoho Authorized Partner</span>
-              </div>
-            </motion.div>
-
-            {/* Right Form */}
-            <motion.div
-              id="contact-form"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 scroll-mt-24 text-gray-900"
-            >
-              <ContactForm
-                defaultService="Bookkeeping"
-                pageSource="/accounting-bookkeeping"
-                compact
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 2: PROBLEMS WE SOLVE ──────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <span className="text-xs font-bold uppercase tracking-widest text-rose-600 block mb-2">
-              Common Challenges
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Is your bookkeeping holding you back?
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {problems.map((prob, idx) => (
-              <motion.div
-                key={prob}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="p-5 sm:p-6 rounded-3xl border border-rose-200 bg-rose-50/50 flex items-start gap-3.5 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                <p className="text-base font-semibold text-gray-900 leading-snug">
-                  {prob}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 3: WHAT IS INCLUDED ───────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-purpletint/30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <SectionLabel>Scope of Service</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              What our bookkeeping service covers
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {coverageItems.map((item, idx) => (
-              <motion.div
-                key={item}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="bg-white p-5 rounded-3xl border border-gray-200/80 flex items-center gap-3 shadow-sm hover:border-textsecondary/40 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <CheckCircle2 className="w-5 h-5 text-textsecondary shrink-0" />
-                <span className="text-sm sm:text-base font-medium text-gray-800">
-                  {item}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 4: HOW IT WORKS ───────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <SectionLabel>Simple Process</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Start in four steps
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {processSteps.map((step, idx) => (
-              <motion.div
-                key={step.num}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="p-6 rounded-3xl border border-gray-200/80 bg-purpletint/40 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="w-10 h-10 rounded-xl bg-textsecondary text-white font-bold flex items-center justify-center text-base mb-4">
-                  {step.num}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: TRUST (Reviews, Zoho, Qualifications, Licence) ─────── */}
-      <section className="py-16 md:py-24 bg-purpletint/30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <SectionLabel>Verified Credentials &amp; Reviews</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Why businesses choose Booker Accounting
-            </h2>
-          </motion.div>
-
-          {/* Credentials & Zoho Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <motion.div
-              variants={fadeUp}
-              custom={0}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-3xl border border-gray-200/80 flex items-center gap-4 shadow-sm hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-16 h-12 relative shrink-0">
-                <Image
-                  src="/images/zoho.png"
-                  alt="Zoho Authorized Partner"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div>
-                <p className="font-bold text-gray-900 text-sm">
-                  Zoho Authorized Partner
-                </p>
-                <p className="text-xs text-gray-600 mt-0.5">
-                  Also experienced with QuickBooks and Xero
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              custom={1}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-3xl border border-gray-200/80 flex items-center gap-4 shadow-sm hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-11 h-11 rounded-xl bg-teal-50 text-textsecondary flex items-center justify-center shrink-0">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="font-bold text-gray-900 text-sm">
-                  Qualified Accounting Team
-                </p>
-                <p className="text-xs text-gray-600 mt-0.5">
-                  Team qualifications across ACCA, CPA, and ICAI
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              custom={2}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-3xl border border-gray-200/80 flex items-center gap-4 shadow-sm hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-11 h-11 rounded-xl bg-teal-50 text-textsecondary flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="font-bold text-gray-900 text-sm">
-                  Trade Licence No. {COMPANY_CREDENTIALS.tradeLicenceNumber}
-                </p>
-                <Link
-                  href="/credentials"
-                  className="text-xs text-textsecondary font-semibold underline hover:text-teal-900 mt-0.5 inline-block"
-                >
-                  View Credentials &amp; Registrations →
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Genuine Reviews */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            {reviews.map((rev, idx) => (
-              <motion.div
-                key={rev.name}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-sm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-4 h-4 text-yellow-500 fill-yellow-500"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-sm sm:text-base text-gray-700 italic leading-relaxed mb-6">
-                    &ldquo;{rev.text}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-gray-100 pt-4">
-                  <p className="font-bold text-gray-900 text-sm">{rev.name}</p>
-                  <p className="text-xs text-textsecondary font-medium">
-                    Verified Client · {rev.place}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="flex justify-center">
-            <a
-              href="https://www.trustpilot.com/review/bookeraccounting.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full border border-gray-300 bg-white text-gray-900 text-sm font-semibold hover:border-textsecondary transition-colors"
-            >
-              <Image
-                src="/images/trustpilot.png"
-                alt="Trustpilot"
-                width={22}
-                height={22}
-                className="object-contain"
-              />
-              <span>Read our reviews on Trustpilot</span>
-              <ExternalLink className="w-4 h-4 text-gray-400" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 6: FAQS ───────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <SectionLabel>FAQs</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Frequently Asked Questions
-            </h2>
-          </motion.div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl border border-gray-200 bg-white overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg pr-4">{faq.q}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-gray-500 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180 text-textsecondary" : ""
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <div className="px-6 pb-5 pt-2 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-gray-100">
-                          {faq.a}{" "}
-                          {faq.linkHref && (
-                            <Link
-                              href={faq.linkHref}
-                              className="text-textsecondary font-semibold underline hover:text-teal-900"
-                            >
-                              {faq.linkText} →
-                            </Link>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 7: FINAL CTA ──────────────────────────────────────────── */}
-      <section className="py-16 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="rounded-3xl bg-gradient-to-br from-[#0d1a20] to-[#1c5e6a] text-white p-8 sm:p-12 text-center shadow-lg"
-          >
-            <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
-              Get your books in order
-            </h2>
-            <p className="text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto mb-8">
-              Book a free assessment with our Dubai accounting team during business hours (Monday to Saturday, 9 AM to 6 PM).
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href="#contact-form"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0d1a20] hover:bg-teal-50 font-bold text-sm px-7 py-3.5 transition-colors"
-              >
-                <span>{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackWhatsAppClick("Bookkeeping", "/accounting-bookkeeping")
-                }
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-7 py-3.5 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
-              </a>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      <ScrollToTop />
-      <Footer />
-    </div>
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-20 pb-12 md:grid-cols-3">
+            <Reveal>
+              <h3 className="mb-4 text-2xl">Office</h3>
+              <address className="not-italic leading-relaxed text-gray-600">
+                {officeAddress.map((line, i) => (
+                  <span key={i} className="block">{line}</span>
+                ))}
+              </address>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <h3 className="mb-4 text-2xl">Business Hours</h3>
+              <p className="font-semibold">Monday – Saturday</p>
+              <p className="text-gray-600">9:00 AM – 6:00 PM</p>
+            </Reveal>
+            <Reveal delay={0.3}>
+              <h3 className="mb-4 text-2xl">Social Media</h3>
+              {socials.map(([label, href]) => (
+                <Link key={label} href={href} target="_blank" rel="noopener noreferrer" className="block w-fit py-1 text-gray-600 transition hover:translate-x-2 hover:text-textsecondary">
+                  {label}
+                </Link>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        <ScrollToTop />
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
+
+const CSS = `
+.ei-sheet{position:relative;clip-path:inset(0 calc((1 - var(--p,1)) * 3vw) round calc((1 - var(--p,1)) * 28px))}
+.ei-sheet::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:#008f95;transform-origin:left;transform:scaleX(var(--p,1));opacity:calc(1 - var(--p,1))}
+.ei-steps li b{background:#1c5e6a;border-color:#1c5e6a;color:#fff}
+.ei-steps li.off b{background:transparent;border-color:#07191e;color:#07191e}
+`;

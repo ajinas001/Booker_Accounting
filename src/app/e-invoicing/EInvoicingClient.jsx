@@ -1,610 +1,527 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  MessageCircle,
-  Star,
-  CalendarClock,
-  Layers,
-  ShieldCheck,
+  ArrowUpRight,
+  Check,
   ExternalLink,
+  FileText,
+  Landmark,
+  MessageCircle,
+  Plus,
+  Server,
+  ShieldCheck,
+  Star,
+  Store,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import ContactForm from "@/components/ContactForm";
-import {
-  COMPANY_CREDENTIALS,
-  COMPANY_STATS,
-  buildWhatsAppUrl,
-} from "@/data/companyInfo";
+import { COMPANY_CREDENTIALS, COMPANY_STATS, buildWhatsAppUrl } from "@/data/companyInfo";
 import { trackWhatsAppClick } from "@/lib/tracking";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
-  }),
+/* ───────────────────────── DATA ───────────────────────── */
+
+const EASE = [0.22, 1, 0.36, 1];
+
+// Keep this in line with your Google Business Profile
+const GOOGLE_RATING = "5.0";
+
+const reveal = {
+  variants: {
+    hidden: { opacity: 0, y: 24 },
+    visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.55, delay: i * 0.08, ease: EASE } }),
+  },
+  initial: "hidden",
+  whileInView: "visible",
+  viewport: { once: true, margin: "-60px" },
 };
 
-function SectionLabel({ children }) {
+const HERO_POINTS = ["Help choosing the right ASP", "Data and system preparation", "Support until you go live"];
+
+const DEADLINES = [
+  { revenue: "AED 50 million or more", appointBy: "30 October 2026", appointISO: "2026-10-30T23:59:59+04:00", goLiveBy: "1 January 2027", goLiveISO: "2027-01-01T00:00:00+04:00" },
+  { revenue: "Below AED 50 million", appointBy: "31 March 2027", appointISO: "2027-03-31T23:59:59+04:00", goLiveBy: "1 July 2027", goLiveISO: "2027-07-01T00:00:00+04:00" },
+];
+
+const JOURNEY = [
+  { icon: FileText, title: "You create the invoice", text: "The invoice starts in your accounting or ERP system." },
+  { icon: ShieldCheck, title: "Your ASP checks it", text: "Your provider validates the fields and turns them into structured data." },
+  { icon: Server, title: "It travels to the buyer's ASP", text: "The two providers exchange it securely over the Peppol network." },
+  { icon: Store, title: "Your buyer receives it", text: "The e-invoice arrives in the buyer's system, ready to process." },
+  { icon: Landmark, title: "Tax data reaches the FTA", text: "The providers report the tax data to the Federal Tax Authority." },
+];
+
+const STEPS = [
+  ["Readiness check", "We review your invoices, accounting system and customer data."],
+  ["ASP selection", "We compare suitable accredited providers based on your system, invoice volume and budget."],
+  ["ASP appointment", "We guide you through the appointment and onboarding."],
+  ["Data and system preparation", "We help correct tax details, customer records and invoice fields."],
+  ["Testing", "We coordinate test invoices with your team and the ASP."],
+  ["Go-live support", "We stay with you as you begin sending and receiving e-invoices."],
+];
+
+const REVIEWS = [
+  { name: "Abhilash Mettammal", place: "Abu Dhabi", text: "Among all the firms I've tried, Booker Accounting is the most responsive and reliable. Their attention to detail is excellent and their depth of knowledge is beyond expectations. Definitely a 5-star service!" },
+  { name: "Mohammed Taha", place: "Sharjah", text: "It was great working with Booker Accounting Services! The team was professional, efficient, and got the work done without me having to follow up. Really appreciated the smooth experience — highly recommend!" },
+];
+
+const FAQS = [
+  ["What is an e-invoice?", "It is an invoice created and exchanged as structured data through an accredited service provider. A PDF or a scanned invoice is not an e-invoice."],
+  ["Does it apply if my business is not VAT-registered?", "It can. The rules cover businesses operating in the UAE regardless of VAT registration, unless they are specifically excluded. We can check your position."],
+  ["Are sales to consumers included?", "Sales to consumers are outside the system for now. Sales to businesses and government are included, with some exclusions."],
+  ["Can I keep my current accounting software?", "Often, but it depends on whether your software can connect to your chosen ASP. We check this in the readiness review."],
+  ["Are you an accredited service provider?", "No. We help you choose and appoint one, then support you until you go live."],
+];
+
+const SOURCES = [
+  ["Ministry of Finance: deadline amendments", "https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/"],
+  ["Ministry of Finance: updated penalties", "https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/"],
+];
+
+const officeAddress = [
+  "Booker Accounting & Consultancy",
+  "Dubai, United Arab Emirates",
+];
+
+const socials = [
+  ["LinkedIn", "https://www.linkedin.com/company/booker-accounting/"],
+  ["Instagram", "https://www.instagram.com/bookeraccounting/"],
+  ["Facebook", "https://www.facebook.com/bookeraccounting/"],
+];
+
+/* ───────────────────────── HOOKS ───────────────────────── */
+
+/* Scroll opens each section to full width (--p) and fills the process line (--f).
+   Without JavaScript, or with reduced motion, everything shows as complete. */
+function useScrollMotion(root) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const clamp = (n) => Math.min(1, Math.max(0, n));
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      el.querySelectorAll("[data-sheet]").forEach((s) => {
+        s.style.setProperty("--p", clamp((vh - s.getBoundingClientRect().top) / (vh * 0.55)).toFixed(3));
+      });
+      const list = el.querySelector("[data-steps]");
+      if (list) {
+        const r = list.getBoundingClientRect();
+        const f = clamp((vh * 0.65 - r.top) / r.height);
+        list.style.setProperty("--f", f.toFixed(3));
+        list.querySelectorAll("li").forEach((li) => li.classList.toggle("off", li.offsetTop > f * r.height));
+      }
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [root]);
+}
+
+/* Time is read in the browser so the page never goes out of date */
+function useNow() {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+/* ───────────────────────── PIECES ───────────────────────── */
+
+function Reveal({ children, delay = 0 }) {
   return (
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-textsecondary mb-3">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
+    >
       {children}
-    </p>
+    </motion.div>
   );
 }
 
-const deadlines = [
-  {
-    revenue: "Below AED 50 million",
-    appointBy: "31 March 2027",
-    goLiveBy: "1 July 2027",
-    highlight: false,
-  },
-  {
-    revenue: "AED 50 million or more",
-    appointBy: "30 October 2026 (passed)",
-    goLiveBy: "1 January 2027",
-    highlight: true,
-  },
-];
+function Title({ children, className = "" }) {
+  return (
+    <motion.h2 {...reveal} className={`text-balance text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.05] ${className}`}>
+      {children}
+    </motion.h2>
+  );
+}
 
-const steps = [
-  {
-    num: "1",
-    title: "Readiness check",
-    desc: "We review your invoices, accounting system and customer data.",
-  },
-  {
-    num: "2",
-    title: "ASP selection",
-    desc: "We compare suitable accredited providers based on your system, invoice volume and budget.",
-  },
-  {
-    num: "3",
-    title: "ASP appointment",
-    desc: "We guide you through the appointment and onboarding.",
-  },
-  {
-    num: "4",
-    title: "Data and system preparation",
-    desc: "We help correct tax details, customer records and invoice fields.",
-  },
-  {
-    num: "5",
-    title: "Testing",
-    desc: "We coordinate test invoices with your team and the ASP.",
-  },
-  {
-    num: "6",
-    title: "Go-live support",
-    desc: "We stay with you as you begin sending and receiving e-invoices.",
-  },
-];
+function CtaButtons({ whatsappHref }) {
+  return (
+    <>
+      <a href="#contact-form" className="group inline-flex items-center gap-4 rounded-full bg-white text-[#1c5e6a] font-bold text-sm pl-7 pr-2 py-2 shadow-lg ring-1 ring-[#1c5e6a]/30 transition-transform hover:-translate-y-0.5">
+        {COMPANY_CREDENTIALS.bookingCtaLabel}
+        <span className="w-11 h-11 rounded-full bg-[#1c5e6a] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+          <ArrowUpRight className="w-4 h-4" />
+        </span>
+      </a>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("E-invoicing", "/e-invoicing")} className="inline-flex items-center gap-2.5 rounded-full bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-8 py-[1.15rem] shadow-lg transition-transform hover:-translate-y-0.5">
+        <MessageCircle className="w-4 h-4" />
+        {COMPANY_CREDENTIALS.secondaryCtaLabel}
+      </a>
+    </>
+  );
+}
 
-const reviews = [
-  {
-    name: "Abhilash Mettammal",
-    place: "Abu Dhabi",
-    text: "Among all the firms I've tried, Booker Accounting is the most responsive and reliable. Their attention to detail is excellent and their depth of knowledge is beyond expectations. Definitely a 5-star service!",
-  },
-  {
-    name: "Mohammed Taha",
-    place: "Sharjah",
-    text: "It was great working with Booker Accounting Services! The team was professional, efficient, and got the work done without me having to follow up. Really appreciated the smooth experience — highly recommend!",
-  },
-];
+function Countdown({ target, now }) {
+  const diff = now === null ? null : new Date(target).getTime() - now;
 
-const faqs = [
-  {
-    q: "What is an e-invoice?",
-    a: "It is an invoice created and exchanged as structured data through an accredited service provider. A PDF or a scanned invoice is not an e-invoice.",
-  },
-  {
-    q: "Does it apply if my business is not VAT-registered?",
-    a: "It can. The rules cover businesses operating in the UAE regardless of VAT registration, unless they are specifically excluded. We can check your position.",
-  },
-  {
-    q: "Are sales to consumers included?",
-    a: "Sales to consumers are outside the system for now. Sales to businesses and government are included, with some exclusions.",
-  },
-  {
-    q: "Can I keep my current accounting software?",
-    a: "Often, but it depends on whether your software can connect to your chosen ASP. We check this in the readiness review.",
-  },
-  {
-    q: "Are you an accredited service provider?",
-    a: "No. We help you choose and appoint one, then support you until you go live.",
-  },
-];
+  if (diff !== null && diff <= 0) {
+    return <p className="inline-block rounded-full bg-red-100 text-red-800 text-sm font-bold px-4 py-2">E-invoicing now applies</p>;
+  }
 
-export default function EInvoicingClient() {
-  const [openFaq, setOpenFaq] = useState(0);
-  const whatsappHref = buildWhatsAppUrl("E-invoicing");
+  const parts = [["Days", 86400000, Infinity], ["Hours", 3600000, 24], ["Mins", 60000, 60], ["Secs", 1000, 60]];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans">
-      <Navbar />
-
-      {/* ── SECTION 1: FIRST SCREEN (Text Left, Form Right) ───────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0d1a20] via-[#13323b] to-[#1c5e6a] text-white pt-28 pb-16 lg:pt-32 lg:pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-gray-300 mb-6"
-          >
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span>›</span>
-            <span className="text-teal-300 font-medium">E-Invoicing Services</span>
-          </nav>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-6 pt-2"
-            >
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-teal-300 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
-                UAE E-Invoicing Readiness
-              </span>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
-                E-Invoicing Services in the UAE
-              </h1>
-
-              <p className="text-base sm:text-xl text-gray-200 leading-relaxed max-w-xl">
-                From choosing an accredited service provider to going live, we manage your e-invoicing project with you.
-              </p>
-
-              {/* Key Points */}
-              <ul className="space-y-2.5 text-sm sm:text-base text-teal-100">
-                {[
-                  "Help choosing the right ASP",
-                  "Data and system preparation",
-                  "Support until you go live",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-teal-300 shrink-0" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Buttons */}
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href="#contact-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0d1a20] hover:bg-teal-50 font-bold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-md"
-                >
-                  <span>{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick("E-invoicing", "/e-invoicing")}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
-                </a>
-              </div>
-
-              {/* Trust Line */}
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-200 font-medium">
-                <span>{COMPANY_STATS.clientsServed} clients</span>
-                <span className="text-teal-400">·</span>
-                <span>{COMPANY_STATS.yearsExperience} years of experience</span>
-                <span className="text-teal-400">·</span>
-                <span>Zoho Authorized Partner</span>
-              </div>
-            </motion.div>
-
-            {/* Right Form */}
-            <motion.div
-              id="contact-form"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 scroll-mt-24 text-gray-900"
-            >
-              <ContactForm
-                defaultService="E-invoicing"
-                pageSource="/e-invoicing"
-                compact
-              />
-            </motion.div>
+    <div className="flex gap-4 sm:gap-7" role="timer" aria-label="Time left to go live">
+      {parts.map(([label, ms, mod]) => (
+        <div key={label}>
+          <div className="text-4xl sm:text-5xl font-light tracking-tighter tabular-nums leading-none">
+            {diff === null ? "--" : String(Math.floor(diff / ms) % mod).padStart(2, "0")}
           </div>
+          <div className="mt-2 text-[10px] uppercase tracking-[0.25em] text-gray-500">{label}</div>
         </div>
-      </section>
-
-      {/* ── SECTION 2: DEADLINES ──────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-8"
-          >
-            <SectionLabel>
-              <span className="inline-flex items-center gap-2">
-                <CalendarClock className="w-4 h-4" />
-                UAE Implementation Timeline
-              </span>
-            </SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              When does your business need to be ready?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            custom={1}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="overflow-x-auto rounded-3xl border border-gray-200 shadow-sm bg-white mb-6"
-          >
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-[#0d1a20] text-white text-xs sm:text-sm uppercase tracking-wider">
-                  <th className="py-4 px-5 font-semibold">Annual revenue</th>
-                  <th className="py-4 px-5 font-semibold">Appoint an ASP by</th>
-                  <th className="py-4 px-5 font-semibold">Go live by</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-sm sm:text-base">
-                {deadlines.map((row) => (
-                  <tr
-                    key={row.revenue}
-                    className={row.highlight ? "bg-amber-50/50" : "bg-white"}
-                  >
-                    <td className="py-4 px-5 font-bold text-gray-900">
-                      {row.revenue}
-                    </td>
-                    <td className="py-4 px-5 font-medium text-gray-800">
-                      {row.appointBy}
-                    </td>
-                    <td className="py-4 px-5 font-bold text-textsecondary">
-                      {row.goLiveBy}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            custom={2}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-base text-gray-800 font-medium mb-6"
-          >
-            Missed the first deadline?{" "}
-            <a
-              href="#contact-form"
-              className="text-textsecondary underline font-bold hover:text-teal-900"
-            >
-              Contact us now
-            </a>{" "}
-            so we can review where you stand and plan the next steps.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            custom={3}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="rounded-3xl border border-amber-200 bg-amber-50/80 p-5 sm:p-6 flex items-start gap-3.5 text-amber-950"
-          >
-            <AlertTriangle className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />
-            <div className="text-sm sm:text-base leading-relaxed">
-              <strong className="block mb-1">Administrative Penalties</strong>
-              Failing to implement e-invoicing or appoint an ASP on time can cost{" "}
-              <strong>AED 5,000</strong>, plus <strong>AED 5,000</strong> for each month or part of a month it continues, up to{" "}
-              <strong>AED 50,000</strong> in any 12 months.
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SECTION 3: WHAT WE DO ─────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-purpletint/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="max-w-2xl mb-12"
-          >
-            <SectionLabel>Project Support</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Our support, from first check to go-live
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {steps.map((step, idx) => (
-              <motion.div
-                key={step.num}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl border border-gray-200/80 p-7 shadow-sm hover:border-textsecondary/40 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="w-10 h-10 rounded-xl bg-teal-50 text-textsecondary font-extrabold flex items-center justify-center text-base mb-4">
-                  {step.num}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 4: OUR ROLE ───────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="rounded-3xl bg-[#0d1a20] text-white p-8 sm:p-12 border border-gray-800 shadow-lg"
-          >
-            <div className="flex items-center gap-2 text-teal-300 text-xs font-bold uppercase tracking-widest mb-3">
-              <Layers className="w-4 h-4" />
-              <span>Our Role</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              We work with multiple ASP partners
-            </h2>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-3xl mb-6">
-              Booker Accounting is not an accredited service provider. We work with several ASPs and help you choose, appoint and work with the one that suits your business. The ASP provides the e-invoicing platform. We help you prepare for it and manage the process.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10 text-xs sm:text-sm text-gray-300">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-teal-400" />
-                Trade Licence No. {COMPANY_CREDENTIALS.tradeLicenceNumber} ({COMPANY_CREDENTIALS.issuingAuthority})
-              </span>
-              <Link
-                href="/credentials"
-                className="text-teal-300 underline hover:text-white font-semibold"
-              >
-                View Credentials
-              </Link>
-              <span className="text-gray-600">·</span>
-              <Link
-                href="/accounting-bookkeeping"
-                className="text-teal-300 underline hover:text-white font-semibold"
-              >
-                Explore Bookkeeping Services
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SECTION 5: REVIEWS ────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-purpletint/30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-10"
-          >
-            <SectionLabel>Client Feedback</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              What Businesses Say About Working With Us
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            {reviews.map((rev, idx) => (
-              <motion.div
-                key={rev.name}
-                variants={fadeUp}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-sm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-4 h-4 text-yellow-500 fill-yellow-500"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-sm sm:text-base text-gray-700 italic leading-relaxed mb-6">
-                    &ldquo;{rev.text}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-gray-100 pt-4">
-                  <p className="font-bold text-gray-900 text-sm">{rev.name}</p>
-                  <p className="text-xs text-textsecondary font-medium">
-                    Verified Client · {rev.place}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="flex justify-center">
-            <a
-              href="https://www.trustpilot.com/review/bookeraccounting.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full border border-gray-300 bg-white text-gray-900 text-sm font-semibold hover:border-textsecondary transition-colors"
-            >
-              <Image
-                src="/images/trustpilot.png"
-                alt="Trustpilot"
-                width={22}
-                height={22}
-                className="object-contain"
-              />
-              <span>Read our reviews on Trustpilot</span>
-              <ExternalLink className="w-4 h-4 text-gray-400" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 6: FAQS ───────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <SectionLabel>FAQs</SectionLabel>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900">
-              Frequently Asked Questions
-            </h2>
-          </motion.div>
-
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl border border-gray-200 bg-white overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center hover:bg-gray-50 transition-colors cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg pr-4">{faq.q}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-gray-500 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180 text-textsecondary" : ""
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <div className="px-6 pb-5 pt-2 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-gray-100">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 7: FINAL CTA & SOURCES ────────────────────────────────── */}
-      <section className="py-16 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="rounded-3xl bg-gradient-to-br from-[#0d1a20] to-[#1c5e6a] text-white p-8 sm:p-12 text-center shadow-lg"
-          >
-            <h2 className="text-2xl sm:text-4xl font-extrabold mb-4">
-              Find out what your business needs to do next
-            </h2>
-            <p className="text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto mb-8">
-              Speak with our team during business hours (Monday to Saturday, 9 AM to 6 PM) to review your software, customer data, and timeline.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href="#contact-form"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-[#0d1a20] hover:bg-teal-50 font-bold text-sm px-7 py-3.5 transition-colors"
-              >
-                <span>{COMPANY_CREDENTIALS.bookingCtaLabel}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick("E-invoicing", "/e-invoicing")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F8F4E] hover:bg-[#197741] text-white font-bold text-sm px-7 py-3.5 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
-              </a>
-            </div>
-          </motion.div>
-
-          <p className="mt-6 text-xs text-gray-500 text-center leading-relaxed">
-            Sources for the dates and rules:{" "}
-            <a
-              href="https://www.rsm.global/uae/insights/uae-e-invoicing-framework-update-2026"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-gray-800"
-            >
-              RSM UAE summary
-            </a>
-            ,{" "}
-            <a
-              href="https://mof.gov.ae/en/e-invoicing/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-gray-800"
-            >
-              Ministry of Finance announcement
-            </a>
-            . Dates and rules are subject to official Ministry of Finance and FTA updates.
-          </p>
-        </div>
-      </section>
-
-      <ScrollToTop />
-      <Footer />
+      ))}
     </div>
   );
 }
+
+function Deadlines() {
+  const now = useNow();
+  return (
+    <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <Title className="max-w-2xl mb-14">When does your business need to be ready?</Title>
+
+        <div className="grid lg:grid-cols-2 gap-x-14 gap-y-12">
+          {DEADLINES.map((d) => (
+            <div key={d.revenue} className="border-t border-[#07191e] pt-7">
+              <p className="text-sm text-gray-500">Annual revenue</p>
+              <h3 className="mt-1 mb-7 text-2xl sm:text-3xl font-medium tracking-tight text-[#1c5e6a]">{d.revenue}</h3>
+              <Countdown target={d.goLiveISO} now={now} />
+              <dl className="mt-8">
+                {[["Appoint an ASP by", d.appointBy, d.appointISO], ["Go live by", d.goLiveBy, d.goLiveISO]].map(([label, text, iso]) => (
+                  <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-[#dce7e5] py-5">
+                    <dt className="text-gray-500">{label}</dt>
+                    <dd className="text-xl sm:text-2xl font-medium tracking-tight">
+                      {text}
+                      {now !== null && now >= new Date(iso).getTime() && <span className="ml-2 text-sm text-red-700">(passed)</span>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 grid md:grid-cols-2 gap-10">
+          <p className="text-xl leading-relaxed">
+            Missed an appointment deadline?{" "}
+            <a href="#contact-form" className="font-semibold text-[#1c5e6a] underline underline-offset-4">Contact us now</a>{" "}
+            so we can review where you stand and plan the next steps.
+          </p>
+          <p className="border-l-4 border-[#1c5e6a] pl-6 text-gray-700 leading-relaxed">
+            <strong className="block mb-1 text-[#07191e]">Administrative penalties</strong>
+            Failing to implement e-invoicing or appoint an ASP on time can cost <strong>AED 5,000</strong>, plus{" "}
+            <strong>AED 5,000</strong> for each month or part of a month it continues, up to{" "}
+            <strong>AED 50,000</strong> in any 12 consecutive months.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InvoiceJourney() {
+  return (
+    <ol className="grid lg:grid-cols-5">
+      {JOURNEY.map(({ icon: Icon, title, text }, i) => (
+        <li key={title} className="relative flex gap-5 pb-10 last:pb-0 lg:flex-col lg:items-center lg:text-center lg:gap-6 lg:pb-0 lg:px-3">
+          {i < JOURNEY.length - 1 && (
+            <>
+              <motion.span aria-hidden="true" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.25 }} className="lg:hidden absolute left-8 top-16 bottom-0 w-px origin-top bg-[#1c5e6a]/40" />
+              <motion.span aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.25 }} className="hidden lg:block absolute top-8 left-[calc(50%+2rem)] w-[calc(100%-4rem)] h-px origin-left bg-[#1c5e6a]/40" />
+            </>
+          )}
+          <motion.span {...reveal} custom={i * 2} className="relative w-16 h-16 shrink-0 rounded-full bg-white border border-[#1c5e6a]/40 text-[#1c5e6a] flex items-center justify-center">
+            <Icon className="w-6 h-6" strokeWidth={1.5} />
+            <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#1c5e6a] text-white text-xs font-semibold flex items-center justify-center">{i + 1}</span>
+          </motion.span>
+          <motion.div {...reveal} custom={i * 2}>
+            <h3 className="font-semibold leading-snug mb-2">{title}</h3>
+            <p className="text-sm text-gray-600 leading-relaxed">{text}</p>
+          </motion.div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ───────────────────────── PAGE ───────────────────────── */
+
+export default function EInvoicingClient() {
+  const root = useRef(null);
+  useScrollMotion(root);
+  const whatsappHref = buildWhatsAppUrl("E-invoicing");
+
+  const office = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: office, offset: ["start end", "start 0.25"] });
+  const clip = useTransform(scrollYProgress, [0, 1], ["inset(8% 8% 8% 8% round 40px)", "inset(0% 0% 0% 0% round 0px)"]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={root} className="min-h-screen overflow-x-clip bg-white text-[#07191e] font-sans">
+        <style>{CSS}</style>
+        <Navbar />
+
+        {/* ── HERO ── */}
+        <section className="px-3 sm:px-6 lg:px-16 pt-14 lg:pt-20 pb-7">
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#07191e] via-[#13323b] to-[#0d4f4a] text-white">
+            <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-11 py-7 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-9 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE }}
+                className="lg:col-span-7"
+              >
+                <nav aria-label="Breadcrumb" className="flex gap-2 text-xs sm:text-[13px] text-gray-300 mb-5">
+                  <Link href="/" className="hover:text-white">Home</Link>
+                  <span aria-hidden="true">›</span>
+                  <span className="text-teal-300 font-medium">E-Invoicing Services</span>
+                </nav>
+
+                <h1 className="text-balance text-4xl sm:text-[3.35rem] font-medium leading-[1.03] tracking-[-0.035em] pb-6 mb-6 border-b border-white/25">
+                  E-Invoicing Services in the UAE
+                </h1>
+
+                <p className="text-[17px] sm:text-[19px] text-gray-200 leading-relaxed max-w-2xl mb-3.5">
+                  From choosing an accredited service provider to going live, we manage your e-invoicing project with you.
+                </p>
+                <p className="text-[13px] sm:text-sm text-teal-200 mb-6">
+                  Mandatory from 1 January 2027 for revenue of AED 50 million or more, and from 1 July 2027 below that.
+                </p>
+
+                <ul className="space-y-3 mb-7">
+                  {HERO_POINTS.map((point) => (
+                    <li key={point} className="flex items-center gap-3 font-semibold text-sm sm:text-[15px]">
+                      <span className="w-6.5 h-6.5 rounded-full bg-[#1c5e6a] flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <CtaButtons whatsappHref={whatsappHref} />
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] sm:text-sm text-gray-300">
+                  <span className="flex items-center gap-1.5">
+                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                    <strong className="text-white">{GOOGLE_RATING}</strong> Google rating
+                  </span>
+                  <span>{COMPANY_STATS.clientsServed} clients</span>
+                  <span>{COMPANY_STATS.yearsExperience} years of experience</span>
+                  <span>Zoho Authorized Partner</span>
+                </div>
+              </motion.div>
+
+              <div id="contact-form" className="lg:col-span-5 w-full max-w-[480px] mx-auto lg:mr-0 scroll-mt-26 text-gray-900">
+                <ContactForm defaultService="E-invoicing" pageSource="/e-invoicing" compact />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Deadlines />
+
+        {/* ── HOW IT WORKS ── */}
+        <section data-sheet className="ei-sheet bg-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="text-center max-w-3xl mx-auto mb-16">Follow one e-invoice from you to your buyer</Title>
+            <InvoiceJourney />
+          </div>
+        </section>
+
+        {/* ── SUPPORT STEPS ── */}
+        <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <Title>Our support, from first check to go-live</Title>
+            </div>
+            <ol data-steps className="ei-steps relative lg:col-span-7">
+              {STEPS.map(([title, text], i) => (
+                <li key={title} className="grid grid-cols-[3.5rem_1fr] gap-x-6 py-8 border-t border-[#c4d6d4] first:border-0 first:pt-0">
+                  <b aria-hidden="true" className="row-span-2 w-14 h-14 rounded-full border flex items-center justify-center font-medium transition-colors duration-300">{i + 1}</b>
+                  <h3 className="text-xl sm:text-2xl font-medium tracking-tight">{title}</h3>
+                  <p className="mt-2 text-gray-600 leading-relaxed max-w-md">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── OUR ROLE ── */}
+        <section data-sheet className="ei-sheet bg-[#1c5e6a] text-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="max-w-2xl mb-8">We work with multiple ASP partners</Title>
+            <p className="max-w-3xl text-lg sm:text-2xl leading-relaxed">
+              Booker Accounting is not an accredited service provider. We work with several ASPs and help you choose, appoint and work with the one that suits your business. The ASP provides the e-invoicing platform. We help you prepare for it and manage the process.
+            </p>
+            <ol className="mt-16 grid sm:grid-cols-3 gap-6 border-t border-white/40 pt-7 text-xl font-medium">
+              <li>Your business</li>
+              <li>Booker Accounting</li>
+              <li>Your chosen ASP</li>
+            </ol>
+            <div className="mt-12 flex flex-wrap items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5">
+                <ShieldCheck className="w-4 h-4" />
+                Trade Licence No. {COMPANY_CREDENTIALS.tradeLicenceNumber} ({COMPANY_CREDENTIALS.issuingAuthority})
+              </span>
+              <Link href="/credentials" className="rounded-full border border-white px-5 py-2.5 font-semibold hover:bg-white hover:text-[#1c5e6a] transition-colors">View Credentials</Link>
+              <Link href="/accounting-bookkeeping" className="rounded-full border border-white px-5 py-2.5 font-semibold hover:bg-white hover:text-[#1c5e6a] transition-colors">Explore Bookkeeping Services</Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── REVIEWS ── */}
+        <section data-sheet className="ei-sheet bg-white py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <Title className="mb-14">What businesses say about working with us</Title>
+            <div className="grid md:grid-cols-2 gap-12 mb-12">
+              {REVIEWS.map((review, i) => (
+                <motion.figure key={review.name} {...reveal} custom={i} className="border-t border-[#07191e] pt-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex gap-1 mb-5" role="img" aria-label="Rated 5 out of 5">
+                      {[0, 1, 2, 3, 4].map((n) => (
+                        <Star key={n} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <blockquote className="text-xl leading-relaxed">&ldquo;{review.text}&rdquo;</blockquote>
+                  </div>
+                  <figcaption className="mt-6 text-sm text-gray-500">
+                    <strong className="text-[#07191e]">{review.name}</strong> · Verified Client · {review.place}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </div>
+            <a href="https://www.trustpilot.com/review/bookeraccounting.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-[#1c5e6a] text-sm font-semibold hover:bg-[#f3f7f6] transition-colors">
+              <Image src="/images/trustpilot.png" alt="" width={22} height={22} className="object-contain" />
+              Read our reviews on Trustpilot
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section data-sheet className="ei-sheet bg-[#f3f7f6] py-24 md:py-32">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <Title>Questions businesses ask</Title>
+            </div>
+            <div className="lg:col-span-7 border-t border-[#07191e]">
+              {FAQS.map(([question, answer], i) => (
+                <details key={question} name="ei-faq" open={i === 0 || undefined} className="group border-b border-[#c4d6d4]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-7 text-lg sm:text-xl font-medium [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <Plus className="w-5 h-5 shrink-0 text-[#1c5e6a] transition-transform duration-300 group-open:rotate-45" />
+                  </summary>
+                  <p className="pb-7 max-w-xl text-gray-600 leading-relaxed">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── FINAL CTA ── */}
+        <section ref={office} className="relative bg-white">
+          <motion.div style={reduce ? {} : { clipPath: clip }} className="relative h-[75vh] min-h-[540px] bg-black">
+            <Image src="/images/contactus.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+              <h2 className="max-w-5xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
+                Find out what your business needs to do next
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-200">
+                Speak with our team about your e-invoicing readiness and the steps to go live.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#contact-form" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-gray-900 transition-transform hover:scale-105">
+                  Book Free Assessment <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-gray-900">
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-20 pb-12 md:grid-cols-3">
+            <Reveal>
+              <h3 className="mb-4 text-2xl">Office</h3>
+              <address className="not-italic leading-relaxed text-gray-600">
+                {officeAddress.map((line, i) => (
+                  <span key={i} className="block">{line}</span>
+                ))}
+              </address>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <h3 className="mb-4 text-2xl">Business Hours</h3>
+              <p className="font-semibold">Monday – Saturday</p>
+              <p className="text-gray-600">9:00 AM – 6:00 PM</p>
+            </Reveal>
+            <Reveal delay={0.3}>
+              <h3 className="mb-4 text-2xl">Social Media</h3>
+              {socials.map(([label, href]) => (
+                <Link key={label} href={href} target="_blank" rel="noopener noreferrer" className="block w-fit py-1 text-gray-600 transition hover:translate-x-2 hover:text-textsecondary">
+                  {label}
+                </Link>
+              ))}
+            </Reveal>
+          </div>
+
+          <p className="mx-auto max-w-7xl px-6 pb-12 text-sm text-gray-500">
+            Sources for the dates and rules:{" "}
+            {SOURCES.map(([name, url], i) => (
+              <span key={url}>
+                {i > 0 && ", "}
+                <a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{name}</a>
+              </span>
+            ))}
+            . Dates and rules are subject to official Ministry of Finance and FTA updates.
+          </p>
+        </section>
+        <ScrollToTop />
+        <Footer />
+      </div>
+    </MotionConfig>
+  );
+}
+
+const CSS = `
+.ei-sheet{position:relative;clip-path:inset(0 calc((1 - var(--p,1)) * 3vw) round calc((1 - var(--p,1)) * 28px))}
+.ei-sheet::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:#008f95;transform-origin:left;transform:scaleX(var(--p,1));opacity:calc(1 - var(--p,1))}
+.ei-steps li b{background:#1c5e6a;border-color:#1c5e6a;color:#fff}
+.ei-steps li.off b{background:transparent;border-color:#07191e;color:#07191e}
+`;

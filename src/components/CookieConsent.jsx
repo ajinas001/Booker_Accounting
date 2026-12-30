@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { ShieldCheck, X } from "lucide-react";
 import {
   captureGclidFromUrl,
@@ -9,8 +10,12 @@ import {
   setCookieConsent,
 } from "@/lib/tracking";
 
+const linkClass = "font-semibold text-white underline underline-offset-2";
+const buttonClass =
+  "h-10 flex-1 rounded-2xl text-xs font-semibold transition active:scale-95";
+
 /**
- * Cookie Consent Notice positioned cleanly above the mobile bottom contact bar.
+ * Glass cookie notice that floats above the mobile contact bar.
  */
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -28,58 +33,64 @@ export default function CookieConsent() {
     setVisible(false);
   };
 
-  if (!visible) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-label="Cookie consent"
-      className="fixed bottom-20 lg:bottom-4 left-3 right-3 lg:left-auto lg:right-6 lg:max-w-md z-50 rounded-2xl border border-gray-200 bg-white/95 backdrop-blur-md p-4 shadow-xl text-gray-800"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-2.5">
-          <ShieldCheck className="w-5 h-5 text-textsecondary shrink-0 mt-0.5" />
-          <div className="text-xs leading-relaxed">
-            <p className="font-bold text-gray-900 mb-1">Cookie Preferences</p>
-            <p className="text-gray-600">
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            role="dialog"
+            aria-label="Cookie consent"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 30, scale: 0.96 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-[1.25rem] border border-white/30 bg-gray-900/75 p-4 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_16px_48px_rgba(0,0,0,0.3)] backdrop-blur-2xl backdrop-saturate-150 lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <ShieldCheck className="h-4 w-4" /> Cookie Preferences
+              </p>
+              <button
+                type="button"
+                onClick={() => handleChoice("rejected")}
+                aria-label="Decline optional cookies"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-2 text-xs leading-relaxed text-gray-200">
               We use essential cookies and, with your permission, analytics and advertising tags to measure our website and enquiries. See our{" "}
-              <Link href="/cookie-policy" className="text-textsecondary font-semibold underline">
+              <Link href="/cookie-policy" className={linkClass}>
                 Cookie Notice
               </Link>{" "}
               and{" "}
-              <Link href="/privacy-policy" className="text-textsecondary font-semibold underline">
+              <Link href="/privacy-policy" className={linkClass}>
                 Privacy Policy
               </Link>
               .
             </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => handleChoice("rejected")}
-          aria-label="Decline optional cookies"
-          className="text-gray-400 hover:text-gray-600 p-1"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
 
-      <div className="mt-3 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => handleChoice("rejected")}
-          className="px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
-        >
-          Essential Only
-        </button>
-        <button
-          type="button"
-          onClick={() => handleChoice("accepted")}
-          className="px-4 py-2 rounded-lg bg-textsecondary text-white text-xs font-bold hover:bg-teal-900 transition-colors cursor-pointer"
-        >
-          Accept All
-        </button>
-      </div>
-    </div>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleChoice("rejected")}
+                className={`${buttonClass} border border-white/30 bg-white/10 hover:bg-white/20`}
+              >
+                Essential Only
+              </button>
+              <button
+                type="button"
+                onClick={() => handleChoice("accepted")}
+                className={`${buttonClass} bg-white text-gray-900 hover:bg-gray-200`}
+              >
+                Accept All
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

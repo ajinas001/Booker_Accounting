@@ -156,7 +156,7 @@ export default function HeroSection() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => trackWhatsAppClick("Accounting & Tax Services", "/")}
-                                    className="inline-flex items-center justify-center gap-2 bg-[#1F8F4E] hover:bg-[#197741] text-white text-xs md:text-sm font-bold w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
+                                    className="inline-flex items-center justify-center gap-2 bg-white hover:bg-textsecondary hover:text-white font-bold text-black text-xs md:text-sm  w-fit px-5 py-3 rounded transition-all duration-300 shadow-md"
                                 >
                                     <FaWhatsapp className="w-4 h-4 shrink-0" />
                                     {COMPANY_CREDENTIALS.secondaryCtaLabel}
