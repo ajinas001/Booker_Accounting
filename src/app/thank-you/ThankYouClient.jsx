@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { COMPANY_CREDENTIALS, buildWhatsAppUrl } from "@/data/companyInfo";
@@ -16,13 +16,20 @@ import {
 } from "@/lib/tracking";
 
 const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#185561]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#185561]";
 
-const steps = [
-  "An accounting or e-invoicing specialist reviews your enquiry.",
-  "We call you during business hours (Monday to Saturday, 9 AM to 6 PM) to understand your business.",
-  "We share clear next steps, required documents, and written pricing.",
-];
+const ROW = `group flex items-center gap-4 py-5 px-3 sm:px-5 border-b border-[#CFDEE1] transition-colors ${FOCUS}`;
+const ICON = "flex-none w-11 h-11 rounded-full flex items-center justify-center";
+const ARROW = "ml-auto w-6 h-6 flex-none transition-transform duration-300 group-hover:rotate-45";
+
+// A slow drifting band on top; everything else rises in once.
+const CSS = `
+.ty-band{animation:ty-band 28s linear infinite}
+.ty-in{animation:ty-in .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes ty-band{to{transform:translateX(-50%)}}
+@keyframes ty-in{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){.ty-band,.ty-in{animation:none}}
+`;
 
 export default function ThankYouClient() {
   const [leadInfo, setLeadInfo] = useState(null);
@@ -91,73 +98,73 @@ export default function ThankYouClient() {
   const whatsappHref = buildWhatsAppUrl(leadInfo?.service);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#0E2F36] font-inter-body leading-normal antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-[#0E2F36] font-inter-body leading-normal antialiased">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center px-4 pt-28 pb-16 sm:pt-32 sm:pb-20">
-        <div className="w-full max-w-[780px] bg-white border border-[#E2E8F0] rounded-[18px] p-7 sm:p-10 lg:p-12 flex flex-col items-center gap-5 text-center shadow-sm">
-          <div className="w-[72px] h-[72px] rounded-full bg-[#E3F2F5] text-[#185561] flex items-center justify-center">
-            <Check className="w-9 h-9" strokeWidth={2.4} aria-hidden="true" />
-          </div>
-
-          <h1 className="font-jakarta font-extrabold text-[26px] lg:text-4xl leading-[1.2]">
-            Thank You. We Have Received Your Enquiry.
-          </h1>
-
-          <p className="text-[#4A5568] text-[17px] max-w-xl leading-relaxed">
-            {leadInfo?.fullName ? (
-              <>
-                Thank you, <strong>{leadInfo.fullName}</strong>. We have received your enquiry for{" "}
-                <strong>{serviceName}</strong> and will contact you during business hours,{" "}
-                <strong>Monday to Saturday, 9 AM to 6 PM</strong>.
-              </>
-            ) : (
-              "Thank you. We have received your enquiry and will contact you during business hours, Monday to Saturday, 9 AM to 6 PM."
-            )}
-          </p>
-
-          <div className="w-full text-left bg-[#F5F7FA] rounded-xl px-6 py-5 flex flex-col gap-3">
-            <span className="font-bold text-[15px]">What happens next</span>
-            {steps.map((text, i) => (
-              <div key={text} className="flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex-none w-7 h-7 rounded-full bg-[#0E2F36] text-white flex items-center justify-center text-sm font-bold"
-                >
-                  {i + 1}
-                </span>
-                <span className="text-[#2D3748] text-sm sm:text-base">{text}</span>
-              </div>
+      <main className="flex-1 flex flex-col justify-center min-h-[100svh] pt-24 pb-12 overflow-hidden bg-[#F6FAFA]">
+        <div aria-hidden="true" className="select-none whitespace-nowrap">
+          <div className="ty-band flex w-max font-jakarta font-extrabold text-[clamp(72px,13vw,180px)] leading-[1.1] tracking-[-0.055em] text-[#D5E9EA]">
+            {[0, 1].map((half) => (
+              <span key={half} className="flex">
+                {[0, 1, 2].map((n) => (
+                  <span key={n} className="pr-[.5em]">Thank You.</span>
+                ))}
+              </span>
             ))}
           </div>
+        </div>
 
-          <p className="font-semibold text-sm sm:text-base">
-            Need help sooner? Message us on WhatsApp or call {COMPANY_CREDENTIALS.phone}.
-          </p>
+        <div className="w-full max-w-[1120px] mx-auto px-5 sm:px-8 mt-8 sm:mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+          <div className="ty-in">
+            <h1 className="font-jakarta font-semibold text-[34px] sm:text-[52px] leading-[1.12] tracking-[-0.035em] text-balance">
+              Thank You. We Have Received Your Enquiry.
+            </h1>
+            <p className="mt-6 max-w-[50ch] text-[17px] leading-[1.8] text-[#4A5568]">
+          {leadInfo?.fullName ? (
+            <>
+              Thank you, <strong className="font-semibold text-[#0E2F36]">{leadInfo.fullName}</strong>. We have
+              received your enquiry for <strong className="font-semibold text-[#0E2F36]">{serviceName}</strong> and
+              will contact you during business hours,{" "}
+              <strong className="font-semibold text-[#0E2F36]">Monday to Saturday, 9 AM to 6 PM</strong>.
+            </>
+          ) : (
+            "Thank you. We have received your enquiry and will contact you during business hours, Monday to Saturday, 9 AM to 6 PM."
+          )}
+        </p>
+          </div>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="ty-in" style={{ animationDelay: ".18s" }}>
+            <p className="pb-5 font-semibold border-b border-[#CFDEE1]">
+              Need help sooner? Message us on WhatsApp or call{" "}
+              <span className="whitespace-nowrap">{COMPANY_CREDENTIALS.phone}</span>.
+            </p>
+
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick(leadInfo?.service || "Thank You", "/thank-you")}
-              className={`inline-flex items-center gap-2 min-h-[48px] px-[22px] rounded-[10px] bg-[#1F8F4E] text-white font-bold hover:bg-[#197741] transition-colors ${FOCUS}`}
+              className={`${ROW} hover:bg-[#DDF7E8]`}
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
+              <span aria-hidden="true" className={`${ICON} bg-[#197741] text-white`}>
+                <MessageCircle className="w-5 h-5" />
+              </span>
+              <span className="font-jakarta font-semibold text-lg sm:text-xl">{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
+              <ArrowUpRight aria-hidden="true" className={ARROW} />
             </a>
             <a
               href={`tel:+${COMPANY_CREDENTIALS.phoneDigits}`}
               onClick={() => trackPhoneClick(leadInfo?.service || "Thank You", "/thank-you")}
-              className={`inline-flex items-center gap-2 min-h-[48px] px-[22px] rounded-[10px] bg-[#185561] text-white font-bold hover:bg-[#0E2F36] transition-colors ${FOCUS}`}
+              className={`${ROW} hover:bg-white`}
             >
-              <Phone className="w-4 h-4" />
-              <span>Call Us</span>
+              <span aria-hidden="true" className={`${ICON} bg-[#E3F2F5] text-[#185561]`}>
+                <Phone className="w-5 h-5" />
+              </span>
+              <span className="font-jakarta font-semibold text-lg sm:text-xl">Call Us</span>
+              <ArrowUpRight aria-hidden="true" className={ARROW} />
             </a>
-            <Link
-              href="/"
-              className={`inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] border border-[#C9D1DC] text-[#0E2F36] font-semibold hover:bg-[#F5F7FA] transition-colors ${FOCUS}`}
-            >
+            <Link href="/" className={`inline-block mt-6 py-2 text-[15px] underline underline-offset-[6px] text-[#185561] decoration-[#B5CDD1] hover:decoration-[#185561] ${FOCUS}`}>
               Back to Homepage
             </Link>
           </div>

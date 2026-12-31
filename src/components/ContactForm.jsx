@@ -96,10 +96,25 @@ export default function ContactForm({
       setStatus({ submitting: false, error: "Please enter your full name." });
       return;
     }
-    if (!formData.phone.trim()) {
-      setStatus({ submitting: false, error: "Please enter your mobile number." });
+    const activeCode =
+      countryCode === "other" ? customCountryCode.trim() : countryCode;
+    const activeCodeDigits = activeCode.replace(/[^0-9]/g, "");
+    const rawPhone = formData.phone.trim();
+    const digitsOnly = rawPhone.replace(/[^0-9]/g, "");
+    const localDigits = rawPhone.startsWith("+")
+      ? activeCodeDigits && digitsOnly.startsWith(activeCodeDigits)
+        ? digitsOnly.slice(activeCodeDigits.length)
+        : digitsOnly
+      : digitsOnly.replace(/^0+/, "");
+
+    if (!rawPhone || localDigits.length < 7) {
+      setStatus({
+        submitting: false,
+        error: "Please enter a valid mobile number (at least 7 digits).",
+      });
       return;
     }
+
     const emailTrimmed = formData.email.trim();
     if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
       setStatus({ submitting: false, error: "Please enter a valid work email address." });
@@ -114,9 +129,6 @@ export default function ContactForm({
       return;
     }
 
-    const activeCode =
-      countryCode === "other" ? customCountryCode.trim() : countryCode;
-    const rawPhone = formData.phone.trim();
     const formattedPhone = rawPhone.startsWith("+")
       ? rawPhone
       : `${activeCode.startsWith("+") ? activeCode : `+${activeCode}`} ${rawPhone.replace(/^0+/, "")}`;

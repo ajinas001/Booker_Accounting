@@ -95,11 +95,28 @@ export async function POST(request) {
 
     const leadId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const cleanPhone = phone.replace(/[^0-9]/g, "");
-    const receiverEmail =
-      process.env.CONTACT_RECEIVER_EMAIL || "info@bookeraccounting.com";
+    if (cleanPhone.length < 7) {
+      return NextResponse.json(
+        { error: "Please enter a valid mobile number." },
+        { status: 400 }
+      );
+    }
+    const rawReceivers = (
+      process.env.CONTACT_RECEIVER_EMAIL || "info@bookeraccounting.com"
+    )
+      .replace(/["']/g, "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    const toEmails =
+      rawReceivers.length > 0 ? rawReceivers : ["info@bookeraccounting.com"];
     const senderEmail =
-      process.env.RESEND_FROM_EMAIL ||
-      "Booker Accounting Leads <leads@send.bookeraccounting.com>";
+      (
+        process.env.RESEND_FROM_EMAIL ||
+        "Booker Accounting Leads <leads@send.bookeraccounting.com>"
+      )
+        .replace(/^["']|["']$/g, "")
+        .trim();
 
     const leadRecord = {
       leadId,
@@ -224,7 +241,7 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         from: senderEmail,
-        to: [receiverEmail],
+        to: toEmails,
         reply_to: leadRecord.email,
         subject: `[Free Assessment] ${leadRecord.fullName} — ${leadRecord.service}`,
         html: htmlContent,
