@@ -147,7 +147,7 @@ export default function ThankYouClient() {
               onClick={() => trackWhatsAppClick(leadInfo?.service || "Thank You", "/thank-you")}
               className={`${ROW} hover:bg-[#DDF7E8]`}
             >
-              <span aria-hidden="true" className={`${ICON} bg-[#197741] text-white`}>
+              <span aria-hidden="true" className={`${ICON} bg-[#E3F2F5] text-[#185561]`}>
                 <MessageCircle className="w-5 h-5" />
               </span>
               <span className="font-jakarta font-semibold text-lg sm:text-xl">{COMPANY_CREDENTIALS.secondaryCtaLabel}</span>
